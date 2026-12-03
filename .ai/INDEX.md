@@ -13,8 +13,8 @@
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
 | 段階ごとの残りの仕分け（今決める K-NNN） | なし | `.ai/triage.md` |
-| マスターに聞いたこと・決まったこと | なし | `.ai/open-questions.md` |
-| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md` |
+| マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
+| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md` |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
@@ -30,12 +30,13 @@
 - `.ai/roadmap.md` — 開発ロードマップ
 - `.ai/gaps.md` — 持ち越し
 - `.ai/triage.md` — 仕分け（段階ごとの残り）
-- `.ai/open-questions.md` — 未確定事項
+- `.ai/open-questions.md` — 未確定事項・リスク・矛盾
 - `.ai/status.md` — 進捗の写し（秘書が書く）
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
 - `.ai/adr/README.md` — ADR の書き方
 - `.ai/adr/0001-no-save-without-amount.md` — 金額のないエントリを保存しない
-- `.ai/adr/0002-materialize-past-occurrences.md` — 定期項目の過去の回を変更・削除の前に保存する
+- `.ai/adr/0002-materialize-past-occurrences.md` — 定期項目の過去の回を変更・削除の前に保存する（状態は置き換え（→ 0003））
+- `.ai/adr/0003-materialize-occurrences-through-today.md` — 定期項目の今日以前の回を変更・削除の前に保存する
 - `.ai/tickets/PRO-003-mvp-draft.md` — MVP の定義案
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
