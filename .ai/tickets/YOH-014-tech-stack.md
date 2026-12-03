@@ -1,5 +1,5 @@
 # YOH-014 G-001 技術スタックを決める
-状態: open
+状態: done
 M: M1
 種類: 決定
 
@@ -52,6 +52,11 @@ M1 の実装は技術スタックを前提にするので、最初にこれを�
   `scripts/test_check_roadmap.sh` に仕分けが `決定` の行が通る場合（`expect pass`）がある
 - `.ai/requirements.md` の「未決定事項」の技術スタックの行が `決定。` で始まり、ADR を指す
 - `.ai/mvp.md` と `.ai/brief-map.md` に、技術スタックが未決定だという記述がない
+  - 持ち越し（秘書の判断に回す）: `.ai/brief-map.md` は満たす。`.ai/mvp.md` の「未確定」の表には技術スタックの
+    記述が残る。この変更の指示で `mvp.md` を変えないとされたため、この項目の `mvp.md` の部分は満たしていない。
+    食い違いは `open-questions.md` の CF-007 に書いた。向かう変更: M1 の中で次に `mvp.md` を触る変更
+    （CF-005 と同じ変更でよい）で、表から技術スタックを外す。この部分を持ち越したまま `done` にしてよいかは
+    秘書が決める
 - `.ai/brief-map.md` の G-001 の記述が、その ADR の番号と `gaps.md` の G-001 の行の両方を指している
 - `.ai/INDEX.md` にその ADR と `.ai/architecture.md` が載っている
 - `sh scripts/check.sh` が通る

@@ -4,7 +4,7 @@
 # - M の行は「- Mn: FR-001, FR-010〜FR-012」か「- Mn: なし」。FR-NNN は requirements.md のどれもが
 #   ちょうど 1 つの M に出る。M1 の集合は mvp.md の「M1 に入れる FR」と同じ
 # - roadmap の M ごとに「## Mn」の節と、その下に「### 目的」「### 依存」「### 受け入れ条件」がある
-# - gaps の行は「| G-NNN | 仕分け | 向かう M | 理由 | 出どころ |」。仕分けは 今決める・暫定・後回し、向かう M は roadmap にある
+# - gaps の行は「| G-NNN | 仕分け | 向かう M | 理由 | 出どころ |」。仕分けは 今決める・暫定・後回し・決定、向かう M は roadmap にある
 # - INDEX は dir の下の .md をすべて `.ai/<パス>` で載せ、載せた `.ai/<パス>` はすべてある
 set -eu
 cd "$(dirname "$0")/.."
@@ -60,7 +60,7 @@ FILENAME ~ /gaps\.md$/ && /^\|[ \t]*G-/ {
     gids[id] = 1
     if (n != 7) { err(id " の列が 5 つでない（ID・仕分け・向かう M・理由・出どころ）"); next }
     cls = trim(c[3]); gm = trim(c[4])
-    if (cls != "今決める" && cls != "暫定" && cls != "後回し") err(id " の仕分けが 今決める・暫定・後回し のどれでもない: " cls)
+    if (cls != "今決める" && cls != "暫定" && cls != "後回し" && cls != "決定") err(id " の仕分けが 今決める・暫定・後回し・決定 のどれでもない: " cls)
     if (gm == "") err(id " の向かう M が空")
     else gaps_m[id] = gm
     if (trim(c[5]) == "") err(id " の理由が空")

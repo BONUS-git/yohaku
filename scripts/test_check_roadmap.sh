@@ -80,6 +80,7 @@ cat > "$b/gaps.md" <<'EOF'
 |----|--------|----------|------|----------|
 | G-001 | 今決める | M1 | 例 | 例 |
 | G-002 | 後回し | M3 | 例 | 例 |
+| G-003 | 決定 | M1 | 例 | 例 |
 EOF
 cat > "$b/diagrams/flow.md" <<'EOF'
 # 図（テスト用）
@@ -118,6 +119,8 @@ expect fail "M1 が mvp.md と違う"              mvp.md     's/^| FR-003 | 例
 expect fail "M の節に依存がない"               roadmap.md '/^## M3/,$s/^### 依存$/### 前提/'
 expect fail "M の節がない"                     roadmap.md 's/^## M3 — 例$/## 例/'
 expect fail "gaps の仕分けが違う"              gaps.md    's/| 後回し |/| 保留 |/'
+expect pass "gaps の仕分けに決定を使える"      gaps.md    's/^| G-001 | 今決める |/| G-001 | 決定 |/'
+expect fail "gaps の決定の行も仕分けが違えば落ちる" gaps.md 's/| 決定 |/| 決めた |/'
 expect fail "gaps の向かう M が roadmap にない" gaps.md    's/| M3 |/| M9 |/'
 expect fail "gaps の列が足りない"              gaps.md    's/^| G-002 | 後回し | M3 | 例 | 例 |$/| G-002 | 後回し | M3 | 例 |/'
 expect fail "INDEX に載っていない文書がある"   INDEX.md   '/flow\.md/d'
