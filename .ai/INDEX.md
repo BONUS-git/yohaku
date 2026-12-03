@@ -41,7 +41,7 @@
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
 - `.ai/tickets/YOH-004-oq-002-004-decision.md` — OQ-002〜OQ-004 の答えの反映
 - `.ai/tickets/YOH-005-holiday-adjustment-review.md` — 土日祝の支払い日の調整の検討（M1 の外。G-004 へ持ち越し）
-- `.ai/tickets/YOH-006-monetization-review.md` — 課金と広告の検討
+- `.ai/tickets/YOH-006-monetization-review.md` — 課金と広告の検討（M1 の外。G-005 へ持ち越し）
 - `.ai/tickets/YOH-007-roadmap.md` — 開発ロードマップ
 - `.ai/tickets/YOH-008-brief-map-format.md` — R-001 brief-map の書き方の直し
 - `.ai/tickets/YOH-009-tech-stack-decision.md` — R-002 G-001・G-002 のチケットを切る（→ YOH-014・YOH-015）
