@@ -11,7 +11,7 @@ flowchart LR
     review["設計のレビュー<br/>reviews/NNNN-題.md"]
     impl["M1 の実装<br/>FR-001〜FR-038<br/>自動テストは scripts/check.sh"]
     verify["動作確認<br/>report.md の「動作確認」の節<br/>deploy/readiness.md"]
-    m2["M2<br/>MVP の後の検討<br/>G-003〜G-006"]
+    m2["M2<br/>MVP の後の検討<br/>G-003〜G-006・G-012〜G-014"]
     m3["M3<br/>将来の拡張<br/>G-007〜G-011"]
     design --> review --> impl --> verify --> m2 --> m3
 ```
