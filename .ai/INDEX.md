@@ -14,6 +14,7 @@
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
 | マスターに聞いたこと・決まったこと | なし | `.ai/open-questions.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md` |
+| 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md` |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
 
@@ -39,3 +40,10 @@
 - `.ai/tickets/YOH-005-holiday-adjustment-review.md` — 土日祝の支払い日の調整の検討
 - `.ai/tickets/YOH-006-monetization-review.md` — 課金と広告の検討
 - `.ai/tickets/YOH-007-roadmap.md` — 開発ロードマップ
+- `.ai/tickets/YOH-008-brief-map-format.md` — R-001 brief-map の書き方の直し
+- `.ai/tickets/YOH-009-tech-stack-decision.md` — R-002 技術スタックの選定（G-001・G-002）
+- `.ai/tickets/YOH-010-template-history-conflict.md` — R-003 テンプレートの変更と過去の回の矛盾
+- `.ai/tickets/YOH-011-m1-order.md` — R-004 M1 の中の順番
+- `.ai/tickets/YOH-012-risk-list.md` — R-005 リスクと矛盾の一覧
+- `.ai/tickets/YOH-013-diagram-metadata.md` — R-006 図のメタデータの書き方
+- `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
