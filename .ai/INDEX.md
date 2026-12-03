@@ -12,6 +12,7 @@
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
+| 段階ごとの残りの仕分け（今決める K-NNN） | なし | `.ai/triage.md` |
 | マスターに聞いたこと・決まったこと | なし | `.ai/open-questions.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md` |
@@ -28,6 +29,7 @@
 - `.ai/mvp.md` — MVP（M1）の定義
 - `.ai/roadmap.md` — 開発ロードマップ
 - `.ai/gaps.md` — 持ち越し
+- `.ai/triage.md` — 仕分け（段階ごとの残り）
 - `.ai/open-questions.md` — 未確定事項
 - `.ai/status.md` — 進捗の写し（秘書が書く）
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
