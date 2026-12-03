@@ -20,4 +20,6 @@ sh scripts/test_check_requirements.sh
 sh scripts/check_requirements.sh
 sh scripts/test_check_roadmap.sh
 sh scripts/check_roadmap.sh
+sh scripts/test_check_brief_map.sh
+sh scripts/check_brief_map.sh
 echo "check: ok"
