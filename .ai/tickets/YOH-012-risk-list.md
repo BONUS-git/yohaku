@@ -1,5 +1,5 @@
 # YOH-012 R-005 open-questions.md にリスクと矛盾の一覧がない
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
