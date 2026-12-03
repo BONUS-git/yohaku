@@ -37,7 +37,7 @@
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
 - `.ai/tickets/YOH-004-oq-002-004-decision.md` — OQ-002〜OQ-004 の答えの反映
-- `.ai/tickets/YOH-005-holiday-adjustment-review.md` — 土日祝の支払い日の調整の検討
+- `.ai/tickets/YOH-005-holiday-adjustment-review.md` — 土日祝の支払い日の調整の検討（M1 の外。G-004 へ持ち越し）
 - `.ai/tickets/YOH-006-monetization-review.md` — 課金と広告の検討
 - `.ai/tickets/YOH-007-roadmap.md` — 開発ロードマップ
 - `.ai/tickets/YOH-008-brief-map-format.md` — R-001 brief-map の書き方の直し
