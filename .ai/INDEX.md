@@ -41,9 +41,11 @@
 - `.ai/tickets/YOH-006-monetization-review.md` — 課金と広告の検討
 - `.ai/tickets/YOH-007-roadmap.md` — 開発ロードマップ
 - `.ai/tickets/YOH-008-brief-map-format.md` — R-001 brief-map の書き方の直し
-- `.ai/tickets/YOH-009-tech-stack-decision.md` — R-002 技術スタックの選定（G-001・G-002）
+- `.ai/tickets/YOH-009-tech-stack-decision.md` — R-002 G-001・G-002 のチケットを切る（→ YOH-014・YOH-015）
 - `.ai/tickets/YOH-010-template-history-conflict.md` — R-003 テンプレートの変更と過去の回の矛盾
 - `.ai/tickets/YOH-011-m1-order.md` — R-004 M1 の中の順番
 - `.ai/tickets/YOH-012-risk-list.md` — R-005 リスクと矛盾の一覧
 - `.ai/tickets/YOH-013-diagram-metadata.md` — R-006 図のメタデータの書き方
+- `.ai/tickets/YOH-014-tech-stack.md` — G-001 技術スタックを決める
+- `.ai/tickets/YOH-015-ocr-accuracy-measurement.md` — G-002 OCR の精度を計測するやり方を決める
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
