@@ -1,9 +1,10 @@
 # 図: 開発ロードマップ
 
-- 対応する FR: FR-001〜FR-038（すべて M1）
-- 対応する ADR: 0001（M1 の範囲の FR-002・FR-038）
-- 対応する文書: `roadmap.md`・`mvp.md`・`gaps.md`
+- FR: FR-001〜FR-038
+- ADR: 0001
 - 確かめた M: M1
+
+FR-001〜FR-038 はすべて M1。ADR 0001 は M1 の範囲の FR-002・FR-038 にかかわる。対応する文書は `roadmap.md`・`mvp.md`・`gaps.md`。
 
 ```mermaid
 flowchart LR
