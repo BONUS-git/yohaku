@@ -90,7 +90,7 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 | カレンダー | 読み取りのみ。iOS は EventKit、Android は CalendarContract。作成は OS 標準の画面 | ADR 0004 |
 | サーバー・定時の処理 | 持たない | NFR-016・ADR 0003・ADR 0004 |
 | ホスティング | 持たない。配布はアプリのストア（App Store と Google Play）の種類を使う計画 | NFR-016。登録の費用とアカウントは `gaps.md` の G-018 |
-| テスト | 純粋な Dart の部品は `flutter test` を `scripts/check.sh` からネットワークなしで動かす。OS に触れる部品は両 OS の実機で手で確かめる | RK-007。準備は `environment.md` |
+| テスト | 純粋な Dart の部品は `flutter test` を `scripts/check.sh` からネットワークなしで動かす。OS に触れる部品は両 OS の実機で手で確かめる。OCR の精度は作った画像を両 OS の実機でネットワークなしに通して計測する | RK-007・ADR 0005。準備は `environment.md`、計測のやり方は `tests/test-plan.md` の「OCR の精度の計測」 |
 
 部品の版は `environment.md` とマニフェストで決める [assumed]。
 
@@ -106,6 +106,8 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 
 - アプリのコードは `app/` に置く [assumed]（Flutter のプロジェクト）。純粋な Dart の部品と OS に触れる部品は、`app/lib/` の中でディレクトリを分ける [assumed]
 - OCR のモデルのファイルは `app/assets/` に置く [assumed]。モデルのライセンス（Apache-2.0）の表示をアプリに入れる
+- OCR の精度の計測の画像を作る道具と `samples.json` は `app/tool/ocr_samples/`、描いた画像とフォントのライセンスの表示は
+  `app/test_resources/ocr/` に置く [assumed]（ADR 0005）
 
 ## 費用とアカウント（計画）
 
