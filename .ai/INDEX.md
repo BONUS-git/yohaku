@@ -14,6 +14,7 @@
 | 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/architecture.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
 | 定時の処理の有無と、操作の中で動く処理の冪等性・やり直し | `.ai/diagrams/architecture.md` | `.ai/async.md` |
 | アプリの中の層の境目・差し替え口・操作の一覧 | `.ai/diagrams/architecture.md` | `.ai/api.md` |
+| 機能の一覧と優先順位（F-NN と受け持つ FR・M1 の段ごとの機能） | `.ai/diagrams/roadmap.md` | `.ai/features.md` |
 | M1 の実装の順番（段・依存・受け入れ条件） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」 |
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
@@ -37,6 +38,7 @@
 - `.ai/db.md` — DB 設計方針（表とデータのライフサイクル）
 - `.ai/async.md` — 非同期処理の設計（定時の処理がないことと、操作の中の冪等な処理）
 - `.ai/api.md` — API 設計方針（アプリの中の層の境目と差し替え口）
+- `.ai/features.md` — 機能一覧と優先順位
 - `.ai/roadmap.md` — 開発ロードマップ
 - `.ai/gaps.md` — 持ち越し
 - `.ai/triage.md` — 仕分け（段階ごとの残り）
@@ -71,5 +73,6 @@
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
 - `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測を作る（TC-001〜TC-005）
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — 撮影から確認カードまでの時間を計測する（TC-006・NFR-009）
+- `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `features.md`。K-003・G-014）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）

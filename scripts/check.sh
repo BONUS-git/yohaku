@@ -24,4 +24,6 @@ sh scripts/test_check_brief_map.sh
 sh scripts/check_brief_map.sh
 sh scripts/test_check_design_docs.sh
 sh scripts/check_design_docs.sh
+sh scripts/test_check_features.sh
+sh scripts/check_features.sh
 echo "check: ok"
