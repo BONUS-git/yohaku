@@ -26,4 +26,6 @@ sh scripts/test_check_design_docs.sh
 sh scripts/check_design_docs.sh
 sh scripts/test_check_features.sh
 sh scripts/check_features.sh
+sh scripts/test_check_security.sh
+sh scripts/check_security.sh
 echo "check: ok"
