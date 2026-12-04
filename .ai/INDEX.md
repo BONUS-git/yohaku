@@ -12,7 +12,7 @@
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
 | システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/architecture.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
 | 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/architecture.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
-| 定時の処理の有無と、操作の中で動く処理の冪等性・やり直し | `.ai/diagrams/architecture.md` | `.ai/async.md` |
+| 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | `.ai/diagrams/architecture.md` | `.ai/async.md` |
 | アプリの中の層の境目・差し替え口・操作の一覧 | `.ai/diagrams/architecture.md` | `.ai/api.md` |
 | 守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり | なし | `.ai/security.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
 | 機能の一覧と優先順位（F-NN と受け持つ FR・M1 の段ごとの機能） | `.ai/diagrams/roadmap.md` | `.ai/features.md` |
@@ -38,7 +38,7 @@
 - `.ai/mvp.md` — MVP（M1）の定義
 - `.ai/architecture.md` — システムアーキテクチャと技術選定
 - `.ai/db.md` — DB 設計方針（表とデータのライフサイクル）
-- `.ai/async.md` — 非同期処理の設計（定時の処理がないことと、操作の中の冪等な処理）
+- `.ai/async.md` — 非同期処理の設計（処理ごとの起動の条件・冪等性・やり直しと、行わない処理）
 - `.ai/api.md` — API 設計方針（アプリの中の層の境目と差し替え口）
 - `.ai/features.md` — 機能一覧と優先順位
 - `.ai/security.md` — セキュリティ設計（守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり）
@@ -83,5 +83,6 @@
 - `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `security.md`・ADR 0007・ADR 0008。K-004）
 - `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `environment.md`。K-005・G-020）
 - `.ai/tickets/YOH-023-db-lifecycle.md` — DB 設計のデータのライフサイクルを書く（→ `db.md` の「データのライフサイクル」）
+- `.ai/tickets/YOH-024-async-idempotency.md` — 非同期処理の冪等性とやり直しを書く（→ `async.md` の処理ごとの節・G-027・G-028）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
