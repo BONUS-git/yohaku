@@ -21,6 +21,7 @@
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
 | 段階ごとの残りの仕分け（今決める K-NNN） | なし | `.ai/triage.md` |
 | マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
+| 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所） | なし | `.ai/environment.md`（§1〜§5） |
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md` |
@@ -41,6 +42,7 @@
 - `.ai/api.md` — API 設計方針（アプリの中の層の境目と差し替え口）
 - `.ai/features.md` — 機能一覧と優先順位
 - `.ai/security.md` — セキュリティ設計（守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり）
+- `.ai/environment.md` — 開発・検証環境の構築計画（スタック・検証環境・IaC の設計・しないこと・秘密の値と設定）
 - `.ai/roadmap.md` — 開発ロードマップ
 - `.ai/gaps.md` — 持ち越し
 - `.ai/triage.md` — 仕分け（段階ごとの残り）
@@ -79,5 +81,6 @@
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — 撮影から確認カードまでの時間を計測する（TC-006・NFR-009）
 - `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `features.md`。K-003・G-014）
 - `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `security.md`・ADR 0007・ADR 0008。K-004）
+- `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `environment.md`。K-005・G-020）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）

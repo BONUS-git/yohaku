@@ -28,4 +28,6 @@ sh scripts/test_check_features.sh
 sh scripts/check_features.sh
 sh scripts/test_check_security.sh
 sh scripts/check_security.sh
+sh scripts/test_check_environment.sh
+sh scripts/check_environment.sh
 echo "check: ok"

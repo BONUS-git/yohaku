@@ -1,0 +1,143 @@
+# 開発・検証環境の構築計画
+
+M1 を作って確かめる環境の計画。開発環境のスタック・検証環境・IaC の設計・しないこと・秘密の値と設定を書く。
+前提は ADR 0004（Flutter と端末内の部品。サーバーを持たない）・ADR 0005（OCR の精度は作った画像を実機で計測する）・
+ADR 0007（端末内のデータの暗号化は OS に任せる）・ADR 0008（OS のバックアップから外す）と、`architecture.md`・
+`security.md`・`tests/test-plan.md`。この文書は計画で、ここに書いた準備の台本と点検は段 1（`app/` を作る段）で形にする
+（`gaps.md` の G-025）。
+
+## §1 開発環境のスタック
+
+ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart）のコードから作り、サーバーを持たない（NFR-001・NFR-016）。
+
+### SDK・言語・ビルドの道具
+
+| 対象 | 使うもの | 要る場面 |
+|---|---|---|
+| 両 OS の共通 | Flutter SDK の stable の版（Dart を含む） `[assumed]` | すべて。`flutter test` は Flutter SDK だけで動く |
+| iOS | macOS・Xcode・CocoaPods `[assumed]` | iOS のビルドと実機での確かめ |
+| Android | Android SDK（コマンドラインの道具と platform）・JDK 17・Gradle（プロジェクトの Gradle wrapper） `[assumed]` | Android のビルドと実機での確かめ |
+| OS に触れる薄い部分 | Swift（EventKit）・Kotlin（CalendarContract）。platform channel で呼ぶ（ADR 0004） | 予定の取得 `EventSource` |
+| 保存 | SQLite・drift（コードの生成は `build_runner`） | 保存と移す処理（`db.md`） |
+
+- 対応する OS の最低の版は iOS 17・Android 8.0（API 26） `[assumed]`。理由: iOS は `security.md` の「権限」のとおり、
+  カレンダーの許可を iOS 17 以上のフルアクセス（`NSCalendarsFullAccessUsageDescription`）だけで求め、使う理由の文を
+  これと `NSCameraUsageDescription` の 2 つに限る（`gaps.md` の G-024 の点検）。iOS 16 以下は別の使う理由の文と許可の形が
+  要るので対象にしない。Android は ONNX Runtime Mobile と Flutter の stable が動き、OS の選択画面（Photo Picker の
+  後方互換）とカレンダーの読み取りが使える範囲で、古い端末をなるべく残すため
+- 開発機は macOS を既定にする `[assumed]`（iOS のビルドに Xcode が要るため）。端末なしのテスト（§2 の単体・結合）は
+  Flutter SDK があれば Linux でも動く
+
+### 版の固定の方針 `[assumed]`
+
+- Flutter SDK の版は、`app/` の `.flutter-version`（版の文字列 1 行）で固定する。準備の台本と秘書の CI はこのファイルの版を使う
+- Dart の部品は `pubspec.yaml` の範囲と、コミットする `pubspec.lock` で固定する
+- iOS の部品は `Podfile.lock` を、Android は Gradle wrapper の版（`gradle-wrapper.properties`）と依存の版をコミットして固定する
+- この文書には版の数字を書かない。版の正本は上のファイルで、版を上げるときはそのファイルだけを変える（文書と版が食い違わないため）
+- 部品を足す・版を上げるときは、`security.md` の「部品を足すときの確かめ方」（RK-002）のとおり lock の差分と通信の有無を確かめる
+- OCR のモデル（PP-OCR の検出と日本語の認識。ONNX）のファイルは `app/assets/ocr/` にコミットし、版と SHA-256 を
+  `app/assets/ocr/models.sha256` に書く。準備の台本も `check.sh` もモデルを取らず、コミットしたファイルをこの値と照らすだけにする。
+  ファイルがないか値が合わなければ失敗させる。モデルを替えるときは、ファイルと `models.sha256` を同じ変更で替える
+
+### OCR の呼び方（G-020） `[assumed]`
+
+- ONNX Runtime Mobile の公式の C API を、Dart の `dart:ffi` で直に呼ぶ。ネイティブのライブラリは公式の配布物
+  （iOS は CocoaPods の pod、Android は Maven の AAR）から入れる。第三者の Dart の包み（パッケージ）は使わない
+- 理由: 公式の配布物は両 OS で同じ C API を持ち、保守が ONNX Runtime の本体に付く。第三者の包みは保守が止まると版を
+  上げられなくなる。呼ぶ関数はセッションを作る・入力を渡して推論する・出力を読むの数個で、包みなしでも量が小さい
+- PP-OCR の前処理（縮小・正規化・テンソルへの詰め替え）と後処理（検出の確率の図から文字の枠を取る・認識の出力から
+  文字列を取る CTC の復号）は Dart で書く。どちらも OS によらない純粋な処理なので、端末なしで単体テストできる（§2）
+- 呼び方は差し替え口 `TextRecognizer` の実装（`api.md` の `platform/`）の内側に閉じる。替えても他の層に響かない
+- 危うさ: ffi の結び付けを自分で保つ手間と、Dart の前処理・後処理が NFR-009 の時間を食うこと。扱いは
+  `open-questions.md` の RK-001（区間の時間は TC-005 で測り、遅ければ前処理を isolate に移す・量子化したモデルに替える・
+  iOS は Vision に差し替える）
+
+## §2 検証環境
+
+`tests/test-plan.md` の「自動」と「手」を、次の 3 つの確かめ方に当てる。「自動」は単体と結合で、`sh scripts/check.sh` から
+ネットワークなしで動かす。「手」は端末での確かめで、確かめた日・OS・結果を `report.md` の「動作確認」に書く。
+
+| 確かめ方 | 対象 | 動かし方 | `tests/test-plan.md` の種類 |
+|---|---|---|---|
+| 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない | 自動 |
+| 結合 | 部品をつないだ操作（保存と移す処理・テンプレートを変える前の保存・取り込みの操作）。DB は開発機の SQLite のメモリ上の DB、`EventSource` と `TextRecognizer` はテスト用の偽物に替える | `app/test/` の `flutter test` `[assumed]` | 自動 |
+| 端末 | OS に触れる部分（カメラ・写真の選択・カレンダー・ONNX Runtime Mobile）と、時間（NFR-009・NFR-010）と、最初の流れ | 両 OS の実機を機内モードにして、`app/integration_test/` を `flutter test integration_test` で実機に向けて動かすか、人が手で操作する | 手 |
+
+### 準備と動かし方 `[assumed]`
+
+- 準備: `sh scripts/prepare.sh`。ネットワークありで、`.flutter-version` の Flutter SDK があることを確かめ、`flutter pub get` で
+  依存を取り、コミットした OCR のモデルの SHA-256 を照らす（§1）。依存を入れるのはこの台本だけで、モデルは取らない
+- 確かめ: `sh scripts/check.sh`。ネットワークなしで、文書の点検に加えて `app/` で `flutter test --no-pub` を動かし、
+  コミットした OCR のモデルの SHA-256 を照らす。モデルはレポジトリにあるので、準備をしていない手元や秘書の CI でも照らせる。
+  ファイルがないか値が合わなければ失敗する
+- `app/` があるのに Flutter SDK がないときは、`check.sh` を黙って飛ばさず失敗させる（確かめていないのに通ったと読ませないため）
+- 秘書の CI は push のたびに `check.sh` を動かす。CI に Flutter SDK を用意するのは秘書の CI の側（`gaps.md` の G-025）
+- 端末での確かめは開発機に両 OS の実機をつなぎ、マスターが行う（`architecture.md` の「費用とアカウント」）。
+  エミュレータとシミュレータは操作の下見に使ってよいが、時間と OCR の計測の記録には使わない（実機と結果が違いうるため。ADR 0005）
+
+### OCR の精度の計測の置き場所と回し方（ADR 0005）
+
+やり方の細部は `tests/test-plan.md` の「OCR の精度の計測」。ここには置き場所と回し方だけを書く `[assumed]`。
+
+| 層 | 置き場所 | 回し方 | いつ |
+|---|---|---|---|
+| 層 A（自動・TC-001〜TC-003） | テストは `app/test/ocr/`。サンプルの一覧は `app/tool/ocr_samples/samples.json` | `check.sh` の `flutter test` に含める。OCR を通さず、サンプルの値から作った文字の行を読み取りに渡す | `check.sh` を動かすたび（CI では push のたび） |
+| 層 B（手・TC-004・TC-005） | 計測は `app/integration_test/ocr_accuracy_test.dart`。画像は `app/test_resources/ocr/`（integration_test の資産として端末に入れる） | 両 OS の実機を機内モードにして `flutter test integration_test/ocr_accuracy_test.dart` を実機に向けて動かす。結果は画面とログに出し、人が `report.md` に写す | M1 の動作確認のときと、モデル・前処理・読み取りの規則・サンプルのどれかを変えた変更の中 |
+
+- 画像を作る道具（`app/tool/ocr_samples/`）は開発機で動かし、描いた画像をコミットする。計測にネットワークもフォントの取得も要らない
+- TC-006（NFR-009 の時間）も端末の確かめで、`app/integration_test/` に置くか手で測る（YOH-019）
+
+## §3 IaC の設計
+
+**M1 では IaC の対象なし。**
+
+理由: `architecture.md` のとおり、M1 の構成要素は端末のアプリ 1 つだけで、サーバー・クラウドの DB・ホスティング・
+ストレージ・定時の処理を持たない（NFR-002・NFR-004・NFR-016・ADR 0004）。データはすべて端末内の SQLite と画像のファイルに
+置き、OCR のモデルはアプリに同梱する（RK-002）。M1 に要るのはストアの開発者の登録と実機の署名だけで、これはアカウントで
+クラウドの資源ではない（`gaps.md` の G-018）。秘書の CI は秘書の側のもので、このレポジトリの資源ではない。
+
+M2 以降でクラウドの資源が要りうるのは、Google Calendar API との直接連携（G-007・M3。API の利用の設定と OAuth の
+クライアント）・クラウドバックアップと端末間の同期（G-009・M3。保存先とその鍵。G-023）・OCR のクラウド補助（G-011・M3）。
+どれも入れるかが決まっていないので、IaC の要否は `gaps.md` の G-026（M3）で検討する。
+
+### OpenTofu を使う場合の構成（計画） `[assumed]`
+
+クラウドの資源を持つと決めたときに、次の形で書く。いまは作らない。
+
+- 置き場所: `infra/`。共通の部品は `infra/modules/`、環境ごとの入口は `infra/envs/dev/` と `infra/envs/prod/`
+- 環境の分け方: dev（開発と確かめ）と prod（公開したアプリが使う）の 2 つ。環境ごとにクラウドのアカウント（か
+  プロジェクト）を分け、dev の資格で prod を変えられないようにする
+- state の置き場所: 環境ごとに別の遠隔の置き場所（オブジェクトストレージ）に置き、OpenTofu の state の暗号化を有効にし、
+  ロックを使う。state をレポジトリにコミットしない（`*.tfstate` を `.gitignore` に入れる）
+- 版の固定: OpenTofu の版と provider の版を固定し、`.terraform.lock.hcl` をコミットする
+- 確かめ: `tofu fmt -check` と `tofu validate` を `check.sh` から動かす（ネットワークなしで動く範囲）。plan と apply は
+  マスターが行う
+- 値: 環境ごとの変数は `*.tfvars` に分け、秘密の値を入れない（§5）
+
+## §4 しないこと
+
+- IaC の適用（`tofu apply` など）・クラウドの契約・クラウドやストアのアカウントの作成・デプロイはしない
+- ストアへの登録・配布用の署名・提出・審査の申請はしない（`architecture.md` の「費用とアカウント」・G-018）
+- 費用のかかる操作はしない。この文書は計画で、必要になったら手順を文書に書き、行うのはマスター
+
+## §5 秘密の値と設定
+
+名前と置き場所の方針だけを書く。実際の値・パス・ID はこのレポジトリに書かない。
+
+- アプリの実行時の秘密の値はない。通信しないので API の鍵もトークンも持たない（NFR-004・NFR-007）。`.env` の類も使わない
+- 端末内のデータの暗号化の鍵をアプリは持たない。暗号化は OS に任せる（ADR 0007）。データは OS のバックアップから
+  外す（ADR 0008）ので、バックアップの鍵もない
+- アプリの設定（表示するカレンダー・OCR 後に画像を消すか）は秘密ではなく、端末内の SQLite の `settings` に置く（`db.md`）
+
+開発と配布の秘密の値 `[assumed]`:
+
+| 名前 | 中身 | 置き場所の方針 |
+|---|---|---|
+| Android の署名の鍵（keystore） | リリース版の署名の鍵 | 開発機のレポジトリの外。コミットしない |
+| `key.properties` | keystore の場所・別名・パスワード | `app/android/` に置き、`.gitignore` に入れる |
+| iOS のチームの ID | Xcode の署名のチーム | レポジトリの外の開発機の設定か、`.gitignore` に入れたローカルの xcconfig。プロジェクトのファイルに書かない |
+| ストアのアカウントの資格 | App Store・Google Play | マスターが持つ。レポジトリにも CI にも置かない（G-018） |
+| OpenTofu の state の暗号化の鍵（使う場合） | state の暗号化の鍵 | 環境変数で渡す。レポジトリと `*.tfvars` に書かない（§3） |
+
+- M1 の秘書の CI は署名しないので、CI に秘密の値を置かない
+- これらがレポジトリに入らないことは、段 1 で `.gitignore` と `check.sh` の点検にする（`gaps.md` の G-025・`security.md` の脅威の表）
