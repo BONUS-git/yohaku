@@ -15,7 +15,8 @@
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
 | 段階ごとの残りの仕分け（今決める K-NNN） | なし | `.ai/triage.md` |
 | マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
-| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
+| テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
+| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md` |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
@@ -41,6 +42,8 @@
 - `.ai/adr/0002-materialize-past-occurrences.md` — 定期項目の過去の回を変更・削除の前に保存する（状態は置き換え（→ 0003））
 - `.ai/adr/0003-materialize-occurrences-through-today.md` — 定期項目の今日以前の回を変更・削除の前に保存する
 - `.ai/adr/0004-flutter-on-device-stack.md` — Flutter と端末内の部品で両 OS のアプリを作る
+- `.ai/adr/0005-measure-ocr-with-synthetic-images.md` — OCR の精度は作った画像を実機で計測する
+- `.ai/tests/test-plan.md` — テスト項目書（部品の TC・OCR の精度の計測）
 - `.ai/tickets/PRO-003-mvp-draft.md` — MVP の定義案
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
@@ -55,8 +58,10 @@
 - `.ai/tickets/YOH-012-risk-list.md` — R-005 リスクと矛盾の一覧
 - `.ai/tickets/YOH-013-diagram-metadata.md` — R-006 図のメタデータの書き方
 - `.ai/tickets/YOH-014-tech-stack.md` — G-001 技術スタックを決める（→ ADR 0004）
-- `.ai/tickets/YOH-015-ocr-accuracy-measurement.md` — G-002 OCR の精度を計測するやり方を決める
+- `.ai/tickets/YOH-015-ocr-accuracy-measurement.md` — G-002 OCR の精度を計測するやり方を決める（→ ADR 0005・`tests/test-plan.md`）
 - `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
+- `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測を作る（TC-001〜TC-005）
+- `.ai/tickets/YOH-019-nfr-009-timing.md` — 撮影から確認カードまでの時間を計測する（TC-006・NFR-009）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
