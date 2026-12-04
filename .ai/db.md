@@ -3,12 +3,12 @@
 M1 の保存の形と、データを作る・保つ・消す決まり。前提は ADR 0003（今日以前の回を変更・削除の前に保存する）・
 ADR 0004（端末内の SQLite と drift）・ADR 0006（保存した回をエントリの表に置く）、NFR-003・NFR-008・NFR-011・
 NFR-013・NFR-017。サーバー側の DB はない（`architecture.md`）。後に続く `async.md`・`api.md` は、この文書の表と
-トランザクションの単位を前提にする。
+トランザクションの単位を前提にする。暗号化・OS のバックアップ・ログ・写真の保持と消去の守りは `security.md`。
 
 ## 受け持つ FR
 
 - FR-001 — エントリを 1 つの表 `entries` で持つ（表）
-- FR-002 — 金額は円の正の整数で、`CHECK (amount_yen > 0)` で金額のない行を作らない（表）
+- FR-002 — 金額は円の正の整数で、`CHECK (amount_yen > 0 …)` で金額のない行を作らない（表。同じ CHECK の上限 `amount_yen <= 9999999999` は FR-038）
 - FR-003 — 種別は `expense` か `income` のどちらか（表）
 - FR-004 — 日付の初期値の今日は画面が入れ、表は日付を必須にする（表）
 - FR-007 — 発生元は `image`・`manual`・`recurring`・`one_off` のどれか（表）
@@ -29,7 +29,9 @@ NFR-013・NFR-017。サーバー側の DB はない（`architecture.md`）。後
 
 - drift の SQLite 1 ファイル（`yohaku.sqlite`）を、OS がアプリごとに分けた保存領域（iOS は Application Support、
   Android はアプリの内部の領域）に置く（NFR-003・NFR-008） `[assumed]`
-- 開くたびに `PRAGMA foreign_keys = ON` にする `[assumed]`
+- 開くたびに `PRAGMA foreign_keys = ON` と `PRAGMA secure_delete = ON`（消した行を上書きする）にする `[assumed]`
+- 暗号化はアプリでせず、OS のファイルの暗号化に任せる（ADR 0007）
+- DB（`yohaku.sqlite` と `-wal`・`-shm`）・`.bak`・`images/` を OS のバックアップと端末間の移行から外す（ADR 0008）
 - 日付は端末のローカルの暦日を `YYYY-MM-DD` の TEXT で持つ。時刻とタイムゾーンは持たない `[assumed]`
   （実績と予定の分け方は暦日だけで決まる。G-012）
 - 金額は円の INTEGER。小数は持たない（FR-002・NFR-018）
@@ -43,7 +45,7 @@ NFR-013・NFR-017。サーバー側の DB はない（`architecture.md`）。後
 | 列 | 型 | 制約 | 中身 |
 |---|---|---|---|
 | `id` | INTEGER | PRIMARY KEY | |
-| `amount_yen` | INTEGER | NOT NULL, CHECK (amount_yen > 0) | 金額（FR-002・ADR 0001） |
+| `amount_yen` | INTEGER | NOT NULL, CHECK (amount_yen > 0 AND amount_yen <= 9999999999) | 金額（FR-002・ADR 0001。上限は FR-038・`security.md` の「経路ごとの断る条件と流量の上限」 `[assumed]`） |
 | `kind` | TEXT | NOT NULL, CHECK (kind IN ('expense','income')) | 種別（FR-003） |
 | `date` | TEXT | NOT NULL | 日付（FR-004。初期値の今日は画面が入れる） |
 | `payee` | TEXT | NULL 可 | 利用先・内容（自由入力。FR-008） |
@@ -71,7 +73,7 @@ NFR-013・NFR-017。サーバー側の DB はない（`architecture.md`）。後
 | `id` | INTEGER | PRIMARY KEY | |
 | `name` | TEXT | NOT NULL | 名前（自由入力。FR-009） |
 | `kind` | TEXT | NOT NULL, CHECK (kind IN ('expense','income')) | 種別 |
-| `amount_yen` | INTEGER | NOT NULL, CHECK (amount_yen > 0) | 目安金額（FR-012） |
+| `amount_yen` | INTEGER | NOT NULL, CHECK (amount_yen > 0 AND amount_yen <= 9999999999) | 目安金額（FR-012。上限は FR-038） |
 | `start_date` | TEXT | NOT NULL | 開始日 |
 | `end_date` | TEXT | NULL 可, CHECK (end_date IS NULL OR end_date >= start_date) | 終了日（任意） |
 | `generate_from` | TEXT | NOT NULL | 回を求める起点（ADR 0003。作るときは `start_date`） |
@@ -155,9 +157,11 @@ ADR 0003 が保存する回と、修正した回・スキップした回は、�
 
 ### 画像（FR-037・FR-038）
 
-- 取り込み中の画像は `images/pending/` に置く。保存したら同じトランザクションの確定のあとに `images/` に移し、
+- 取り込み中の画像は `images/pending/` に置く。撮った写真を写真アプリに保存せず、選んだ写真のもとのファイルは変えない。
+  選択の部品が作るキャッシュの写しは、`images/pending/` に移したらすぐに消す `[assumed]`。保存したら同じトランザクションの確定のあとに `images/` に移し、
   `image_path` を入れる `[assumed]`（移す前に止まったら、行の `image_path` は NULL のまま。`async.md` の ④）
-- 「OCR 後に画像を自動削除する」が有効なら、保存のあとに画像を消し、`image_path` を入れない
+- 「OCR 後に画像を自動削除する」が有効なら、保存のあとに画像を消し、`image_path` を入れない。有効にしたあとの保存に効き、
+  それより前の画像はエントリを消すまで残す `[assumed]`
 - 保存しないで閉じた・次へ送ったカードの画像は、その場で消す。エントリの行は作らない（FR-038）
 - エントリを消したら、トランザクションの確定のあとに画像のファイルを消す。消し損ねたファイルは、次の取り込みの
   始めの掃除で消える（`async.md` の ④）
