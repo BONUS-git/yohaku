@@ -109,7 +109,7 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 |---|---|---|---|---|
 | 月を出す | その月のエントリ・定期項目を読み、回を求め、日ごとの合計と予定の有無を出す。予定の読み取りは別に行う（`async.md` の ⑦）。週の始まりは `settings` | FR-032 | `EntryRepository`・`RecurringRepository`・`EventSource`・`SettingsRepository`・`Clock` | `entries`（紐づけの日付の直しだけ。`db.md` の「予定との紐づけ」） |
 | 月のサマリーを出す | 今月の支出（実績）・この先の予定支出（今月の残り）・今月の予定収入。予算・比較・評価・グラフは出さない | FR-034 | 月を出すと同じ | なし |
-| 日を出す | その日の予定とエントリ（実績・予定・定期の回）。回の「この回だけ修正／スキップ」、エントリの編集・削除・追加、予定に金額を付ける | FR-033 | `EntryRepository`・`RecurringRepository`・`EventSource`・`Clock` | `entries`・`event_links` |
+| 日を出す | その日の予定とエントリ（実績・予定・定期の回）。回の「この回だけ修正／スキップ」、エントリの編集・削除・追加、予定に金額を付ける。保存した定期項目の回（`recurring_id` がある行）には削除を出さない `[assumed]`（`db.md` の「データのライフサイクル」） | FR-033 | `EntryRepository`・`RecurringRepository`・`EventSource`・`Clock` | `entries`・`event_links` |
 | 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は `manual`（単発の予定は `one_off`） | FR-031 | `EntryRepository`・`Clock` | `entries` |
 | 取り込む | 撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ。1 枚ずつ OCR し、確認カードを順に出す（`async.md` の ③・④） | FR-025 | `ImagePicker`・`ImageStore`・`TextRecognizer` | なし |
 | 確認カードを保存する | 金額が正の整数のときだけ保存できる（ADR 0001）。`import_key` 付きで 1 トランザクション。画像は `db.md` の「画像」のとおり | FR-029 | `EntryRepository`・`ImageStore`・`SettingsRepository` | `entries` |

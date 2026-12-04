@@ -82,5 +82,6 @@
 - `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `features.md`。K-003・G-014）
 - `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `security.md`・ADR 0007・ADR 0008。K-004）
 - `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `environment.md`。K-005・G-020）
+- `.ai/tickets/YOH-023-db-lifecycle.md` — DB 設計のデータのライフサイクルを書く（→ `db.md` の「データのライフサイクル」）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
