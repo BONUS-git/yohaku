@@ -11,6 +11,7 @@
 | 構想の見出しと FR の対応 | なし | `.ai/brief-map.md` |
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
 | システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/architecture.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
+| M1 の実装の順番（段・依存・受け入れ条件） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」 |
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
 | 段階ごとの残りの仕分け（今決める K-NNN） | なし | `.ai/triage.md` |
