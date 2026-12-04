@@ -22,4 +22,6 @@ sh scripts/test_check_roadmap.sh
 sh scripts/check_roadmap.sh
 sh scripts/test_check_brief_map.sh
 sh scripts/check_brief_map.sh
+sh scripts/test_check_design_docs.sh
+sh scripts/check_design_docs.sh
 echo "check: ok"
