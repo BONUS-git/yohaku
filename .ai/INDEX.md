@@ -11,13 +11,16 @@
 | 構想の見出しと FR の対応 | なし | `.ai/brief-map.md` |
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
 | システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/architecture.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
+| 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/architecture.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
+| 定時の処理の有無と、操作の中で動く処理の冪等性・やり直し | `.ai/diagrams/architecture.md` | `.ai/async.md` |
+| アプリの中の層の境目・差し替え口・操作の一覧 | `.ai/diagrams/architecture.md` | `.ai/api.md` |
 | M1 の実装の順番（段・依存・受け入れ条件） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」 |
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
 | 段階ごとの残りの仕分け（今決める K-NNN） | なし | `.ai/triage.md` |
 | マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
-| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
+| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md` |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
@@ -31,6 +34,9 @@
 - `.ai/requirements.md` — プロダクト要求仕様書
 - `.ai/mvp.md` — MVP（M1）の定義
 - `.ai/architecture.md` — システムアーキテクチャと技術選定
+- `.ai/db.md` — DB 設計方針（表とデータのライフサイクル）
+- `.ai/async.md` — 非同期処理の設計（定時の処理がないことと、操作の中の冪等な処理）
+- `.ai/api.md` — API 設計方針（アプリの中の層の境目と差し替え口）
 - `.ai/roadmap.md` — 開発ロードマップ
 - `.ai/gaps.md` — 持ち越し
 - `.ai/triage.md` — 仕分け（段階ごとの残り）
@@ -44,6 +50,7 @@
 - `.ai/adr/0003-materialize-occurrences-through-today.md` — 定期項目の今日以前の回を変更・削除の前に保存する
 - `.ai/adr/0004-flutter-on-device-stack.md` — Flutter と端末内の部品で両 OS のアプリを作る
 - `.ai/adr/0005-measure-ocr-with-synthetic-images.md` — OCR の精度は作った画像を実機で計測する
+- `.ai/adr/0006-store-saved-occurrences-as-entries.md` — 保存した定期項目の回をエントリの表に置く
 - `.ai/tests/test-plan.md` — テスト項目書（部品の TC・OCR の精度の計測）
 - `.ai/tickets/PRO-003-mvp-draft.md` — MVP の定義案
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
@@ -60,7 +67,7 @@
 - `.ai/tickets/YOH-013-diagram-metadata.md` — R-006 図のメタデータの書き方
 - `.ai/tickets/YOH-014-tech-stack.md` — G-001 技術スタックを決める（→ ADR 0004）
 - `.ai/tickets/YOH-015-ocr-accuracy-measurement.md` — G-002 OCR の精度を計測するやり方を決める（→ ADR 0005・`tests/test-plan.md`）
-- `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く
+- `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く（→ `db.md`・`async.md`・`api.md`・ADR 0006）
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
 - `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測を作る（TC-001〜TC-005）
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — 撮影から確認カードまでの時間を計測する（TC-006・NFR-009）
