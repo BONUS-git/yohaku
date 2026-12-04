@@ -9,7 +9,7 @@ FR-002・FR-038、ADR 0003 は段 4 の定期項目、ADR 0004 は段 1〜段 5 
 
 ```mermaid
 flowchart LR
-    design["設計文書<br/>architecture・db・security<br/>environment・tests/test-plan"]
+    design["設計文書<br/>architecture・db・async・api<br/>features・security<br/>environment・tests/test-plan"]
     review["設計のレビュー<br/>reviews/NNNN-題.md"]
     s1["段 1<br/>エントリ・月表示・手入力<br/>FR-001〜008・031〜034"]
     s2["段 2<br/>画像取り込み<br/>FR-025〜030・037・038"]
