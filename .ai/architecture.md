@@ -37,7 +37,7 @@ OS に触れない部品（回の計算・集計・保存・OCR の結果の読�
 | 予定の取得（`EventSource`） | 端末の標準カレンダーの一覧と、期間の予定を読み取る。書き込まない。予定の作成は OS 標準の作成画面を開く | FR-021・FR-022・FR-023・FR-024・NFR-012 | iOS は EventKit（Swift）、Android は CalendarContract（Kotlin）。platform channel で呼ぶ |
 | 予定への金額の紐づけ | 端末の予定の識別子に「かかりそうな金額」を付け、アプリ内に持つ。元のカレンダーには書かない | FR-019・FR-024 | Dart・保存（紐づけ先が見つからないときの扱いは `db.md`。RK-005） |
 | 画像の取り込み | カメラで撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ。写真は OS の選択画面で選び、写真の権限を求めない。撮った写真は写真アプリに保存しない。画像はアプリの保存領域にだけ置き、設定に従って OCR 後に消す。エントリを消したら画像も消す（`security.md` の「写真の保持と消去」） | FR-025・FR-037・NFR-004 | Flutter の OS 標準のカメラと写真の選択の部品 [assumed] |
-| 文字の認識（`TextRecognizer`） | 画像から文字の行と位置を取る | FR-026・NFR-004・NFR-009 | PP-OCR の検出と日本語の認識のモデル（ONNX）・ONNX Runtime Mobile |
+| 文字の認識（`TextRecognizer`） | 画像から文字の行と位置を取る | FR-026・NFR-004・NFR-009 | PP-OCR の検出と日本語の認識のモデル（ONNX）・ONNX Runtime Mobile の C API を `dart:ffi` で呼ぶ。前処理と後処理は Dart（`environment.md` の §1。G-020） |
 | レシートの読み取り | 文字の行から合計金額・日付・店名だけを取り出す（「合計」のキーワード、日付の書式、上部の行からの店名）。取れない項目は空にする | FR-026・FR-027・FR-028 | Dart |
 | 書き出し | エントリを 7 列の CSV にし、OS の共有の画面に渡す | FR-036 | Dart・OS 標準の共有の画面 [assumed] |
 
@@ -93,9 +93,10 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 | サーバー・定時の処理 | 持たない | NFR-016・ADR 0003・ADR 0004 |
 | 端末内の保護 | OS のファイルの暗号化に任せる。データを OS のバックアップと端末間の移行から外す | ADR 0007・ADR 0008（`security.md` の「個人情報の扱い」） |
 | ホスティング | 持たない。配布はアプリのストア（App Store と Google Play）の種類を使う計画 | NFR-016。登録の費用とアカウントは `gaps.md` の G-018 |
-| テスト | 純粋な Dart の部品は `flutter test` を `scripts/check.sh` からネットワークなしで動かす。OS に触れる部品は両 OS の実機で手で確かめる。OCR の精度は作った画像を両 OS の実機でネットワークなしに通して計測する | RK-007・ADR 0005。準備は `environment.md`、計測のやり方は `tests/test-plan.md` の「OCR の精度の計測」 |
+| テスト | 純粋な Dart の部品は `flutter test` を `scripts/check.sh` からネットワークなしで動かす。OS に触れる部品は両 OS の実機で手で確かめる。OCR の精度は作った画像を両 OS の実機でネットワークなしに通して計測する | RK-007・ADR 0005。準備と動かし方は `environment.md` の §2、計測のやり方は `tests/test-plan.md` の「OCR の精度の計測」 |
 
-部品の版は `environment.md` とマニフェストで決める [assumed]。
+部品の版は `environment.md` の §1 の方針で固定する（Flutter SDK は `.flutter-version`、部品は `pubspec.lock`・`Podfile.lock`・Gradle wrapper の版をコミットする） [assumed]。
+クラウドの資源を持たないので、M1 では IaC の対象がない（`environment.md` の §3）。
 
 ## 通信しないことの守り
 
@@ -108,7 +109,9 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 ## 置き場所
 
 - アプリのコードは `app/` に置く [assumed]（Flutter のプロジェクト）。純粋な Dart の部品と OS に触れる部品は、`app/lib/` の中でディレクトリを分ける [assumed]
-- OCR のモデルのファイルは `app/assets/` に置く [assumed]。モデルのライセンス（Apache-2.0）の表示をアプリに入れる
+- OCR のモデルのファイルは `app/assets/ocr/` にコミットする [assumed]。版と SHA-256 を `app/assets/ocr/models.sha256` に書き、
+  準備の台本（`scripts/prepare.sh`）と `scripts/check.sh` がネットワークなしで照らす（`environment.md` の §1）。モデルのライセンス（Apache-2.0）の表示をアプリに入れる
+- テストは、単体と結合を `app/test/`、端末での確かめを `app/integration_test/` に置く [assumed]（`environment.md` の §2）
 - OCR の精度の計測の画像を作る道具と `samples.json` は `app/tool/ocr_samples/`、描いた画像とフォントのライセンスの表示は
   `app/test_resources/ocr/` に置く [assumed]（ADR 0005）
 
