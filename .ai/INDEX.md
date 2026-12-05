@@ -88,7 +88,7 @@
 - `.ai/tickets/YOH-026-environment-master-provides.md` — R-015 `environment.md` に「マスターが用意するもの」の表と点検を足す
 - `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `tests/test-plan.md` に書き、受け持つ番号を書き入れる（G-030）
 - `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `open-questions.md`・`gaps.md` の G-014。YOH-025 の題に G-014 の子）
-- `.ai/tickets/YOH-029-stage2-and-g024-test-cases.md` — G-029 段 2 の FR と G-024 の守りの TC-032〜TC-045 を書く（K-008。YOH-025 の子）
+- `.ai/tickets/YOH-029-stage2-and-g024-test-cases.md` — G-029 段 2 の FR とカメラの権限の守りの TC-032〜TC-045 を書く（K-008。YOH-025 の子）
 - `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（YOH-025 の子）
 - `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子）
 - `.ai/tickets/YOH-032-g012-tc-owner-check.md` — G-012 境目の TC と受け持つ実装のチケットのそろいの点検（K-007。YOH-025 の子）
@@ -99,6 +99,7 @@
 - `.ai/tickets/YOH-037-stage4-implementation.md` — 段 4 定期項目と単発の予定の実装（YOH-025 の子）
 - `.ai/tickets/YOH-038-stage5-fr-test-cases.md` — 段 5 の FR（FR-036）と CSV の守りの TC を書く（YOH-025 の子）
 - `.ai/tickets/YOH-039-stage5-implementation.md` — 段 5 書き出しと通しの確認の実装（YOH-025 の子）
+- `.ai/tickets/YOH-040-g030-tc-owner-check.md` — G-030 段 1〜段 4 の TC と受け持つ実装のチケットのそろいの点検（K-009）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
