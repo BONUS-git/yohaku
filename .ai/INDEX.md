@@ -101,6 +101,7 @@
 - `.ai/tickets/YOH-039-stage5-implementation.md` — 段 5 書き出しと通しの確認の実装（YOH-025 の子）
 - `.ai/tickets/YOH-040-g030-tc-owner-check.md` — G-030 段 1〜段 4 の TC と受け持つ実装のチケットのそろいの点検（K-009）
 - `.ai/tickets/YOH-041-stage3-5-fr-test-cases-gap.md` — R-017 段 3〜段 5 の FR の TC（YOH-030・YOH-038）を済ませ、受け持つ TC の番号をそろえる
+- `.ai/tickets/YOH-042-align-environment-provides-table.md` — G-031 `environment.md` の「マスターが用意するもの」の表を今の状態にそろえる（待つチケットを YOH-033 に・場所をジョブか CI に）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
