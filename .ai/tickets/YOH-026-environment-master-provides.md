@@ -1,5 +1,5 @@
 # YOH-026 R-015 environment.md に『マスターが用意するもの』の表がない
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 

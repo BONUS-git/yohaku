@@ -1,6 +1,7 @@
 # 開発・検証環境の構築計画
 
-M1 を作って確かめる環境の計画。開発環境のスタック・検証環境・IaC の設計・しないこと・秘密の値と設定を書く。
+M1 を作って確かめる環境の計画。開発環境のスタック・検証環境・IaC の設計・しないこと・秘密の値と設定と、
+マスターが用意するもの（最後の節。秘書が読み取ってマスターにチケットを出す）を書く。
 前提は ADR 0004（Flutter と端末内の部品。サーバーを持たない）・ADR 0005（OCR の精度は作った画像を実機で計測する）・
 ADR 0007（端末内のデータの暗号化は OS に任せる）・ADR 0008（OS のバックアップから外す）と、`architecture.md`・
 `security.md`・`tests/test-plan.md`。この文書は計画で、ここに書いた準備の台本と点検は段 1（`app/` を作る段）で形にする
@@ -33,7 +34,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 - Flutter SDK の版は、`app/` の `.flutter-version`（版の文字列 1 行）で固定する。準備の台本と秘書の CI はこのファイルの版を使う
 - Dart の部品は `pubspec.yaml` の範囲と、コミットする `pubspec.lock` で固定する
 - iOS の部品は `Podfile.lock` を、Android は Gradle wrapper の版（`gradle-wrapper.properties`）と依存の版をコミットして固定する
-- この文書には版の数字を書かない。版の正本は上のファイルで、版を上げるときはそのファイルだけを変える（文書と版が食い違わないため）
+- この文書には固定する版の数字を書かない。版の正本は上のファイルで、版を上げるときはそのファイルだけを変える（文書と版が食い違わないため）。
+  「マスターが用意するもの」の表の「主版」は大きな線（stable の系列・JDK 17・対応する OS の最低の版）だけを書く
 - 部品を足す・版を上げるときは、`security.md` の「部品を足すときの確かめ方」（RK-002）のとおり lock の差分と通信の有無を確かめる
 - OCR のモデル（PP-OCR の検出と日本語の認識。ONNX）のファイルは `app/assets/ocr/` にコミットし、版と SHA-256 を
   `app/assets/ocr/models.sha256` に書く。準備の台本も `check.sh` もモデルを取らず、コミットしたファイルをこの値と照らすだけにする。
@@ -141,3 +143,23 @@ M2 以降でクラウドの資源が要りうるのは、Google Calendar API と
 
 - M1 の秘書の CI は署名しないので、CI に秘密の値を置かない
 - これらがレポジトリに入らないことは、段 1 で `.gitignore` と `check.sh` の点検にする（`gaps.md` の G-025・`security.md` の脅威の表）
+
+## マスターが用意するもの
+
+M1 を作って確かめるのに、ジョブ・CI・開発機の側で用意が要るもの。種類と置く場所だけを書き、アカウントの ID・
+プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。主版の値と場所の振り分けは `[assumed]`。
+「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境、「開発機（マスター）」は
+マスターが実機をつなぐ macOS の開発機（§1・§2）。
+
+| 道具 | 主版 | 場所 | 確かめ方 | 待つチケット |
+|---|---|---|---|---|
+| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブと CI `[assumed]` | `flutter --version` | 題に G-025 を含む段 1 のチケット（未起票） |
+| Xcode | iOS 17 を対象にビルドできる版 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | 題に G-025 を含む段 1 のチケット（未起票） |
+| CocoaPods | 正本は `app/ios/Podfile.lock` `[assumed]` | ジョブ `[assumed]` | `pod --version` | 題に G-025 を含む段 1 のチケット（未起票） |
+| Android SDK | API 26 以上を対象にビルドできるコマンドラインの道具と platform `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | 題に G-025 を含む段 1 のチケット（未起票） |
+| JDK 17 | 17 `[assumed]` | ジョブ `[assumed]` | `java --version` | 題に G-025 を含む段 1 のチケット（未起票） |
+| iOS の実機 | iOS 17 以上 `[assumed]` | 開発機（マスター） `[assumed]` | `flutter devices` に出る | 段 1 の動作確認・YOH-018・YOH-019 |
+| Android の実機 | Android 8.0（API 26）以上 `[assumed]` | 開発機（マスター） `[assumed]` | `flutter devices` に出る | 段 1 の動作確認・YOH-018・YOH-019 |
+| Apple ID（費用のかからない開発用の署名） | 個人のアカウント `[assumed]` | 開発機（マスター）の Xcode `[assumed]` | iOS の実機に開発版を入れられる | 段 1 の動作確認・YOH-018・YOH-019 |
+
+- ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）
