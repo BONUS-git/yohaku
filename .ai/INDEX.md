@@ -87,6 +87,7 @@
 - `.ai/tickets/YOH-025-unblock-k006-k007.md` — R-014 K-006・K-007 を子チケット（G-019・G-014・G-012・G-025・G-020・G-024・段 3・段 4）にして動かす
 - `.ai/tickets/YOH-026-environment-master-provides.md` — R-015 `environment.md` に「マスターが用意するもの」の表と点検を足す
 - `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `tests/test-plan.md` に書く（段 2 と G-024 は G-029、受け持つ番号は G-030）
+- `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `open-questions.md`・`gaps.md` の G-014。YOH-025 の題に G-014 の子）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
