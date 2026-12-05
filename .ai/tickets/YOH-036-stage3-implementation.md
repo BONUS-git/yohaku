@@ -1,0 +1,34 @@
+# YOH-036 段 3 カレンダーの予定を実装する
+状態: open
+M: M1
+種類: 実装
+
+## 目的
+
+`.ai/roadmap.md` の M1 の段 3（FR-021〜FR-024）と、段 1 の FR-032・FR-033 の予定の表示の部分を実装する。ここで中心の体験が
+端から端まで通る。YOH-025 の子。
+
+## 依存
+
+- YOH-034（段 2）の受け入れ確認を満たしていること
+- YOH-030（段 3 の FR の TC）が done であること。それまでは実装に入らない
+- 設計文書: `architecture.md`（差し替えられる予定の取得。NFR-012）・`security.md`（カレンダーの権限。NFR-005・NFR-006）・
+  `api.md` の `EventSource`・ADR 0004
+
+## 受け持つ TC
+
+TC-025・TC-028（`.ai/tests/test-plan.md`）と、YOH-030 が足す段 3 の FR の TC
+
+## 範囲
+
+- `EventSource` の両 OS の実装（iOS は EventKit、Android は CalendarContract を platform channel で呼ぶ）・表示するカレンダーの
+  選択・月表示と日の一覧への予定の表示・OS 標準の予定の作成画面を開く入口
+- カレンダーに書き込まない（FR-024）
+
+## 受け入れ確認
+
+- 受け持つ TC の「自動」のすべてが `sh scripts/check.sh` から動いて通る
+- カレンダーの経路の守り（`security.md` の「権限」: 断られたとき・取り消されたときに手入力と月表示が使える）が TC で確かめられている
+- `report.md` の「動作確認」に、流れの 2 を iOS と Android の両方で通した記録と、段 2 で撮った支出と予定が同じ日に月表示に出た記録と、
+  カレンダーの権限を許可しないときに手入力と月表示が使えた記録がある
+- `sh scripts/check.sh` が通る

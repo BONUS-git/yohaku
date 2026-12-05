@@ -59,7 +59,7 @@
 - `.ai/adr/0006-store-saved-occurrences-as-entries.md` — 保存した定期項目の回をエントリの表に置く
 - `.ai/adr/0007-rely-on-os-encryption.md` — 端末内のデータの暗号化は OS に任せる
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
-- `.ai/tests/test-plan.md` — テスト項目書（段 1 の FR の受け入れ確認・部品の TC・OCR の精度の計測）
+- `.ai/tests/test-plan.md` — テスト項目書（段 1・段 2 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/tickets/PRO-003-mvp-draft.md` — MVP の定義案
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
@@ -84,10 +84,21 @@
 - `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `environment.md`。K-005・G-020）
 - `.ai/tickets/YOH-023-db-lifecycle.md` — DB 設計のデータのライフサイクルを書く（→ `db.md` の「データのライフサイクル」）
 - `.ai/tickets/YOH-024-async-idempotency.md` — 非同期処理の冪等性とやり直しを書く（→ `async.md` の処理ごとの節・G-027・G-028）
-- `.ai/tickets/YOH-025-unblock-k006-k007.md` — R-014 K-006・K-007 を子チケット（G-019・G-014・G-012・G-025・G-020・G-024・段 3・段 4）にして動かす
+- `.ai/tickets/YOH-025-unblock-k006-k007.md` — R-014 K-006・K-007 を子チケット（YOH-028〜YOH-039）にして動かす（K-008・K-009 も同じ変更）
 - `.ai/tickets/YOH-026-environment-master-provides.md` — R-015 `environment.md` に「マスターが用意するもの」の表と点検を足す
-- `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `tests/test-plan.md` に書く（段 2 と G-024 は G-029、受け持つ番号は G-030）
+- `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `tests/test-plan.md` に書き、受け持つ番号を書き入れる（G-030）
 - `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `open-questions.md`・`gaps.md` の G-014。YOH-025 の題に G-014 の子）
+- `.ai/tickets/YOH-029-stage2-and-g024-test-cases.md` — G-029 段 2 の FR と G-024 の守りの TC-032〜TC-045 を書く（K-008。YOH-025 の子）
+- `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（YOH-025 の子）
+- `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子）
+- `.ai/tickets/YOH-032-g012-tc-owner-check.md` — G-012 境目の TC と受け持つ実装のチケットのそろいの点検（K-007。YOH-025 の子）
+- `.ai/tickets/YOH-033-stage1-implementation.md` — G-025 段 1 エントリ・月表示・手入力の実装（YOH-025 の子）
+- `.ai/tickets/YOH-034-stage2-implementation.md` — G-020 段 2 画像取り込みの実装（YOH-025 の子）
+- `.ai/tickets/YOH-035-security-guard-checks.md` — G-024 両 OS でカメラの権限を断ったときを手で確かめる（YOH-025 の子。(a) の自動の点検は YOH-033）
+- `.ai/tickets/YOH-036-stage3-implementation.md` — 段 3 カレンダーの予定の実装（YOH-025 の子）
+- `.ai/tickets/YOH-037-stage4-implementation.md` — 段 4 定期項目と単発の予定の実装（YOH-025 の子）
+- `.ai/tickets/YOH-038-stage5-fr-test-cases.md` — 段 5 の FR（FR-036）と CSV の守りの TC を書く（YOH-025 の子）
+- `.ai/tickets/YOH-039-stage5-implementation.md` — 段 5 書き出しと通しの確認の実装（YOH-025 の子）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）

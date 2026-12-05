@@ -1,0 +1,35 @@
+# YOH-034 G-020 段 2 画像取り込みを実装する
+状態: open
+M: M1
+種類: 実装
+
+## 目的
+
+`.ai/roadmap.md` の M1 の段 2（FR-025〜FR-030・FR-037・FR-038）を実装する。`.ai/gaps.md` の G-020 の仮の既定
+（`environment.md` の §1 の「OCR の呼び方」: ONNX Runtime Mobile の C API を `dart:ffi` で呼び、前処理と後処理は Dart）を
+形にし、作ってから見直す。YOH-025 の子。
+
+## 依存
+
+- YOH-033（段 1）の受け入れ確認を満たしていること
+- YOH-029（段 2 の TC）が done であること（done）。それまでは実装に入らない
+- 設計文書: `security.md`（カメラと写真の権限・画像の保存）・`environment.md`（§1・§2）・`api.md`・`async.md` の ③ ④・ADR 0001・ADR 0004
+- 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは YOH-018・YOH-019 のまま
+
+## 受け持つ TC
+
+TC-032・TC-033・TC-034・TC-035・TC-036・TC-037・TC-038・TC-039・TC-040・TC-041（`.ai/tests/test-plan.md`）
+
+## 範囲
+
+- 撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ取り込み、`TextRecognizer` の ONNX Runtime の実装、読み取りの
+  ドメインの関数、確認カード、まとめての取り込み、画像の保存と掃除と自動削除
+- 呼び方を作ってみて仮の既定と変わったら、`environment.md` の §1 と `gaps.md` の G-020 を同じ変更で今の状態に直す
+
+## 受け入れ確認
+
+- 受け持つ TC のすべてが `sh scripts/check.sh` から自動で動いて通る
+- 取り込みの経路の守り（`security.md` の「経路ごとの断る条件と流量の上限」: JPEG・PNG・HEIC だけ・30 枚まで・長辺 4,000px に縮める・
+  金額と字数の上限）が TC-033・TC-041 で確かめられている
+- `report.md` の「動作確認」に、流れの 4 を iOS と Android の両方でネットワークなしで通した記録と、NFR-009 と OCR の精度の計測の結果がある
+- `sh scripts/check.sh` が通る
