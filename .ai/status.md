@@ -4,13 +4,13 @@
 
 - 段階: 設計（詳細）
 - 今の M: M1
-- 点検 1 件
+- 点検 0
 - 今決める 0
 
 ## 達成の事実
 - [x] MVP（`.ai/mvp.md`）をマスターが確かめている
 - [x] `.ai/roadmap.md` に今の M（M1）の FR の一覧がある
-- [ ] 今の M（M1）の範囲の点検が 0 件
+- [x] 今の M（M1）の範囲の点検が 0 件
 - [x] この段階の最新の仕分け（`.ai/triage.md`）があり、「今決める」が 0 件
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
@@ -25,4 +25,3 @@
 - G-020（M1）ONNX Runtime を Dart から呼ぶ方法と、PP-OCR の検出・認識の前処理と後処理は `environment.md` の §1 の「OCR の呼び方」に仮の既定として書いてある `[assumed]`。形にするのは段 2（OCR）の実装の YOH-034（題に G-020。受け持つ TC は `tests/test-plan.md` の TC-032〜TC-041 で、YOH-029 が書いた）。作ってから見直す。公式の ONNX Runtime Mobile の C API を `dart:ffi` で直に呼び（第三者の包みを使わない）、前処理と後処理は Dart で書いて端末なしで単体テストする。ADR 0004 は置き換えない（呼び方は差し替え口 `TextRecognizer` の内側に閉じ、あとで変えても安い）。危うさ（ffi の結び付けを保つ手間・Dart の処理が NFR-009 の時間を食うこと）の扱いは `open-questions.md` の RK-001
 - G-024（M1）security.md` の守りの確かめを、M1 の段に乗せる。`app/` がまだないので、今は点検できない。(a) 段 1（`app/` を作る）で `scripts/check.sh` に自動の点検を足す: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の YOH-033（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]
 - G-025（M1）environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` を足す: `.flutter-version` の Flutter SDK を確かめ、`flutter pub get` で依存を取り、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。段 1 のチケットは YOH-033（題に G-025）で、その受け入れ確認に (a)〜(c) がある。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029） `[assumed]
-- G-031（M1）environment.md` の「マスターが用意するもの」の表を今の状態にそろえる。(a) Flutter SDK・Xcode・CocoaPods・Android SDK・JDK 17 の「待つチケット」を「題に G-025 を含む段 1 のチケット（未起票）」から YOH-033 にする。(b) iOS の実機・Android の実機・Apple ID の 3 行は `場所` の列が指示の形（ジョブ か CI）ではない「開発機（マスター）」なので、表の外の箇条書き（マスターの手元で用意するもの）に移す `[assumed]`。表の 1 列目の 5 つの道具と 5 列の見出しは `scripts/check_environment.sh` の点検のまま残す。M1 の FR を指さない軽微な直しで、あとで変えても安いので暫定。向かう M は、`environment.md` を次に触るのが M1 の YOH-033・YOH-034 だから M1。直すまでの影響: 秘書がこの表を読んでマスターにチケットを出すとき（DLG-20）に、待つ先を YOH-033 に結び付けられない。M1 の実装は止めない。受け持つのは題に G-031 だけを入れた `environment.md` だけのチケット（YOH-033 の題は G-025 なので混ぜない）
