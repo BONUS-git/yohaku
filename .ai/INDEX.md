@@ -59,7 +59,7 @@
 - `.ai/adr/0006-store-saved-occurrences-as-entries.md` — 保存した定期項目の回をエントリの表に置く
 - `.ai/adr/0007-rely-on-os-encryption.md` — 端末内のデータの暗号化は OS に任せる
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
-- `.ai/tests/test-plan.md` — テスト項目書（部品の TC・OCR の精度の計測）
+- `.ai/tests/test-plan.md` — テスト項目書（段 1 の FR の受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/tickets/PRO-003-mvp-draft.md` — MVP の定義案
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
@@ -86,7 +86,7 @@
 - `.ai/tickets/YOH-024-async-idempotency.md` — 非同期処理の冪等性とやり直しを書く（→ `async.md` の処理ごとの節・G-027・G-028）
 - `.ai/tickets/YOH-025-unblock-k006-k007.md` — R-014 K-006・K-007 を子チケット（G-019・G-014・G-012・G-025・G-020・G-024・段 3・段 4）にして動かす
 - `.ai/tickets/YOH-026-environment-master-provides.md` — R-015 `environment.md` に「マスターが用意するもの」の表と点検を足す
-- `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1・段 2 の FR と G-012・G-024 の TC を `tests/test-plan.md` に書く（YOH-025 の子のあと）
+- `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `tests/test-plan.md` に書く（段 2 と G-024 は G-029、受け持つ番号は G-030）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
