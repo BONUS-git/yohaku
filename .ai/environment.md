@@ -146,20 +146,23 @@ M2 以降でクラウドの資源が要りうるのは、Google Calendar API と
 
 ## マスターが用意するもの
 
-M1 を作って確かめるのに、ジョブ・CI・開発機の側で用意が要るもの。種類と置く場所だけを書き、アカウントの ID・
+M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用意が要るもの。種類と置く場所だけを書き、アカウントの ID・
 プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。主版の値と場所の振り分けは `[assumed]`。
-「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境、「開発機（マスター）」は
-マスターが実機をつなぐ macOS の開発機（§1・§2）。
+「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境。表の場所はジョブか CI だけ。
+手元で用意するものは表の下の箇条書き（`gaps.md` の G-031）。
 
 | 道具 | 主版 | 場所 | 確かめ方 | 待つチケット |
 |---|---|---|---|---|
-| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブと CI `[assumed]` | `flutter --version` | 題に G-025 を含む段 1 のチケット（未起票） |
-| Xcode | iOS 17 を対象にビルドできる版 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | 題に G-025 を含む段 1 のチケット（未起票） |
-| CocoaPods | 正本は `app/ios/Podfile.lock` `[assumed]` | ジョブ `[assumed]` | `pod --version` | 題に G-025 を含む段 1 のチケット（未起票） |
-| Android SDK | API 26 以上を対象にビルドできるコマンドラインの道具と platform `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | 題に G-025 を含む段 1 のチケット（未起票） |
-| JDK 17 | 17 `[assumed]` | ジョブ `[assumed]` | `java --version` | 題に G-025 を含む段 1 のチケット（未起票） |
-| iOS の実機 | iOS 17 以上 `[assumed]` | 開発機（マスター） `[assumed]` | `flutter devices` に出る | 段 1 の動作確認・YOH-018・YOH-019 |
-| Android の実機 | Android 8.0（API 26）以上 `[assumed]` | 開発機（マスター） `[assumed]` | `flutter devices` に出る | 段 1 の動作確認・YOH-018・YOH-019 |
-| Apple ID（費用のかからない開発用の署名） | 個人のアカウント `[assumed]` | 開発機（マスター）の Xcode `[assumed]` | iOS の実機に開発版を入れられる | 段 1 の動作確認・YOH-018・YOH-019 |
+| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブと CI `[assumed]` | `flutter --version` | YOH-033 |
+| Xcode | iOS 17 を対象にビルドできる版 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | YOH-033 |
+| CocoaPods | 正本は `app/ios/Podfile.lock` `[assumed]` | ジョブ `[assumed]` | `pod --version` | YOH-033 |
+| Android SDK | API 26 以上を対象にビルドできるコマンドラインの道具と platform `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | YOH-033 |
+| JDK 17 | 17 `[assumed]` | ジョブ `[assumed]` | `java --version` | YOH-033 |
+
+マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
+
+- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-018・YOH-019
+- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-018・YOH-019
+- Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-018・YOH-019
 
 - ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）
