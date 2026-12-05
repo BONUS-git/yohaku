@@ -16,7 +16,7 @@ M: M1
 
 ## 受け持つ TC
 
-TC-015・TC-026・TC-029・TC-031（`.ai/tests/test-plan.md`）と、YOH-030 が足す段 4 の FR の TC
+TC-015・TC-026・TC-029・TC-031・TC-056〜TC-079（`.ai/tests/test-plan.md`）
 
 ## 範囲
 

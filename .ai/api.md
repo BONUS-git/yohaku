@@ -57,11 +57,14 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 
 | メソッド | 引数 | 結果 | FR |
 |---|---|---|---|
-| `listCalendars` | なし | カレンダーの一覧（識別子・名前・色）／権限なし／使えない | FR-021・FR-022 |
-| `eventsIn` | カレンダーの識別子の集合・期間（開始日・終了日） | 予定の一覧（`event_id`・`external_id`・`calendar_id`・題・開始・終了・終日・繰り返しか）／権限なし／使えない | FR-021 |
+| `listCalendars` | なし | カレンダーの一覧（識別子・名前・色）／権限なし／使えない。権限をまだ求めていなければ、OS の確認の画面で求める | FR-021・FR-022 |
+| `eventsIn` | カレンダーの識別子の集合（`visible_calendars` が未設定なら「すべて」）・期間（開始日・終了日） | 予定の一覧（`event_id`・`external_id`・`calendar_id`・題・開始・終了・終日・繰り返しか）／権限なし／使えない。権限を求めず、まだ求めていない・断られた・取り消されたときは「権限なし」 | FR-021 |
 | `openCreateScreen` | 初期の日付 | OS 標準の作成画面を開く。作られた予定は次の読み取りで出る | FR-023 |
 
 - **書き込みのメソッドを持たない**（FR-024）。予定の作成・編集は OS 標準の画面に任せる
+- 権限を求めるのは `listCalendars` だけで、呼ぶのは「カレンダーを選ぶ」と「予定に金額を付ける」の操作だけ（`security.md` の
+  「権限」）。月を出す・日を出す操作は `eventsIn` だけを呼ぶので、起動して月表示を出しても権限を求めない（`mvp.md` の
+  流れの 1） `[assumed]`
 - 結果は「予定の一覧」「権限なし」「使えない」のどれかの型で返し、例外で操作を止めない。権限なし・使えないときは、
   月表示は予定なしで続ける（NFR-006）
 - 実装は iOS は EventKit、Android は CalendarContract（ADR 0004）。Google Calendar API の直接連携に替えるときは、
@@ -114,8 +117,9 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 | 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は `manual`（単発の予定は `one_off`） | FR-031 | `EntryRepository`・`Clock` | `entries` |
 | 取り込む | 撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ。1 枚ずつ OCR し、確認カードを順に出す（`async.md` の ③・④） | FR-025 | `ImagePicker`・`ImageStore`・`TextRecognizer` | なし |
 | 確認カードを保存する | 金額が正の整数のときだけ保存できる（ADR 0001）。`import_key` 付きで 1 トランザクション。画像は `db.md` の「画像」のとおり | FR-029 | `EntryRepository`・`ImageStore`・`SettingsRepository` | `entries` |
-| 定期項目を管理する | 一覧（名前・周期・目安金額・次回の日付）、追加・編集・終了・削除（`async.md` の ①・②）、各回の履歴 | FR-035 | `RecurringRepository`・`EntryRepository`・`Clock` | `recurring_items`・`entries` |
+| 定期項目を管理する | 一覧（名前・周期・目安金額・次回の日付）、追加・編集・終了・削除（`async.md` の ①・②）、各回の履歴。次回の日付は明日以後の最初の回（スキップした回を飛ばす。なければ出さない）。終了は終了日を今日にする編集で、① を通る。明日以後の保存した回（修正・スキップしたもの）は ADR 0003 のとおり残す。開始日が明日以後の項目には終了を出さない（削除だけ）。履歴は今日以前の回（保存した回と未保存の回）を新しい順に出す `[assumed]` | FR-035 | `RecurringRepository`・`EntryRepository`・`Clock` | `recurring_items`・`entries` |
 | 定期項目の登録の案内を出す | 登録画面に、カードの引き落としを定期項目にしないよう 1 行で案内する（二重計上を避ける）。確認や閉じる操作を求めない `[assumed]` | FR-017 | なし | なし |
+| 予定に金額を付ける | 日の詳細で端末の予定を選び、金額を入れる。種別は支出、利用先・内容は予定の題、日付は予定の開始日が初期値 `[assumed]`。題が 100 字（書記素で数える）を超えるときは、利用先の初期値を題の先頭の 100 字にし、そのまま保存できる。`title_snapshot` には題を切り詰めずに写す `[assumed]`。`source = 'one_off'` のエントリと `event_links` の行を 1 トランザクションで作る（`db.md` の「予定との紐づけ」）。権限をまだ求めていなければ、選ぶ前に `listCalendars` で求める | FR-019 | `EventSource`・`EntryRepository`・`Clock` | `entries`・`event_links` |
 | カレンダーを選ぶ | `listCalendars` の一覧から表示するものを選ぶ | FR-022 | `EventSource`・`SettingsRepository` | `settings` |
 | 予定を作る | OS 標準の作成画面を開く | FR-023 | `EventSource` | なし |
 | CSV を書き出す | 下の「CSV」 | FR-036 | `EntryRepository`・`RecurringRepository`・`Clock`・`ShareTarget` | なし |

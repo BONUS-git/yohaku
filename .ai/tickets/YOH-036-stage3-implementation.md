@@ -17,13 +17,14 @@ M: M1
 
 ## 受け持つ TC
 
-TC-025・TC-028（`.ai/tests/test-plan.md`）と、YOH-030 が足す段 3 の FR の TC
+TC-025・TC-028・TC-046〜TC-055（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
 - `EventSource` の両 OS の実装（iOS は EventKit、Android は CalendarContract を platform channel で呼ぶ）・表示するカレンダーの
   選択・月表示と日の一覧への予定の表示・OS 標準の予定の作成画面を開く入口
-- カレンダーに書き込まない（FR-024）
+- カレンダーに書き込まない（FR-024）。`EventSource` のメソッドと両 OS のソースに書き込みの API がないことを確かめる点検を
+  `scripts/check.sh` に足す（TC-050）
 
 ## 受け入れ確認
 
