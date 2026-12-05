@@ -59,7 +59,7 @@
 - `.ai/adr/0006-store-saved-occurrences-as-entries.md` — 保存した定期項目の回をエントリの表に置く
 - `.ai/adr/0007-rely-on-os-encryption.md` — 端末内のデータの暗号化は OS に任せる
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
-- `.ai/tests/test-plan.md` — テスト項目書（段 1・段 2 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
+- `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 4 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/tickets/PRO-003-mvp-draft.md` — MVP の定義案
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
@@ -89,7 +89,7 @@
 - `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `tests/test-plan.md` に書き、受け持つ番号を書き入れる（G-030）
 - `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `open-questions.md`・`gaps.md` の G-014。YOH-025 の題に G-014 の子）
 - `.ai/tickets/YOH-029-stage2-and-g024-test-cases.md` — G-029 段 2 の FR とカメラの権限の守りの TC-032〜TC-045 を書く（K-008。YOH-025 の子）
-- `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（YOH-025 の子）
+- `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（TC-046〜TC-079。YOH-025 の子）
 - `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子）
 - `.ai/tickets/YOH-032-g012-tc-owner-check.md` — G-012 境目の TC と受け持つ実装のチケットのそろいの点検（K-007。YOH-025 の子）
 - `.ai/tickets/YOH-033-stage1-implementation.md` — G-025 段 1 エントリ・月表示・手入力の実装（YOH-025 の子）
