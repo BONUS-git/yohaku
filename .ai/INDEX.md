@@ -19,7 +19,8 @@
 | M1 の実装の順番（段・依存・受け入れ条件） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」 |
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
-| 段階ごとの残りの仕分け（今決める K-NNN） | なし | `.ai/triage.md` |
+| 段階ごとの残りの仕分け（今決める K-NNN・チケットのある open の文書のチケット） | なし | `.ai/triage.md`（冒頭の決まり）・`.ai/roadmap.md` の M1 の「依存」の「着手の前に済ませるチケット」 |
+| 失敗と再発防止 | なし | `.ai/retros.md` |
 | マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
@@ -45,7 +46,8 @@
 - `.ai/environment.md` — 開発・検証環境の構築計画（スタック・検証環境・IaC の設計・しないこと・秘密の値と設定・マスターが用意するもの）
 - `.ai/roadmap.md` — 開発ロードマップ
 - `.ai/gaps.md` — 持ち越し
-- `.ai/triage.md` — 仕分け（段階ごとの残り）
+- `.ai/triage.md` — 仕分け（段階ごとの残り。open の文書のチケットも数える）
+- `.ai/retros.md` — 失敗の記録（問題・根本原因・気づけなかった理由・再発防止）
 - `.ai/open-questions.md` — 未確定事項・リスク・矛盾
 - `.ai/status.md` — 進捗の写し（秘書が書く）
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
@@ -102,6 +104,7 @@
 - `.ai/tickets/YOH-040-g030-tc-owner-check.md` — G-030 段 1〜段 4 の TC と受け持つ実装のチケットのそろいの点検（K-009）
 - `.ai/tickets/YOH-041-stage3-5-fr-test-cases-gap.md` — R-017 段 3〜段 5 の FR の TC（YOH-030・YOH-038）を済ませ、受け持つ TC の番号をそろえる
 - `.ai/tickets/YOH-042-align-environment-provides-table.md` — G-031 `environment.md` の「マスターが用意するもの」の表を今の状態にそろえる（待つチケットを YOH-033 に・場所をジョブか CI に）
+- `.ai/tickets/YOH-043-count-open-doc-tickets-in-triage.md` — R-019 仕分けが open の文書のチケットを残りに数えない（→ `triage.md` の冒頭の決まり・`roadmap.md` の M1 の「依存」・`retros.md`）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）

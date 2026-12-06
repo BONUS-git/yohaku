@@ -6,10 +6,12 @@
 
 FR-001〜FR-038 はすべて M1 で、M1 の実装は `roadmap.md` の「実装の段」の段 1〜5 の順に進める。ADR 0001 は段 1・段 2 の
 FR-002・FR-038、ADR 0003 は段 4 の定期項目、ADR 0004 は段 1〜段 5 のすべての段の技術スタックにかかわる。対応する文書は `roadmap.md`・`mvp.md`・`gaps.md`。
+設計文書の箱は、`roadmap.md` の M1 の「依存」の「着手の前に済ませるチケット」（`種類:` が実装でない open の
+チケット）を、そこに書いた順に done にすることも含む。
 
 ```mermaid
 flowchart LR
-    design["設計文書<br/>architecture・db・async・api<br/>features・security<br/>environment・tests/test-plan"]
+    design["設計文書<br/>architecture・db・async・api<br/>features・security<br/>environment・tests/test-plan<br/>種類が実装でない open のチケットを done に"]
     review["設計のレビュー<br/>reviews/NNNN-題.md"]
     s1["段 1<br/>エントリ・月表示・手入力<br/>FR-001〜008・031〜034"]
     s2["段 2<br/>画像取り込み<br/>FR-025〜030・037・038"]
