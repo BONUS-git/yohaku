@@ -1,12 +1,15 @@
-/* 案 A「紙の余白」: 月表示が主役。生成りの紙と墨の色、広い余白。外のフォント・画像は使わない */
+/* 案 A「紙の余白」配色 1「白の地」: 月表示が主役。白の地に灰のカード、強調と操作は #7f031a。外のフォント・画像は使わない */
 :root {
-  --paper: #faf8f3;      /* 地 */
-  --sheet: #ffffff;      /* カード */
-  --ink: #1f1d1a;        /* 文字（地に対して 15.9:1） */
-  --muted: #5e5a53;      /* 補助の文字（地に対して 6.5:1） */
-  --rule: #d8d3c8;       /* 罫線（文字には使わない） */
-  --income: #2f6b4f;     /* 収入（地に対して 5.9:1。色だけに頼らず「+」も付ける） */
-  --today: #1f1d1a;
+  --paper: #ffffff;        /* 地 */
+  --sheet: #f0f2f5;        /* カード・ボタン（メイン） */
+  --soft: #f5f5f5;         /* 入力・選んだ日・注記（アクセント） */
+  --accent-main: #7f031a;  /* 強調と操作（メインサブ。白の字に対して 10.9:1、地に対して 10.9:1） */
+  --on-accent: #ffffff;    /* #7f031a の上の字 */
+  --ink: #1f1d1a;          /* 文字（地に対して 16.9:1、カードに対して 15.1:1） */
+  --muted: #5e5a53;        /* 補助の文字（地に対して 6.9:1、カードに対して 6.1:1） */
+  --rule: #d8d3c8;         /* 罫線（文字には使わない） */
+  --income: #2f6b4f;       /* 収入（地に対して 6.3:1、カードに対して 5.6:1。色だけに頼らず「+」も付ける） */
+  --today: var(--accent-main);
   --gap: 16px;
   --radius: 6px;
   --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
@@ -69,7 +72,7 @@ p { margin: 0; }
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
+  border-top: 2px solid var(--accent-main);
   border-bottom: 1px solid var(--rule);
   padding: 10px 0;
   margin-bottom: 20px;
@@ -101,10 +104,10 @@ p { margin: 0; }
 .cal .out .d { color: var(--muted); }
 .cal .today .d {
   background: var(--today);
-  color: var(--paper);
+  color: var(--on-accent);
   border-radius: 11px;
 }
-.cal .sel { background: var(--sheet); outline: 1px solid var(--ink); outline-offset: -1px; }
+.cal .sel { background: var(--soft); outline: 2px solid var(--accent-main); outline-offset: -2px; }
 .ev {
   display: block;
   width: 6px; height: 6px;
@@ -190,7 +193,7 @@ p { margin: 0; }
   cursor: pointer;
 }
 .btn.small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
-.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--accent-main); border-color: var(--accent-main); color: var(--on-accent); }
 .btn.wide { display: block; width: 100%; }
 .btn[disabled] {
   background: var(--paper);
@@ -224,7 +227,7 @@ p { margin: 0; }
   color: var(--muted);
   padding: 8px 0 14px;
 }
-.tabbar a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.tabbar a[aria-current="page"] { color: var(--accent-main); font-weight: 600; }
 .tabbar svg { display: block; margin: 0 auto 2px; }
 
 /* 画像取り込みの入口（月表示の右下） */
@@ -235,8 +238,8 @@ p { margin: 0; }
   display: flex;
   align-items: center;
   gap: 6px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent-main);
+  color: var(--on-accent);
   text-decoration: none;
   border-radius: 28px;
   padding: 12px 18px;
@@ -254,7 +257,7 @@ p { margin: 0; }
   min-height: 44px;
   font: inherit;
   color: var(--ink);
-  background: var(--sheet);
+  background: var(--soft);
   border: 1px solid var(--rule);
   border-bottom: 1px solid var(--ink);
   border-radius: 0;
@@ -280,7 +283,7 @@ textarea.input { min-height: 72px; }
   min-height: 44px;
 }
 .seg label + label span { border-left: 1px solid var(--ink); }
-.seg input:checked + span { background: var(--ink); color: var(--paper); }
+.seg input:checked + span { background: var(--accent-main); color: var(--on-accent); }
 .seg input:focus-visible + span { outline: 2px solid var(--income); outline-offset: -4px; }
 
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -297,12 +300,12 @@ textarea.input { min-height: 72px; }
   margin: 0;
 }
 .check { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ink); flex: none; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent-main); flex: none; }
 .check .sub { display: block; font-size: 13px; color: var(--muted); }
 
 .note {
-  border-left: 3px solid var(--ink);
-  background: var(--sheet);
+  border-left: 3px solid var(--accent-main);
+  background: var(--soft);
   padding: 10px 12px;
   font-size: 14px;
   margin: 12px 0 18px;

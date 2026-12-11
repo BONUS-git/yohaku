@@ -15,10 +15,11 @@
   }
   main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
   h1 { font-size: 24px; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
   p { margin: 0 0 12px; }
   .muted { color: #5e5a53; font-size: 14px; }
-  ul { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 16px; }
-  li a {
+  ul.opts { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 16px; }
+  .opts a {
     display: flex;
     gap: 16px;
     align-items: center;
@@ -28,36 +29,43 @@
     color: inherit;
     text-decoration: none;
   }
-  li a:hover, li a:focus-visible { border-color: #1f1d1a; }
-  li svg { flex: none; }
+  .opts a:hover, .opts a:focus-visible { border-color: #7f031a; }
+  .opts svg { flex: none; }
   .name { display: block; font-size: 18px; font-weight: 600; }
   .desc { display: block; font-size: 14px; color: #5e5a53; }
+  .swatches { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .swatches li { display: flex; gap: 12px; align-items: center; font-size: 14px; }
+  .swatches svg { flex: none; }
+  code { font-size: 13px; }
   .pages { font-size: 14px; }
-  .pages a { color: #1f1d1a; }
 </style>
 </head>
 <body>
 <main>
   <h1>余白 — 画面のデザインの案</h1>
-  <p>MVP（M1）の中心の体験と、M1 の機能の画面のモックです。3 つの案から 1 つを選んでください。</p>
-  <p class="muted">静的な HTML と CSS だけで、押しても保存や画面の変化はしません。中身はすべて架空のデータです（今日は 2026-12-11（金）として描いています）。意図と案ごとの違いは <code>.ai/design/notes.md</code> にあります。</p>
+  <p>案 A「紙の余白」（月表示が主役）の 2 つの配色です。画面と中身は同じで、色だけが違います。どちらか 1 つを選んでください。</p>
+  <p class="muted">静的な HTML と CSS だけで、押しても保存や画面の変化はしません。中身はすべて架空のデータです（今日は 2026-12-11（金）として描いています）。意図と配色の役目は <code>.ai/design/notes.md</code> にあります。</p>
 
-  <ul>
+  <ul class="opts">
     <li><a href="a-paper/index.html">
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#faf8f3" stroke="#d8d3c8"/><path d="M10 20h44M10 30h44M10 40h44M10 50h44M21 20v34M32 20v34M43 20v34" stroke="#d8d3c8"/><rect x="10" y="9" width="30" height="4" fill="#1f1d1a"/><circle cx="37" cy="35" r="3" fill="#1f1d1a"/></svg>
-      <span><span class="name">案 A「紙の余白」</span><span class="desc">月表示が主役。生成りの地と墨の色、広い余白。予定は点線の枠で見分ける。</span></span>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="0.5" y="0.5" width="63" height="63" rx="8" fill="#ffffff" stroke="#d8d3c8"/><rect x="8" y="9" width="48" height="3" fill="#7f031a"/><rect x="8" y="16" width="48" height="10" rx="2" fill="#f0f2f5"/><path d="M8 32h48M8 42h48M8 52h48M20 32v24M32 32v24M44 32v24" stroke="#d8d3c8"/><circle cx="38" cy="37" r="3.5" fill="#7f031a"/><rect x="44" y="43" width="12" height="9" fill="#f5f5f5"/></svg>
+      <span><span class="name">配色 1「白の地」</span><span class="desc">地は白 <code>#ffffff</code>。カードとボタンは <code>#f0f2f5</code>、入力と選んだ日は <code>#f5f5f5</code>。</span></span>
     </a></li>
-    <li><a href="b-ahead/index.html">
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#ffffff" stroke="#c9cfdb"/><rect width="64" height="22" rx="8" fill="#1b2a4a"/><rect x="8" y="8" width="26" height="6" fill="#ffffff"/><rect x="8" y="30" width="48" height="7" fill="#f2f4f8"/><rect x="8" y="41" width="48" height="7" fill="#f2f4f8"/><rect x="8" y="52" width="48" height="7" fill="#f2f4f8"/></svg>
-      <span><span class="name">案 B「先のお金」</span><span class="desc">サマリーの数字と「この先 2 週間」の一覧が先。紺と斜線。月表示は下に小さく。</span></span>
-    </a></li>
-    <li><a href="c-capture/index.html">
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#15171a"/><rect x="8" y="10" width="48" height="26" rx="4" fill="#22262b"/><circle cx="32" cy="50" r="9" fill="#ff9f43"/></svg>
-      <span><span class="name">案 C「撮るが先」</span><span class="desc">下の真ん中に大きな撮影のボタン。暗い地と橙の差し色。</span></span>
+    <li><a href="a-paper-gray/index.html">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="0.5" y="0.5" width="63" height="63" rx="8" fill="#f0f2f5" stroke="#d8d3c8"/><rect x="8" y="9" width="48" height="3" fill="#7f031a"/><rect x="8" y="16" width="48" height="10" rx="2" fill="#ffffff"/><path d="M8 32h48M8 42h48M8 52h48M20 32v24M32 32v24M44 32v24" stroke="#d8d3c8"/><circle cx="38" cy="37" r="3.5" fill="#7f031a"/><rect x="44" y="43" width="12" height="9" fill="#f5f5f5"/></svg>
+      <span><span class="name">配色 2「灰の地」</span><span class="desc">地は <code>#f0f2f5</code>。カードとボタンは白 <code>#ffffff</code>、入力と選んだ日は <code>#f5f5f5</code>。</span></span>
     </a></li>
   </ul>
 
-  <p class="pages">どの案も同じ 7 画面: 月表示（トップ）・日の詳細・確認カード・手入力・定期項目の一覧・定期項目を足す・設定。</p>
+  <h2>4 つの色の役目（どちらの配色も同じ 4 色）</h2>
+  <ul class="swatches">
+    <li><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="4" fill="#7f031a" stroke="#d8d3c8"/></svg><span><code>#7f031a</code> メインサブ: 今日の丸・主のボタン・撮る入口・今のタブ・選んだ日の枠・サマリーの上の線・注記の左の線（上の字は白）</span></li>
+    <li><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="4" fill="#f0f2f5" stroke="#d8d3c8"/></svg><span><code>#f0f2f5</code> メイン: 配色 1 ではカード・ボタン、配色 2 では地</span></li>
+    <li><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="4" fill="#f5f5f5" stroke="#d8d3c8"/></svg><span><code>#f5f5f5</code> アクセント: 入力の欄・選んだ日・注記の地</span></li>
+    <li><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="4" fill="#ffffff" stroke="#d8d3c8"/></svg><span><code>#ffffff</code>: 配色 1 では地、配色 2 ではカード・ボタン。<code>#7f031a</code> の上の字</span></li>
+  </ul>
+
+  <p class="pages">どちらも同じ 7 画面: 月表示（トップ）・日の詳細・確認カード・手入力・定期項目の一覧・定期項目を足す・設定。</p>
 </main>
 </body>
 </html>

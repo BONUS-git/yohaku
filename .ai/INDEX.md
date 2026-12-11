@@ -26,7 +26,7 @@
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md` |
-| 画面のデザインの案（モック・意図・情報の優先順位・配色・案ごとの違い・選んでほしいこと） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（3 案の入口） |
+| 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト・選んでほしいこと） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A の 2 つの配色の入口） |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
 
@@ -63,32 +63,24 @@
 - `.ai/adr/0007-rely-on-os-encryption.md` — 端末内のデータの暗号化は OS に任せる
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 4 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
-- `.ai/design/notes.md` — 画面のデザインの案の意図・情報の優先順位・配色・文字・余白・レスポンシブ・案ごとの違い・出典
-- `.ai/design/mock/index.html` — モック: 3 案の入口
-- `.ai/design/mock/a-paper/style.css` — モック 案 A「紙の余白」: 見た目
-- `.ai/design/mock/a-paper/index.html` — モック 案 A: 月表示と月のサマリー（トップ）
-- `.ai/design/mock/a-paper/day.html` — モック 案 A: 日の詳細
-- `.ai/design/mock/a-paper/capture.html` — モック 案 A: 画像取り込みの確認カード
-- `.ai/design/mock/a-paper/entry.html` — モック 案 A: 手入力
-- `.ai/design/mock/a-paper/recurring.html` — モック 案 A: 定期項目の一覧と回の履歴
-- `.ai/design/mock/a-paper/recurring-new.html` — モック 案 A: 定期項目を足す・終える・消す
-- `.ai/design/mock/a-paper/settings.html` — モック 案 A: 設定
-- `.ai/design/mock/b-ahead/style.css` — モック 案 B「先のお金」: 見た目
-- `.ai/design/mock/b-ahead/index.html` — モック 案 B: サマリーとこの先 2 週間と月表示（トップ）
-- `.ai/design/mock/b-ahead/day.html` — モック 案 B: 日の詳細
-- `.ai/design/mock/b-ahead/capture.html` — モック 案 B: 画像取り込みの確認カード
-- `.ai/design/mock/b-ahead/entry.html` — モック 案 B: 手入力
-- `.ai/design/mock/b-ahead/recurring.html` — モック 案 B: 定期項目の一覧と回の履歴
-- `.ai/design/mock/b-ahead/recurring-new.html` — モック 案 B: 定期項目を足す・終える・消す
-- `.ai/design/mock/b-ahead/settings.html` — モック 案 B: 設定
-- `.ai/design/mock/c-capture/style.css` — モック 案 C「撮るが先」: 見た目
-- `.ai/design/mock/c-capture/index.html` — モック 案 C: 撮る入口と月表示（トップ）
-- `.ai/design/mock/c-capture/day.html` — モック 案 C: 日の詳細
-- `.ai/design/mock/c-capture/capture.html` — モック 案 C: 画像取り込みの確認カード
-- `.ai/design/mock/c-capture/entry.html` — モック 案 C: 手入力
-- `.ai/design/mock/c-capture/recurring.html` — モック 案 C: 定期項目の一覧と回の履歴
-- `.ai/design/mock/c-capture/recurring-new.html` — モック 案 C: 定期項目を足す・終える・消す
-- `.ai/design/mock/c-capture/settings.html` — モック 案 C: 設定
+- `.ai/design/notes.md` — 画面のデザイン（案 A）の意図・情報の優先順位・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・選んでほしいこと・出典
+- `.ai/design/mock/index.html` — モック: 案 A の 2 つの配色の入口と 4 色の役目
+- `.ai/design/mock/a-paper/style.css` — モック 案 A「紙の余白」配色 1「白の地」: 見た目
+- `.ai/design/mock/a-paper/index.html` — モック 案 A 配色 1: 月表示と月のサマリー（トップ）
+- `.ai/design/mock/a-paper/day.html` — モック 案 A 配色 1: 日の詳細
+- `.ai/design/mock/a-paper/capture.html` — モック 案 A 配色 1: 画像取り込みの確認カード
+- `.ai/design/mock/a-paper/entry.html` — モック 案 A 配色 1: 手入力
+- `.ai/design/mock/a-paper/recurring.html` — モック 案 A 配色 1: 定期項目の一覧と回の履歴
+- `.ai/design/mock/a-paper/recurring-new.html` — モック 案 A 配色 1: 定期項目を足す・終える・消す
+- `.ai/design/mock/a-paper/settings.html` — モック 案 A 配色 1: 設定
+- `.ai/design/mock/a-paper-gray/style.css` — モック 案 A「紙の余白」配色 2「灰の地」: 見た目
+- `.ai/design/mock/a-paper-gray/index.html` — モック 案 A 配色 2: 月表示と月のサマリー（トップ）
+- `.ai/design/mock/a-paper-gray/day.html` — モック 案 A 配色 2: 日の詳細
+- `.ai/design/mock/a-paper-gray/capture.html` — モック 案 A 配色 2: 画像取り込みの確認カード
+- `.ai/design/mock/a-paper-gray/entry.html` — モック 案 A 配色 2: 手入力
+- `.ai/design/mock/a-paper-gray/recurring.html` — モック 案 A 配色 2: 定期項目の一覧と回の履歴
+- `.ai/design/mock/a-paper-gray/recurring-new.html` — モック 案 A 配色 2: 定期項目を足す・終える・消す
+- `.ai/design/mock/a-paper-gray/settings.html` — モック 案 A 配色 2: 設定
 - `.ai/tickets/PRO-003-mvp-draft.md` — MVP の定義案
 - `.ai/tickets/YOH-001-requirements.md` — プロダクト要求仕様書
 - `.ai/tickets/YOH-002-oq-001-decision.md` — OQ-001 の答えの反映
