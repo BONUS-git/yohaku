@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月表示 — 案 A 紙の余白（モック）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="mockbar"><span>モック 案 A「紙の余白」・架空のデータ・今日は 2026-12-11（金）</span><a href="../index.html">案の一覧</a></div>
+
+<main class="app">
+  <header class="top">
+    <div class="monthnav">
+      <a href="index.html" aria-label="前の月">‹</a>
+      <h1>2026年12月</h1>
+      <a href="index.html" aria-label="次の月">›</a>
+    </div>
+  </header>
+
+  <div class="split">
+    <div class="side">
+      <dl class="summary" aria-label="12月のサマリー">
+        <div><dt>今月の支出（実績）</dt><dd>19,514<span class="yen">円</span></dd></div>
+        <div><dt>この先の予定支出</dt><dd class="plan">111,180<span class="yen">円</span></dd></div>
+        <div><dt>今月の予定収入</dt><dd class="plan">+625,000<span class="yen">円</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="mainc">
+      <table class="cal" aria-label="2026年12月の月表示">
+        <thead>
+          <tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="out"><span class="d">29</span></td>
+            <td class="out"><span class="d">30</span></td>
+            <td><a href="day.html"><span class="d">1</span><span class="amt">2,384</span></a></td>
+            <td><a href="day.html"><span class="d">2</span><span class="amt">1,120</span></a></td>
+            <td><a href="day.html"><span class="d">3</span><span class="ev" title="予定あり"></span><span class="amt">3,200</span></a></td>
+            <td><a href="day.html"><span class="d">4</span></a></td>
+            <td><a href="day.html"><span class="d">5</span><span class="amt">3,490</span></a></td>
+          </tr>
+          <tr>
+            <td><a href="day.html"><span class="d">6</span></a></td>
+            <td><a href="day.html"><span class="d">7</span><span class="amt">4,280</span><span class="amt in">+18,000</span></a></td>
+            <td><a href="day.html"><span class="d">8</span><span class="amt">648</span></a></td>
+            <td><a href="day.html"><span class="d">9</span></a></td>
+            <td><a href="day.html"><span class="d">10</span><span class="amt">3,012</span></a></td>
+            <td class="today"><a href="day.html" aria-label="今日 12月11日"><span class="d">11</span><span class="amt">1,380</span></a></td>
+            <td><a href="day.html"><span class="d">12</span><span class="ev" title="予定あり"></span><span class="amt plan">2,500</span></a></td>
+          </tr>
+          <tr>
+            <td><a href="day.html"><span class="d">13</span></a></td>
+            <td><a href="day.html"><span class="d">14</span></a></td>
+            <td><a href="day.html"><span class="d">15</span><span class="amt plan">4,600</span><span class="amt plan in">+380,000</span></a></td>
+            <td><a href="day.html"><span class="d">16</span></a></td>
+            <td><a href="day.html"><span class="d">17</span></a></td>
+            <td><a href="day.html"><span class="d">18</span><span class="ev" title="予定あり"></span><span class="amt plan">5,000</span></a></td>
+            <td><a href="day.html"><span class="d">19</span><span class="amt plan">2,500</span></a></td>
+          </tr>
+          <tr>
+            <td><a href="day.html"><span class="d">20</span><span class="amt plan">3,280</span></a></td>
+            <td><a href="day.html"><span class="d">21</span></a></td>
+            <td><a href="day.html"><span class="d">22</span></a></td>
+            <td><a href="day.html"><span class="d">23</span></a></td>
+            <td><a href="day.html"><span class="d">24</span><span class="ev" title="予定あり"></span></a></td>
+            <td><a href="day.html"><span class="d">25</span><span class="amt plan in">+245,000</span></a></td>
+            <td><a href="day.html"><span class="d">26</span><span class="amt plan">2,500</span></a></td>
+          </tr>
+          <tr>
+            <td><a href="day.html"><span class="d">27</span><span class="amt plan">78,000</span></a></td>
+            <td><a href="day.html"><span class="d">28</span></a></td>
+            <td><a href="day.html"><span class="d">29</span><span class="ev" title="予定あり"></span><span class="amt plan">12,800</span></a></td>
+            <td><a href="day.html"><span class="d">30</span></a></td>
+            <td><a href="day.html"><span class="d">31</span></a></td>
+            <td class="out"><span class="d">1</span></td>
+            <td class="out"><span class="d">2</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="legend">
+        <span><span class="ev"></span>カレンダーの予定</span>
+        <span><span class="amt">1,000</span> 支出（実績）</span>
+        <span><span class="amt plan">1,000</span> 予定（点線）</span>
+        <span><span class="amt in">+1,000</span> 収入</span>
+      </p>
+
+      <section class="section">
+        <h2>今日 12月11日（金）</h2>
+        <ul class="list">
+          <li><span class="main"><span class="name">ベーカリー こむぎ</span><span class="sub">画像取り込み（レシート）</span></span><span class="num">860円</span></li>
+          <li><span class="main"><span class="name">カフェ ひだまり</span><span class="sub">画像取り込み（QR 決済の画面）</span></span><span class="num">520円</span></li>
+        </ul>
+        <div class="actions"><a class="btn small" href="entry.html">手で入れる</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<a class="fab" href="capture.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>撮って記録</a>
+
+<nav class="tabbar" aria-label="画面">
+  <ul>
+    <li><a href="index.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>カレンダー</a></li>
+    <li><a href="recurring.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>定期項目</a></li>
+    <li><a href="settings.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>設定</a></li>
+  </ul>
+</nav>
+</body>
+</html>
