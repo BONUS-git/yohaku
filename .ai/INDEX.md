@@ -117,6 +117,7 @@
 - `.ai/tickets/YOH-042-align-environment-provides-table.md` — G-031 `environment.md` の「マスターが用意するもの」の表を今の状態にそろえる（待つチケットを YOH-033 に・場所をジョブか CI に）
 - `.ai/tickets/YOH-043-count-open-doc-tickets-in-triage.md` — R-019 仕分けが open の文書のチケットを残りに数えない（→ `triage.md` の冒頭の決まり・`roadmap.md` の M1 の「依存」・`retros.md`）
 - `.ai/tickets/YOH-044-decide-g014-provisional-defaults.md` — G-014 仮の既定の 3 つ（M1 の依存・M2・M3 の受け入れ条件・`db.md` の説明が指す ADR）を見直して決定にする
+- `.ai/tickets/YOH-045-design-refs-for-m1-implementation.md` — G-033 M1 の実装が確かめたモックとデザインの決まりを指す
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
