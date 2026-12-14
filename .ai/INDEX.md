@@ -25,7 +25,7 @@
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
-| 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md` |
+| 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md` |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
@@ -121,9 +121,12 @@
 - `.ai/tickets/YOH-046-widen-yoh045-to-features-api.md` — R-021 確かめたモックと features・api を照らしていない（→ YOH-045 の範囲を広げる）
 - `.ai/tickets/YOH-047-order-yoh044-045-in-roadmap.md` — R-022 roadmap の順に YOH-044・045 がなく前後も決まらない
 - `.ai/tickets/YOH-048-break-doc-ticket-dependency-cycle.md` — YOH-044・YOH-045 と段の実装のチケットの依存の輪を解く（→ YOH-044・YOH-045 の「依存」・`roadmap.md` の M1 の「着手の前に済ませるチケット」の表・`gaps.md` の G-014・G-033・`retros.md`）
+- `.ai/tickets/YOH-049-point-acceptance-to-roadmap-table.md` — R-024 受け入れ確認が順の文字列に縛られ順を直すチケットが続く
+- `.ai/tickets/YOH-050-split-yoh045.md` — R-025 YOH-045 が 1 回の変更の大きさを超えている
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
 - `.ai/reviews/0004-phase-evaluation-2026-12-06.md` — 秘書の段階の評価（2026-12-06・設計（詳細）・M1）
 - `.ai/reviews/0005-phase-evaluation-2026-12-07.md` — 秘書の段階の評価（2026-12-07・設計（詳細）・M1）
 - `.ai/reviews/0006-phase-evaluation-2026-12-14.md` — 秘書の段階の評価（2026-12-14・設計（詳細）・M1）
+- `.ai/reviews/0007-phase-evaluation-2026-12-15.md` — 秘書の段階の評価（2026-12-15・設計（詳細）・M1）
