@@ -123,6 +123,7 @@
 - `.ai/tickets/YOH-048-break-doc-ticket-dependency-cycle.md` — YOH-044・YOH-045 と段の実装のチケットの依存の輪を解く（→ YOH-044・YOH-045 の「依存」・`roadmap.md` の M1 の「着手の前に済ませるチケット」の表・`gaps.md` の G-014・G-033・`retros.md`）
 - `.ai/tickets/YOH-049-requirements-source-tags.md` — requirements.md の各要求に出どころの区別をそろえる（→ `requirements.md` の区分の列。付け直しは 0 件）
 - `.ai/tickets/YOH-050-unblock-doc-order-from-yoh031.md` — G-035 着手の前の順と前に要るものから YOH-031 を外す（→ `roadmap.md` の M1 の「着手の前に済ませるチケット」の定義・表・YOH-031 の契機・YOH-033・YOH-044・YOH-045・YOH-031・YOH-025 の出し方・`gaps.md` の G-014・G-019・G-033・G-035・CF-005・CF-007・`retros.md`）
+- `.ai/tickets/YOH-051-drop-yoh044-from-yoh050-deps.md` — YOH-050 の前に要るものから YOH-044 を外す（→ YOH-050 の依存・`roadmap.md` の M1 の表の下の表の外のチケット・`gaps.md` の G-035）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
