@@ -21,9 +21,9 @@ G-014 を「決定」にすることだけ。
 
 ## 依存
 
-順は `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」（YOH-047 → YOH-031 → YOH-038 → YOH-041 → YOH-046 → YOH-044 → YOH-045）。
+順は `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」（YOH-047 → YOH-038 → YOH-031 → YOH-041 → YOH-046 → YOH-044 → YOH-045）。
 
-- 前に要るもの: YOH-046 が done であること（done）。その前の YOH-047・YOH-031・YOH-038・YOH-041 も done であること
+- 前に要るもの: YOH-046 が done であること（done）。その前の YOH-047・YOH-038・YOH-031・YOH-041 も done であること
 - あとに続くもの: YOH-045。段の実装のチケット（YOH-033・YOH-034・YOH-035・YOH-036・YOH-037・YOH-039）は、
   このチケットと YOH-045 が done になってから着手する
 
@@ -45,5 +45,5 @@ G-014 を「決定」にすることだけ。
 - `.ai/roadmap.md` の M1 の依存に `async.md`・`api.md`・`features.md` があり、それぞれ受け持つものが添えてある
 - `.ai/roadmap.md` の M2・M3 の受け入れ条件が「仕分けが「決定」でない行が残っていない」の形で、`gaps.md` の冒頭の決まりと食い違わない
 - `.ai/open-questions.md` の CF-004・CF-006・CF-008 の行に「G-014。暫定」の文字列がない
-- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順が YOH-047 → YOH-031 → YOH-038 → YOH-041 → YOH-046 → YOH-044 → YOH-045 である
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順が YOH-047 → YOH-038 → YOH-031 → YOH-041 → YOH-046 → YOH-044 → YOH-045 である
 - `sh scripts/check.sh` が通る
