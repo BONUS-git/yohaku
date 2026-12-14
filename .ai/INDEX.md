@@ -62,7 +62,7 @@
 - `.ai/adr/0006-store-saved-occurrences-as-entries.md` — 保存した定期項目の回をエントリの表に置く
 - `.ai/adr/0007-rely-on-os-encryption.md` — 端末内のデータの暗号化は OS に任せる
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
-- `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 4 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
+- `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
 - `.ai/design/mock/index.html` — モック: 案 A「灰の地」の入口と 4 色の役目
 - `.ai/design/mock/a-paper-gray/style.css` — モック 案 A「紙の余白」「灰の地」: 見た目
