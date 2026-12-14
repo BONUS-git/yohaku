@@ -27,7 +27,7 @@ G-014 を「決定」にすることだけ。
   G-014。暫定）」を外し、決めた先（CF-004 は `roadmap.md` の M1 の依存、CF-006 は ADR 0003、CF-008 は `gaps.md` の
   冒頭の決まり）を指す形にする
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順に YOH-044 を入れる
-  （YOH-031 → YOH-038 → YOH-041 → YOH-044 → YOH-025）
+  （YOH-031 → YOH-038 → YOH-041 → YOH-044）
 - 決めないこと: 要回答は足さない（マスターにしか決められないことがない）。決定を変えないので ADR は足さない
 - 変えないもの: `brief.md`・`status.md`・`mvp.md`・`triage.md`・ADR
 
@@ -39,5 +39,5 @@ G-014 を「決定」にすることだけ。
 - `.ai/roadmap.md` の M1 の依存に `async.md`・`api.md`・`features.md` があり、それぞれ受け持つものが添えてある
 - `.ai/roadmap.md` の M2・M3 の受け入れ条件が「仕分けが「決定」でない行が残っていない」の形で、`gaps.md` の冒頭の決まりと食い違わない
 - `.ai/open-questions.md` の CF-004・CF-006・CF-008 の行に「G-014。暫定」の文字列がない
-- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順が YOH-031 → YOH-038 → YOH-041 → YOH-044 → YOH-025 である
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順が YOH-031 → YOH-038 → YOH-041 → YOH-044 である
 - `sh scripts/check.sh` が通る
