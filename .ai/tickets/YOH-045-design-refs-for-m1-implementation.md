@@ -11,10 +11,17 @@ M: M1
 モックが見せない画面（空の月・許可を断ったときの表示）は、`notes.md` の決まりに沿って実装の中で描く `[assumed]`。
 あわせて、モックと `notes.md` を `.ai/features.md`・`.ai/api.md` と照らし、食い違いをそろえる（レビュー 0006 の R-021・YOH-046）。
 
+## 依存
+
+順は `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」（YOH-047 → YOH-031 → YOH-038 → YOH-041 → YOH-046 → YOH-044 → YOH-045）。
+
+- 前に要るもの: YOH-044 と YOH-046（done）が done であること。その前の YOH-047・YOH-031・YOH-038・YOH-041 も done であること
+- あとに続くもの: 段 1 の YOH-033 と、段 2 以後の実装のチケット（YOH-034・YOH-035・YOH-036・YOH-037・YOH-039）。
+  どれも、このチケットが done になってから着手する
+
 ## 範囲
 
 - `.ai/roadmap.md` の M1 の「着手の前に要る設計文書」に `design/notes.md` と `design/mock/a-paper-gray/` を足す
-- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順で、YOH-045 を最後に入れる
 - 実装のチケットの「依存」に、受け持つ画面のモックを 1 行ずつ足す:
   YOH-033（`index.html`・`day.html`・`entry.html`・`settings.html`）・YOH-034（`capture.html`）・
   YOH-035（許可を断ったときの表示。`notes.md` の「守ること」）・YOH-036（`day.html`・`settings.html`）・
@@ -61,7 +68,7 @@ M: M1
 ## 受け入れ確認
 
 - `.ai/roadmap.md` の M1 の「着手の前に要る設計文書」に `design/notes.md` と `design/mock/a-paper-gray/` がある
-- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順で、YOH-045 が最後にある
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の順が YOH-047 → YOH-031 → YOH-038 → YOH-041 → YOH-046 → YOH-044 → YOH-045 である
 - YOH-033・YOH-034・YOH-035・YOH-036・YOH-037・YOH-039 の「依存」に、上の範囲の画面のモックか `notes.md` の行がある
 - YOH-033 に空の月の表示の既定（`[assumed]`）がある
 - `.ai/gaps.md` のこのチケットの題の行の仕分けが「決定」で、列が 5 つで、理由に `残りはない` があり、出どころに YOH-045 がある
