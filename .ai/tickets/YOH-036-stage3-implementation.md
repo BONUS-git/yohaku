@@ -17,7 +17,7 @@ M: M1
 
 ## 受け持つ TC
 
-TC-025・TC-028・TC-046〜TC-055（`.ai/tests/test-plan.md`）
+TC-025・TC-028・TC-046・TC-047・TC-048・TC-049・TC-050・TC-051・TC-052・TC-053・TC-054・TC-055（`.ai/tests/test-plan.md`）
 
 ## 範囲
 

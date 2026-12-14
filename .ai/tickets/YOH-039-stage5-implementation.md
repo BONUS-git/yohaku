@@ -15,7 +15,7 @@ M: M1
 
 ## 受け持つ TC
 
-YOH-038 が足す段 5 の FR の TC（`.ai/tests/test-plan.md`）
+TC-080・TC-081・TC-082・TC-083・TC-084・TC-085（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
