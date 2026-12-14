@@ -6,6 +6,7 @@ NFR-012（予定の取得を差し替えられる作り）と、`db.md` の表�
 ## 受け持つ FR
 
 - FR-017 — 定期項目の登録画面で、カードの引き落としを登録しないよう短く案内する（操作の一覧）
+- FR-018 — 手入力の日付が明日以後なら、単発の予定として `source = 'one_off'` で作る。予定に金額を付けたエントリも `one_off`（日付は問わない）。行の形は `db.md` の「表」（操作の一覧）
 - FR-021 — 端末の標準カレンダーの予定を `EventSource` で読み取る（差し替え口）
 - FR-022 — 表示するカレンダーを選び、`settings` に保存する（操作の一覧）
 - FR-023 — 予定の作成は `EventSource.openCreateScreen` で OS 標準の画面を開く（差し替え口）
@@ -114,10 +115,10 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 | 月を出す | その月のエントリ・定期項目を読み、回を求め、日ごとの合計と予定の有無を出す。予定の読み取りは別に行う（`async.md` の ⑦）。週の始まりは `settings` | FR-032 | `EntryRepository`・`RecurringRepository`・`EventSource`・`SettingsRepository`・`Clock` | `entries`（紐づけの日付の直しだけ。`db.md` の「予定との紐づけ」） |
 | 月のサマリーを出す | 今月の支出（実績）・この先の予定支出（今月の残り）・今月の予定収入。予算・比較・評価・グラフは出さない。今月の支出（実績）は日付が今月の 1 日から今日までの支出、予定支出は明日から月末までの支出、予定収入は明日から月末までの収入（今日以前の収入は数えない）の合計で、どれも定期項目の未保存の回を含み、`skipped = 1` は数えない（G-012） `[assumed]` | FR-034 | 月を出すと同じ | なし |
 | 日を出す | その日の予定とエントリ（実績・予定・定期の回）。回の「この回だけ修正／スキップ」、エントリの編集・削除・追加、予定に金額を付ける。保存した定期項目の回（`recurring_id` がある行）には削除を出さない `[assumed]`（`db.md` の「データのライフサイクル」） | FR-033 | `EntryRepository`・`RecurringRepository`・`EventSource`・`Clock` | `entries`・`event_links` |
-| 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は `manual`（単発の予定は `one_off`） | FR-031 | `EntryRepository`・`Clock` | `entries` |
+| 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は作るときの日付で決める: 明日以後なら `one_off`（単発の予定。FR-018）、今日以前なら `manual`。作ったあとで日付を編集しても発生元は変えない `[assumed]` | FR-031・FR-018 | `EntryRepository`・`Clock` | `entries` |
 | 取り込む | 撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ。1 枚ずつ OCR し、確認カードを順に出す（`async.md` の ③・④） | FR-025 | `ImagePicker`・`ImageStore`・`TextRecognizer` | なし |
 | 確認カードを保存する | 金額が正の整数のときだけ保存できる（ADR 0001）。`import_key` 付きで 1 トランザクション。画像は `db.md` の「画像」のとおり | FR-029 | `EntryRepository`・`ImageStore`・`SettingsRepository` | `entries` |
-| 定期項目を管理する | 一覧（名前・周期・目安金額・次回の日付）、追加・編集・終了・削除（`async.md` の ①・②）、各回の履歴。次回の日付は明日以後の最初の回（スキップした回を飛ばす。なければ出さない）。終了は終了日を今日にする編集で、① を通る。明日以後の保存した回（修正・スキップしたもの）は ADR 0003 のとおり残す。開始日が明日以後の項目には終了を出さない（削除だけ）。履歴は今日以前の回（保存した回と未保存の回）を新しい順に出す `[assumed]` | FR-035 | `RecurringRepository`・`EntryRepository`・`Clock` | `recurring_items`・`entries` |
+| 定期項目を管理する | 一覧（名前・周期・目安金額・次回の日付）、追加・編集・終了・削除（`async.md` の ①・②）、各回の履歴。次回の日付は明日以後の最初の回（スキップした回を飛ばす。なければ出さない）。終了は終了日を今日にする編集で、① を通る。明日以後の保存した回（修正・スキップしたもの）は ADR 0003 のとおり残す。開始日が明日以後の項目には終了を出さない（削除だけ）。履歴は、先頭に次回を「予定」として 1 行出し（次回がなければ出さない）、その下に今日以前の回（保存した回と未保存の回）を新しい順に出す（`design/mock/a-paper-gray/recurring.html`） `[assumed]` | FR-035 | `RecurringRepository`・`EntryRepository`・`Clock` | `recurring_items`・`entries` |
 | 定期項目の登録の案内を出す | 登録画面に、カードの引き落としを定期項目にしないよう 1 行で案内する（二重計上を避ける）。確認や閉じる操作を求めない `[assumed]` | FR-017 | なし | なし |
 | 予定に金額を付ける | 日の詳細で端末の予定を選び、金額を入れる。種別は支出、利用先・内容は予定の題、日付は予定の開始日が初期値 `[assumed]`。題が 100 字（書記素で数える）を超えるときは、利用先の初期値を題の先頭の 100 字にし、そのまま保存できる。`title_snapshot` には題を切り詰めずに写す `[assumed]`。`source = 'one_off'` のエントリと `event_links` の行を 1 トランザクションで作る（`db.md` の「予定との紐づけ」）。権限をまだ求めていなければ、選ぶ前に `listCalendars` で求める | FR-019 | `EventSource`・`EntryRepository`・`Clock` | `entries`・`event_links` |
 | カレンダーを選ぶ | `listCalendars` の一覧から表示するものを選ぶ | FR-022 | `EventSource`・`SettingsRepository` | `settings` |
