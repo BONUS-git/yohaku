@@ -120,6 +120,7 @@
 - `.ai/tickets/YOH-045-design-refs-for-m1-implementation.md` — G-033 M1 の実装が確かめたモックとデザインの決まりを指す
 - `.ai/tickets/YOH-046-widen-yoh045-to-features-api.md` — R-021 確かめたモックと features・api を照らしていない（→ YOH-045 の範囲を広げる）
 - `.ai/tickets/YOH-047-order-yoh044-045-in-roadmap.md` — R-022 roadmap の順に YOH-044・045 がなく前後も決まらない
+- `.ai/tickets/YOH-048-break-doc-ticket-dependency-cycle.md` — YOH-044・YOH-045 と段の実装のチケットの依存の輪を解く（→ YOH-044・YOH-045 の「依存」・`roadmap.md` の M1 の「着手の前に済ませるチケット」の表・`gaps.md` の G-014・G-033・`retros.md`）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
