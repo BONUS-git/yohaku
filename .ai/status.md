@@ -4,7 +4,7 @@
 
 - 段階: 設計のレビュー
 - 今の M: M1
-- 点検 0
+- 点検 1 件
 - 仕分け まだ
 
 ## 達成の事実
@@ -15,7 +15,7 @@
 - [x] `.ai/adr/` に、決定の節（`## 決定`）で端末と部品の構成・主な技術の 3 つを決めた ADR が 1 つある（節に「端末」「部品」「技術」の語と中身がある）
 - [x] `.ai/diagrams/` に Mermaid のユースケース図とコンポーネント図が別々にある
 - [x] `.ai/roadmap.md` に今の M（M1）の FR の一覧がある
-- [x] 今の M（M1）の範囲の点検が 0 件
+- [ ] 今の M（M1）の範囲の点検が 0 件
 - [x] 設計のレビューを 1 往復した（2 回のレビュー）・最後のレビューの重大がすべて直してあるか（題に R-NNN の done のチケット）、`.ai/gaps.md` に持ち越してある
 - [x] M1 の FR にかかわる図があり、どれも「確かめた M」が M1
 - [ ] この段階の最新の仕分け（`.ai/triage.md`）があり、「今決める」が 0 件
@@ -31,4 +31,3 @@
 - G-020（M1）ONNX Runtime を Dart から呼ぶ方法と、PP-OCR の検出・認識の前処理と後処理は `environment.md` の §1 の「OCR の呼び方」に仮の既定として書いてある `[assumed]`。形にするのは段 2（OCR）の実装の YOH-034（題に G-020。受け持つ TC は `tests/test-plan.md` の TC-032〜TC-041 で、YOH-029 が書いた）。作ってから見直す。公式の ONNX Runtime Mobile の C API を `dart:ffi` で直に呼び（第三者の包みを使わない）、前処理と後処理は Dart で書いて端末なしで単体テストする。ADR 0004 は置き換えない（呼び方は差し替え口 `TextRecognizer` の内側に閉じ、あとで変えても安い）。危うさ（ffi の結び付けを保つ手間・Dart の処理が NFR-009 の時間を食うこと）の扱いは `open-questions.md` の RK-001
 - G-024（M1）`security.md` の守りの確かめを、M1 の段に乗せる。`app/` がまだないので、今は点検できない。(a) 段 1（`app/` を作る）で `scripts/check.sh` に自動の点検を足す: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の YOH-033（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]`
 - G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` を足す: `.flutter-version` の Flutter SDK を確かめ、`flutter pub get` で依存を取り、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。段 1 のチケットは YOH-033（題に G-025）で、その受け入れ確認に (a)〜(c) がある。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029） `[assumed]`
-- G-036（M1）`triage.md` の冒頭の決まりを G-035 の (5) のとおりに直すこと（K-010 で決めた）。今の冒頭には「チケットあり」の行（ID の列にチケットの番号を書く行）の書き方と、次の変更を「着手の前に済ませるチケット」の順のいちばん前の open のチケットにする決まりが残っている。直したあとの決まり: 今の M の open の、`種類:` が「実装」でないチケットは、各回の表の下の注記か、それがかかる K・G の行の理由に書く（独自の ID の行にしない）。`triage.md` は仕分けのジョブが書く文書で、変更のジョブは変えないので、受け持つのは次の仕分けのジョブ（変更のジョブのチケットは切らない `[外待ち]`）。直すまでの影響: `roadmap.md` の今の表はすべて done で、冒頭の決まりの「順のいちばん前の open のチケット」に当たるものがないので、M1 の実装を止めない。次の仕分けで冒頭が直っていれば、それを確かめる変更でこの行を「決定」にして理由に「残りはない」を書く
