@@ -149,4 +149,5 @@
 - `.ai/tickets/YOH-068-r040-deploy-readiness.md` — R-040 `deploy/readiness.md` を書く
 - `.ai/tickets/YOH-069-r041-security-manual-test-cases.md` — R-041 security.md の「手」の守りの TC を足す
 - `.ai/tickets/YOH-070-r042-review-tickets-in-prereq-table.md` — R-042 このレビューの指摘のチケットを着手の前に済ませるチケットの表に入れる
+- `.ai/tickets/YOH-071-r029-one-ticket-per-merge.md` — R-029 YOH-045 が YOH-053 のマージに相乗りした（→ `.ai/reviews/0009-m1-design-docs-review.md` の「YOH-045 の受け入れ確認」・`.ai/retros.md`）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
