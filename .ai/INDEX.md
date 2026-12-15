@@ -25,7 +25,7 @@
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
-| 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md` |
+| 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md` |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
@@ -125,9 +125,12 @@
 - `.ai/tickets/YOH-050-unblock-doc-order-from-yoh031.md` — G-035 着手の前の順と前に要るものから YOH-031 を外す（K-010。→ `roadmap.md` の M1 の「着手の前に済ませるチケット」の定義・表・表の下の YOH-044・YOH-045・YOH-031（M2）・YOH-033 の依存・YOH-044・YOH-045 の依存・YOH-031・YOH-025 の出し方・`gaps.md` の G-014・G-019・G-033・G-035・G-036（`triage.md` の冒頭の決まりの直し。次の仕分けのジョブ）・YOH-045 の done の実装のチケットの扱い・CF-005・CF-007・`diagrams/roadmap.md`・`retros.md`）
 - `.ai/tickets/YOH-051-drop-yoh044-from-yoh050-deps.md` — YOH-050 の前に要るものから YOH-044 を外す（→ YOH-050 の依存・`roadmap.md` の M1 の表の下の表の外のチケット・`gaps.md` の G-035）
 - `.ai/tickets/YOH-052-adr-device-parts-tech.md` — 条件 4 端末・部品の構成・主な技術を ADR 0004 の決定の節にそろえる（→ ADR 0004 の「決定」）
+- `.ai/tickets/YOH-053-usecase-and-component-diagrams.md` — R-024 ユースケース図がなく、構成図が別にない（→ `diagrams/usecase.md`・`diagrams/components.md`）
+- `.ai/tickets/YOH-054-m1-sequence-er-state-diagrams.md` — R-025 M1 の範囲の図が構成図の流用だけ（→ `diagrams/capture-sequence.md`・`diagrams/er.md`・`diagrams/occurrence-states.md`・地図の db・async・api の行）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
 - `.ai/reviews/0004-phase-evaluation-2026-12-06.md` — 秘書の段階の評価（2026-12-06・設計（詳細）・M1）
 - `.ai/reviews/0005-phase-evaluation-2026-12-07.md` — 秘書の段階の評価（2026-12-07・設計（詳細）・M1）
 - `.ai/reviews/0006-phase-evaluation-2026-12-14.md` — 秘書の段階の評価（2026-12-14・設計（詳細）・M1）
+- `.ai/reviews/0007-phase-evaluation-2026-12-15.md` — 秘書の段階の評価（2026-12-15・設計のレビュー・M1）
