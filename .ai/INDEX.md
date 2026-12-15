@@ -11,9 +11,9 @@
 | 構想の見出しと FR の対応 | なし | `.ai/brief-map.md` |
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
 | システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/components.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
-| 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | なし | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
-| 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | なし | `.ai/async.md` |
-| アプリの中の層の境目・差し替え口・操作の一覧 | なし | `.ai/api.md` |
+| 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/er.md`・`.ai/diagrams/occurrence-states.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
+| 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | `.ai/diagrams/capture-sequence.md`・`.ai/diagrams/occurrence-states.md` | `.ai/async.md` |
+| アプリの中の層の境目・差し替え口・操作の一覧 | `.ai/diagrams/capture-sequence.md` | `.ai/api.md` |
 | 守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり | なし | `.ai/security.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
 | 利用者と外の登場人物（カメラ・端末のカレンダー）から見た M1 の使い方（ユースケース） | `.ai/diagrams/usecase.md` | `.ai/features.md`・`.ai/requirements.md` の「機能要件」 |
 | 機能の一覧と優先順位（F-NN と受け持つ FR・M1 の段ごとの機能） | `.ai/diagrams/roadmap.md` | `.ai/features.md` |
@@ -55,6 +55,9 @@
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
 - `.ai/diagrams/usecase.md` — 図: ユースケース（利用者・カメラ・端末のカレンダーと F-01〜F-09）
 - `.ai/diagrams/components.md` — 図: コンポーネント（端末・部品・主な技術・差し替え口）
+- `.ai/diagrams/capture-sequence.md` — 図: 撮影から確認カード・保存・月表示までの順（シーケンス。`async.md` の ③・④・⑦・`api.md` の操作）
+- `.ai/diagrams/er.md` — 図: 表（ER。`db.md` の 4 つの表）
+- `.ai/diagrams/occurrence-states.md` — 図: エントリと定期項目の回の状態（状態遷移。`async.md` の「状態の切り替え」・①・②・ADR 0003）
 - `.ai/adr/README.md` — ADR の書き方
 - `.ai/adr/0001-no-save-without-amount.md` — 金額のないエントリを保存しない
 - `.ai/adr/0002-materialize-past-occurrences.md` — 定期項目の過去の回を変更・削除の前に保存する（状態は置き換え（→ 0003））
