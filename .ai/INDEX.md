@@ -53,6 +53,7 @@
 - `.ai/retros.md` — 失敗の記録（問題・根本原因・気づけなかった理由・再発防止）
 - `.ai/open-questions.md` — 未確定事項・リスク・矛盾
 - `.ai/status.md` — 進捗の写し（秘書が書く）
+- `.ai/deploy/readiness.md` — デプロイの準備書（両 OS で公開できる状態までの手順。公開とデプロイはしない）
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
 - `.ai/diagrams/usecase.md` — 図: ユースケース（利用者・カメラ・端末のカレンダーと F-01〜F-09）
 - `.ai/diagrams/components.md` — 図: コンポーネント（端末・部品・主な技術・差し替え口）

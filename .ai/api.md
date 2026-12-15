@@ -23,7 +23,6 @@ NFR-012（予定の取得を差し替えられる作り）と、`db.md` の表�
 - FR-034 — 月のサマリーの集計（ドメインの関数・操作の一覧）
 - FR-035 — 定期項目の一覧・追加・編集・終了・削除・履歴の操作（操作の一覧）
 - FR-036 — 7 列の CSV を作り、OS の共有の画面に渡す（操作の一覧の CSV）
-
 ## API・DB・バッチの責務の分け方
 
 - **外に出す API はない。** サーバーを持たず、アプリは通信しない（NFR-004・NFR-016・`architecture.md`）。
@@ -47,7 +46,9 @@ NFR-012（予定の取得を差し替えられる作り）と、`db.md` の表�
 - 画面 → 操作 → ドメイン・差し替え口、の向きにだけ呼ぶ。画面は drift や platform channel を直接呼ばない
 - ドメインは I/O をしない（今日の日付も引数で受け取る）。端末なしで `flutter test` で確かめる（RK-007）
 - 保存を伴う操作は 1 操作 1 トランザクション（`db.md`）。トランザクションは操作の層が保存の差し替え口の
-  `transaction` で囲む `[assumed]`
+  `transaction` で囲む `[assumed]`。例外は 2 つで、画像の参照を入れる `setImagePath` と、紐づけの日付を直す
+  `fixLinkDate`（月を出すの ⑥）。どちらも確定のあとの別の 1 文・別のトランザクションで、操作の `transaction` では
+  囲まない（下の「画像の書き込みの順とトランザクション」・`async.md` の ③・⑥）
 - 権限は、それを使う操作が最初に要るときに理由を示して求める（NFR-005）。断られても、その権限を使わない操作は動く（NFR-006）。
   権限ごとの求める時と断られたときの動きは `security.md` の「権限」
 
@@ -78,6 +79,12 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 |---|---|---|---|
 | `recognize` | 画像のパス | 文字の行の一覧（文字列・位置の矩形・確からしさ）／失敗 | FR-026 |
 
+- 長辺を 4,000px 以下に縮める処理は、純粋な関数 `fitLongSide(幅, 高さ, 上限 = 4,000)`（結果は縮めたあとの幅・高さ。
+  長辺が上限以下ならそのまま、超えるなら縦横比を保って長辺を上限にする）として `platform/` に置く `[assumed]`。
+  本物の `TextRecognizer`（PP-OCR・Vision）の `recognize` がこの関数で大きさを決め、読み込んだ画像の写しをメモリ上で
+  縮めて認識する。`ImageStore` の画像は縮めない。理由: 縮めるのは OCR の負荷を抑えるためだけで、画素を扱う部分と
+  大きさの決め方を分ければ、端末なしで単体で確かめられるため。偽物の `TextRecognizer` は縮めない。本物の `recognize` が
+  この関数を呼ぶことは、部品の TC か NFR-009 の計測で確かめる。形式の外・壊れた画像は `recognize` が「失敗」を返す
 - 実装は同梱した PP-OCR を ONNX Runtime Mobile で動かすもの（ADR 0004）。iOS の Vision に替えられる
 - 端末内だけで処理し、通信しない（NFR-004）。時間は NFR-009 で測る
 
@@ -85,15 +92,32 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 
 | 差し替え口 | 責務 | 主なメソッド |
 |---|---|---|
-| `ImagePicker` | カメラで撮る・写真から複数枚を選ぶ（OS の選択画面を使い、写真の権限を求めない。`security.md` の「権限」） | `takePhoto`・`pickImages` |
-| `ImageStore` | 画像をアプリの保存領域の `images/pending/`・`images/` に置く・移す・消す（`db.md` の「画像」）。パスはアプリが作り（UUID）、`images/` の外を指すパスを断る | `putPending`・`commit`・`delete`・`sweep` |
+| `ImagePicker` | カメラで撮る・写真から複数枚を選ぶ（OS の選択画面を使い、写真の権限を求めない。`security.md` の「権限」）。`pickImages` は上限の枚数（30）を引数で受け、それを超える枚数を選ばせない `[assumed]`。結果は例外にせず型で返す（下の箇条）。`takePhoto` は 撮れた画像／権限なし（カメラの権限を断られた・取り消された）／取りやめ／使えない、`pickImages` は 選んだ画像／取りやめ／使えない `[assumed]` | `takePhoto`・`pickImages` |
+| `ImageStore` | 画像をアプリの保存領域の `images/pending/`・`images/` に置く・移す・消す（`db.md` の「画像」）。パスはアプリが作り（UUID）、`images/` の外を指すパスを断る。DB には触れない。`commit` は `images/` からの相対パスを返す。`sweep` は「エントリが指すパスの集合」を受け取り、`images/pending/` を空にし、`images/` のうちその集合にないファイルと選択の部品のキャッシュの写しを消す（`async.md` の ④） | `putPending`・`commit`・`delete`・`sweep` |
 | `Clock` | 端末のローカルの今日 | `today` |
 | `ShareTarget` | ファイルを OS の共有の画面に渡す | `shareFile` |
-| `EntryRepository` | `entries`・`event_links` の読み書き | `inMonth`・`onDay`・`save`・`saveOccurrences`（INSERT OR IGNORE）・`delete`・`allForExport` |
+| `EntryRepository` | `entries`・`event_links` の読み書き | `inMonth`・`onDay`・`save`・`saveOccurrences`（INSERT OR IGNORE）・`setImagePath`・`imagePaths`・`fixLinkDate`・`delete`・`allForExport` |
 | `RecurringRepository` | `recurring_items` の読み書き | `all`・`save`・`update`・`delete` |
 | `SettingsRepository` | `settings` の読み書き | `get`・`set` |
 
+- `ImagePicker.takePhoto` が「権限なし」を返したときは、取り込みを始めず、`security.md` の「権限」のとおり設定画面へのボタンを示し、
+  写真からの選択と手入力は使える（NFR-006）。繰り返し権限を求めない。Android は intent で OS のカメラを開くので
+  「権限なし」にならず、カメラのアプリが使えない・撮らずに閉じたときは「使えない」「取りやめ」になる（TC-045）
+- `EntryRepository.setImagePath(entry_id, image_path)` は `entries.image_path` を入れる UPDATE の 1 文
+- `EntryRepository.imagePaths` は、どのエントリも指している `image_path` の集合を読む（読むだけ）
+- `EntryRepository.fixLinkDate(link_id, 開始)` は、予定の開始が動いた紐づけのエントリの `date` と `instance_start` を直す（`async.md` の ⑥）
+
 偽物（テスト用の実装）を差し替え口ごとに作り、操作を端末なしで確かめる（RK-007）。
+
+### 画像の書き込みの順とトランザクション `[assumed]`
+
+- `save` は `image_path` を入れずに確定する（1 操作 1 トランザクション）。確定のあとで、設定が「画像を残す」（0）なら
+  `ImageStore.commit` で `images/` に移し、返った相対パスを `setImagePath` で入れる。`setImagePath` は 1 文だけの
+  UPDATE で、その 1 文が 1 トランザクション。`transaction` では囲まない
+- `commit` のあと・`setImagePath` の前に止まったときは、エントリの行は残り `image_path` は NULL のまま。どのエントリも
+  指さない `images/` のファイルは次の取り込みの始めの ④ で消える。`save` は戻さない（`db.md` の「画像」）
+- ④ の掃除は、操作が `imagePaths` でエントリが指すパスを読み、`ImageStore.sweep` に渡す。`ImageStore` は DB に触らない
+- ⑥ の `fixLinkDate` は、月を出すの中で `eventsIn` の結果を受けてから、直す紐づけごとに 1 トランザクションで行う
 
 ## ドメインの関数
 
@@ -107,18 +131,19 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 | 月の集計 | 日ごとの支出・収入、実績と予定の分け、月のサマリーの 3 つの値。`skipped = 1` は数えない | FR-032・FR-034・FR-016 |
 | CSV の組み立て | 行から 7 列の CSV の文字列を作る | FR-036 |
 | 入力の確かめ | 保存の前に、金額（1〜9,999,999,999 円の整数）・利用先（100 字まで）・メモ（1,000 字まで）・定期項目の名前（100 字まで）を確かめ、外れた欄と理由を返す。エントリと定期項目を保存する操作（手入力・確認カード・エントリの編集・回の修正・定期項目の追加と編集）はどれもこれを通し、外れたら保存しない。値は `security.md` の「経路ごとの断る条件と流量の上限」と同じ。字数は書記素（見た目の 1 文字）で数える `[assumed]`。金額の範囲は `db.md` の CHECK でも守る | FR-002・FR-038（上限は FR-038） |
-| 取り込みの確かめ | 選んだ画像の枚数（1 回に 30 枚まで）と形式（JPEG・PNG・HEIC）を確かめる。超える枚数は選ばせず、ほかの形式は「読めない画像」の空のカードにする。値は `security.md` と同じ | FR-025 |
+| 取り込みの確かめ | 受け取った画像の枚数（1 回に 30 枚まで）と形式（JPEG・PNG・HEIC）を確かめる。`pickImages` に上限 30 を渡して超える枚数を選ばせず、それでも 31 枚以上を受け取ったときは断り、取り込みを始めずに「1 回に 30 枚まで」と示す。ほかの形式は「読めない画像」の空のカードにする。「読めない画像」（ほかの形式・壊れた画像・`recognize` の失敗）のカードは、ほかの空のカードと同じく金額を入れれば保存でき、金額が空のままは保存できない（FR-028・ADR 0001）`[assumed]`。値は `security.md` と同じ | FR-025 |
 
 ## 操作の一覧
 
 | 操作 | 中身 | FR | 使う差し替え口 | 書く表 |
 |---|---|---|---|---|
-| 月を出す | その月のエントリ・定期項目を読み、回を求め、日ごとの合計と予定の有無を出す。予定の読み取りは別に行う（`async.md` の ⑦）。週の始まりは `settings` | FR-032 | `EntryRepository`・`RecurringRepository`・`EventSource`・`SettingsRepository`・`Clock` | `entries`（紐づけの日付の直しだけ。`db.md` の「予定との紐づけ」） |
+| 月を出す | その月のエントリ・定期項目を読み、回を求め、日ごとの合計と予定の有無を出す。予定の読み取りは別に行う（`async.md` の ⑦）。`SettingsRepository` から `week_start`・`visible_calendars` を読み、`visible_calendars` を `eventsIn` に渡す。読んだ予定で ⑥（`fixLinkDate`）を行う | FR-032・FR-019 | `EntryRepository`・`RecurringRepository`・`EventSource`・`SettingsRepository`・`Clock` | `entries`（紐づけの日付の直しだけ。`db.md` の「予定との紐づけ」） |
 | 月のサマリーを出す | 今月の支出（実績）・この先の予定支出（今月の残り）・今月の予定収入。予算・比較・評価・グラフは出さない。今月の支出（実績）は日付が今月の 1 日から今日までの支出、予定支出は明日から月末までの支出、予定収入は明日から月末までの収入（今日以前の収入は数えない）の合計で、どれも定期項目の未保存の回を含み、`skipped = 1` は数えない（G-012） `[assumed]` | FR-034 | 月を出すと同じ | なし |
 | 日を出す | その日の予定とエントリ（実績・予定・定期の回）。回の「この回だけ修正／スキップ」、エントリの編集・削除・追加、予定に金額を付ける。保存した定期項目の回（`recurring_id` がある行）には削除を出さない `[assumed]`（`db.md` の「データのライフサイクル」） | FR-033 | `EntryRepository`・`RecurringRepository`・`EventSource`・`Clock` | `entries`・`event_links` |
 | 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は作るときの日付で決める: 明日以後なら `one_off`（単発の予定。FR-018）、今日以前なら `manual`。作ったあとで日付を編集しても発生元は変えない `[assumed]` | FR-031・FR-018 | `EntryRepository`・`Clock` | `entries` |
-| 取り込む | 撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ。1 枚ずつ OCR し、確認カードを順に出す（`async.md` の ③・④） | FR-025 | `ImagePicker`・`ImageStore`・`TextRecognizer` | なし |
-| 確認カードを保存する | 金額が正の整数のときだけ保存できる（ADR 0001）。`import_key` 付きで 1 トランザクション。画像は `db.md` の「画像」のとおり | FR-029 | `EntryRepository`・`ImageStore`・`SettingsRepository` | `entries` |
+| 取り込む | `imagePaths` を読んで `sweep`（④）→ 撮る・写真から複数枚を選ぶ（上限 30）・スクリーンショットを選ぶ → 取り込みの確かめ → `putPending` → 別の isolate で 1 枚ずつ順に OCR し、読み終えたカードから順に出す（`async.md` の ③・④） | FR-025・FR-030 | `ImagePicker`・`ImageStore`・`TextRecognizer`・`EntryRepository` | なし |
+| 確認カードを保存する | 金額が正の整数のときだけ保存できる（ADR 0001）。入力の確かめ → `save`（`import_key` 付きで 1 トランザクション）→ 確定のあとに設定 `delete_image_after_ocr` を読み、0 なら `commit` → `setImagePath`、1 なら `delete`（`image_path` は入れない）。画像は `db.md` の「画像」と上の「画像の書き込みの順とトランザクション」のとおり。押せるのは読み終えたカードだけで、保存と捨てるは利用者が押した順に行う | FR-029・FR-030 | `EntryRepository`・`ImageStore`・`SettingsRepository` | `entries` |
+| カードを捨てる | 確認カードを保存しないで閉じる・次へ送る。`ImageStore.delete` でその画像をその場で消し、DB は書かない。取り込みの画面ごと閉じたときは、残りのカードをすべて同じように捨てる | FR-038 | `ImageStore` | なし |
 | 定期項目を管理する | 一覧（名前・周期・目安金額・次回の日付）、追加・編集・終了・削除（`async.md` の ①・②）、各回の履歴。次回の日付は明日以後の最初の回（スキップした回を飛ばす。なければ出さない）。終了は終了日を今日にする編集で、① を通る。明日以後の保存した回（修正・スキップしたもの）は ADR 0003 のとおり残す。開始日が明日以後の項目には終了を出さない（削除だけ）。履歴は、先頭に次回を「予定」として 1 行出し（次回がなければ出さない）、その下に今日以前の回（保存した回と未保存の回）を新しい順に出す（`design/mock/a-paper-gray/recurring.html`） `[assumed]` | FR-035 | `RecurringRepository`・`EntryRepository`・`Clock` | `recurring_items`・`entries` |
 | 定期項目の登録の案内を出す | 登録画面に、カードの引き落としを定期項目にしないよう 1 行で案内する（二重計上を避ける）。確認や閉じる操作を求めない `[assumed]` | FR-017 | なし | なし |
 | 予定に金額を付ける | 日の詳細で端末の予定を選び、金額を入れる。種別は支出、利用先・内容は予定の題、日付は予定の開始日が初期値 `[assumed]`。題が 100 字（書記素で数える）を超えるときは、利用先の初期値を題の先頭の 100 字にし、そのまま保存できる。`title_snapshot` には題を切り詰めずに写す `[assumed]`。`source = 'one_off'` のエントリと `event_links` の行を 1 トランザクションで作る（`db.md` の「予定との紐づけ」）。権限をまだ求めていなければ、選ぶ前に `listCalendars` で求める | FR-019 | `EventSource`・`EntryRepository`・`Clock` | `entries`・`event_links` |

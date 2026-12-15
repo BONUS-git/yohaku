@@ -1,5 +1,5 @@
 # YOH-068 R-040 M1 の受け入れ条件の deploy/readiness.md を作るチケットがない
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
