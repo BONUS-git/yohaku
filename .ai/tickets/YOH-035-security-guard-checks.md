@@ -14,6 +14,7 @@ YOH-033 が受け持つ。YOH-025 の子。
 - YOH-034 でカメラの取り込みができてから
 - YOH-029（G-024 の TC）が done であること（done）
 - 設計文書: `security.md` の「権限」・ADR 0008
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 
 ## 受け持つ TC
 

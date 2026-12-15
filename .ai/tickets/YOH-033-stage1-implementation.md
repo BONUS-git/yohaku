@@ -13,8 +13,8 @@ M: M1
 ## 依存
 
 - YOH-027（段 1 の TC）と YOH-029（G-024 の (a) の TC-042・TC-043）が done であること（どちらも done）
-- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」（YOH-047 → YOH-038 → YOH-031 → YOH-041 → YOH-046 → YOH-044 →
-  YOH-045）がすべて done であること
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表のチケットがすべて done であることと、
+  表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 - 設計文書: `architecture.md`・`db.md`・`api.md`・`async.md`・`security.md`（「部品を足すときの確かめ方」と「権限」を含む）・
   `environment.md`・ADR 0001・ADR 0003・ADR 0004・ADR 0007・ADR 0008
 

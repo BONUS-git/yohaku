@@ -103,7 +103,7 @@
 - `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `open-questions.md`・`gaps.md` の G-014。YOH-025 の題に G-014 の子）
 - `.ai/tickets/YOH-029-stage2-and-g024-test-cases.md` — G-029 段 2 の FR とカメラの権限の守りの TC-032〜TC-045 を書く（K-008。YOH-025 の子）
 - `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（TC-046〜TC-079。YOH-025 の子）
-- `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子）
+- `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子。M2。M1 の達成の確認のあと、次にマスターが `mvp.md` を確かめ直す変更とまとめて出す）
 - `.ai/tickets/YOH-032-g012-tc-owner-check.md` — G-012 境目の TC と受け持つ実装のチケットのそろいの点検（K-007。YOH-025 の子）
 - `.ai/tickets/YOH-033-stage1-implementation.md` — G-025 段 1 エントリ・月表示・手入力の実装（YOH-025 の子）
 - `.ai/tickets/YOH-034-stage2-implementation.md` — G-020 段 2 画像取り込みの実装（YOH-025 の子）
@@ -122,7 +122,7 @@
 - `.ai/tickets/YOH-047-order-yoh044-045-in-roadmap.md` — R-022 roadmap の順に YOH-044・045 がなく前後も決まらない
 - `.ai/tickets/YOH-048-break-doc-ticket-dependency-cycle.md` — YOH-044・YOH-045 と段の実装のチケットの依存の輪を解く（→ YOH-044・YOH-045 の「依存」・`roadmap.md` の M1 の「着手の前に済ませるチケット」の表・`gaps.md` の G-014・G-033・`retros.md`）
 - `.ai/tickets/YOH-049-requirements-source-tags.md` — requirements.md の各要求に出どころの区別をそろえる（→ `requirements.md` の区分の列。付け直しは 0 件）
-- `.ai/tickets/YOH-050-unblock-doc-order-from-yoh031.md` — G-035 着手の前の順と前に要るものから YOH-031 を外す（→ `roadmap.md` の M1 の「着手の前に済ませるチケット」の定義・表・YOH-031 の契機・YOH-033・YOH-044・YOH-045・YOH-031・YOH-025 の出し方・`gaps.md` の G-014・G-019・G-033・G-035・CF-005・CF-007・`retros.md`）
+- `.ai/tickets/YOH-050-unblock-doc-order-from-yoh031.md` — G-035 着手の前の順と前に要るものから YOH-031 を外す（K-010。→ `roadmap.md` の M1 の「着手の前に済ませるチケット」の定義・表・表の下の YOH-044・YOH-045・YOH-031（M2）・YOH-033 の依存・YOH-044・YOH-045 の依存・YOH-031・YOH-025 の出し方・`gaps.md` の G-014・G-019・G-033・G-035・G-036（`triage.md` の冒頭の決まりの直し。次の仕分けのジョブ）・YOH-045 の done の実装のチケットの扱い・CF-005・CF-007・`diagrams/roadmap.md`・`retros.md`）
 - `.ai/tickets/YOH-051-drop-yoh044-from-yoh050-deps.md` — YOH-050 の前に要るものから YOH-044 を外す（→ YOH-050 の依存・`roadmap.md` の M1 の表の下の表の外のチケット・`gaps.md` の G-035）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
