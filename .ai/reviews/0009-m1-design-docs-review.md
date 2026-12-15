@@ -13,6 +13,7 @@ R-028（`.ai/reviews/0008-phase-evaluation-2026-12-16.md`）への対応。ジ�
   `.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・
   `.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・
   `.ai/adr/0008-exclude-data-from-os-backup.md`（置き換え済みの 0002 は読まない）
+- チケット: `.ai/tickets/YOH-045-design-refs-for-m1-implementation.md` の受け入れ確認（R-029。YOH-053 のマージに相乗りして done になった）
 - デザイン: `.ai/design/notes.md`（全体。「デザインの決まり」を含む）・`.ai/design/mock/a-paper-gray/`（`style.css`・
   `index.html`・`day.html`・`capture.html`・`entry.html`・`recurring.html`・`recurring-new.html`・`settings.html`）
 
@@ -29,12 +30,32 @@ R-028（`.ai/reviews/0008-phase-evaluation-2026-12-16.md`）への対応。ジ�
 | 設計文書 ↔ test-plan.md | NFR-010・security.md の「手」の守り・`deploy/readiness.md` に受け持ちがない | R-038・R-040・R-041 |
 | 「画面との対応」↔ notes.md・モック | FR の落ちと、44px の決まりに当たらないボタンがある | R-036・R-037 |
 | 図の冒頭の行と roadmap の依存 | 図の `- FR:`・`- ADR:` に過不足がある。段 2 の受け入れ条件と表が合わない。このレビューの指摘のチケットが表にない | R-035・R-039・R-042・R-048 |
+| YOH-045 の受け入れ確認 ↔ roadmap・段の実装のチケット・gaps・features・notes・api・security・git | 10 項目すべて満たす（FR の落ちは R-036） | R-029・R-036 |
 
 地図の確かめ: `.ai/` のファイルで地図に載っていないものはなく、地図が指すパスに切れたものはない。固定コードが見つけた切れた参照 2 つは、
 秘書の評価の記録の原文にある。0007 の `.ai/diagrams/architecture.md` は YOH-053 で消した図（今の行き先は `.ai/diagrams/components.md`）、
 0008 の `.ai/reviews/0008-m1-design-docs.md` は名前が `.ai/reviews/0009-m1-design-docs-review.md` になった。秘書の記録なので書き換えない。
 
 重大の指摘は 0 件。M1 の外の指摘も 0 件なので、`.ai/gaps.md` に足す行はない。
+
+## YOH-045 の受け入れ確認
+
+出どころ: R-029。YOH-045 は YOH-053 のマージに相乗りして done になったので、受け入れ確認の 10 項目を今の文書と git に照らした。
+
+| 項目 | 照らした箇所 | 結果 |
+|---|---|---|
+| roadmap の M1「着手の前に要る設計文書」 | `.ai/roadmap.md` の 36〜37 行に `design/notes.md` と `design/mock/a-paper-gray/` がある | 満たす |
+| open の段の実装のチケットの「依存」 | YOH-033・034・035・036・037・039 は 6 枚とも `状態: open`。依存に (a) を指す行と、受け持つ画面のモックか `notes.md` の行がある | 満たす（done のものはない） |
+| YOH-033 の空の月の既定 | `.ai/tickets/YOH-033-stage1-implementation.md` の 42〜45 行に `[assumed]` で書いてある | 満たす |
+| G-033 | `.ai/gaps.md` 43 行: 列が 5 つ・仕分けが「決定」・理由に「残りはない」・出どころに YOH-045 | 満たす |
+| features.md の「画面との対応」 | 29 行の節。7 画面の行に開く所・F・FR・`api.md` の節があり、F-01〜F-09 がすべて出る。3 つのタブと「撮って記録」の開く所がある。FR-003・FR-007 の落ちは R-036（YOH-064）で直す | 満たす |
+| notes.md の「見せる FR」 | `.ai/design/notes.md` の 18〜26 行の表が、`features.md` の 40〜46 行の FR の列と画面ごとに同じ | 満たす |
+| 許可の行 | `notes.md` 56〜59 行が、`api.md` の 51・62・67・124 行、`security.md` の「権限」（131 行）と合う。YOH-036 の依存の `settings.html` の行に設定の文を合わせる `[assumed]` がある | 満たす |
+| デザインの決まりの節 | `notes.md` の 67〜77 行に 41ee526・efe5329・3ae70df の 3 行があり、各行に当たる画面がある。3 つのコミットの指示と中身が合う | 満たす |
+| 「守ること」の照らした先 | `notes.md` の 42〜65 行の各行に、F と `api.md` の操作か「全画面の見た目」がある | 満たす |
+| check.sh | `sh scripts/check.sh` が通る | 満たす |
+
+新しい指摘はない。
 
 ## 指摘
 
