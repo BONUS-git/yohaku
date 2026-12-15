@@ -20,14 +20,25 @@ M1 の設計文書（`db.md`・`security.md`・`environment.md`・`tests/test-pl
 
 アプリは 1 つの Flutter（Dart）のコードで iOS と Android の両方を作り、サーバーを持たず、すべてを端末内の部品で動かす。
 
-- 画面と処理: Flutter / Dart。OS に触れる薄い部分（カレンダーの読み取り・作成画面を開く）だけを Swift と Kotlin で書き、platform channel で呼ぶ
-- 保存: 端末内の SQLite を drift（Dart の SQLite の部品）で使う。保存の形式に版を持たせ、版が変わるときは既存のデータを移す（NFR-017）
-- OCR: PP-OCR（PaddleOCR）の文字の検出と日本語の認識のモデルを ONNX 形式でアプリに同梱し、ONNX Runtime Mobile で両 OS とも同じエンジンで動かす。差し替え口 `TextRecognizer` の裏に置く
-- カレンダー: iOS は EventKit、Android は CalendarContract で、予定を読み取るだけにする。予定の作成は OS 標準の作成画面を開く。差し替え口 `EventSource` の裏に置く
-- サーバーと定時の処理: どちらも持たない（NFR-016・ADR 0003）。回の状態（実績か予定か）は表示のたびに日付から求める
+### 端末
+
+- 対象の OS: iOS と Android の両方（NFR-001）
+- 形: 両 OS の端末に入れるアプリ。1 つの Flutter のコードから両 OS のアプリを作る。すべてを端末内の部品で動かすので、Web（ブラウザ）では動かさない
 - 通信: Android のリリース版は INTERNET の権限を持たない。解析・広告・クラッシュ報告の部品を入れない（NFR-007）
 
-部品の分け方とデータの流れは `architecture.md`。
+### 部品
+
+- 部品の数: 端末の上のアプリ 1 つだけ。サーバーと定時の処理はどちらも持たない（NFR-016・ADR 0003）。回の状態（実績か予定か）は表示のたびに日付から求める
+- アプリの中: 画面と処理は Dart で書く。OS に触れる薄い部分（カレンダーの読み取り・作成画面を開く）だけを Swift と Kotlin で書き、platform channel で呼ぶ
+- 差し替え口: OCR は `TextRecognizer`、カレンダーは `EventSource` の裏に置く
+- 部品の分け方とデータの流れは `architecture.md`
+
+### 技術
+
+- 言語・フレームワーク: Flutter / Dart。OS に触れる部分は Swift と Kotlin
+- 保存（DB）: 端末内の SQLite を drift（Dart の SQLite の部品）で使う。保存の形式に版を持たせ、版が変わるときは既存のデータを移す（NFR-017）
+- OCR: PP-OCR（PaddleOCR）の文字の検出と日本語の認識のモデルを ONNX 形式でアプリに同梱し、ONNX Runtime Mobile で両 OS とも同じエンジンで動かす
+- カレンダー: iOS は EventKit、Android は CalendarContract で、予定を読み取るだけにする。予定の作成は OS 標準の作成画面を開く
 
 ## 理由
 
