@@ -28,6 +28,7 @@
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
+| M1 の設計の文書と図を互いに照らしたレビュー（指摘とチケット） | なし | `.ai/reviews/0009-m1-design-docs-review.md` |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
 
@@ -135,5 +136,17 @@
 - `.ai/tickets/YOH-055-decide-first-triage-k.md` — G-036 K-010 着手の前に済ませるチケットを表の行だけにする（決定の確かめ。→ `.ai/gaps.md` の G-035・G-036・`.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」・`.ai/triage.md` の冒頭）
 - `.ai/tickets/YOH-056-decide-next-triage-k.md` — G-035 K-010 最新の仕分けの今決めるが反映済みであることを確かめる（決定の確かめ。→ `.ai/triage.md` の仕分け 14〜16・`.ai/gaps.md` の G-035・G-036）
 - `.ai/tickets/YOH-057-index-map-complete.md` — 地図 INDEX.md に .ai/ のすべての文書と図を決まった書き方で載せる（→ `.ai/INDEX.md`）
-- `.ai/tickets/YOH-058-m1-design-docs-review.md` — R-028 M1 の設計の文書と新しい図を読むレビューを書く（→ `.ai/reviews/`）
-- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
+- `.ai/tickets/YOH-058-m1-design-docs-review.md` — R-028 M1 の設計の文書と新しい図を読むレビューを書く（→ `.ai/reviews/0009-m1-design-docs-review.md`）
+- `.ai/tickets/YOH-059-r031-capture-sequence-image-write.md` — R-031 取り込みの図の画像の書き込みと順を api.md・async.md にそろえる（R-045 を含む）
+- `.ai/tickets/YOH-060-r032-unreadable-image-and-resize.md` — R-032 読めない画像の保存の可否と縮める処理の受け持ちをそろえる（R-046 を含む）
+- `.ai/tickets/YOH-061-r033-occurrence-states-gaps.md` — R-033 状態遷移図に日付の編集・実績になる遷移・枠の条件を足す
+- `.ai/tickets/YOH-062-r034-components-images.md` — R-034 構成図に画像のファイルと差し替え口を足す（R-047 を含む）
+- `.ai/tickets/YOH-063-r035-diagram-header-lines.md` — R-035 図の冒頭の FR・ADR の行を直す（R-043・R-044 を含む）
+- `.ai/tickets/YOH-064-r036-screen-map-fr.md` — R-036 「画面との対応」の FR の落としを直す
+- `.ai/tickets/YOH-065-r037-tap-target-rule.md` — R-037 notes.md の 44px の決まりとモックの小ボタンをそろえる
+- `.ai/tickets/YOH-066-r038-nfr010-test-case.md` — R-038 NFR-010 の TC を足す
+- `.ai/tickets/YOH-067-r039-stage2-dependency.md` — R-039 段 2 の依存に計測のチケットを書く（R-048 を含む）
+- `.ai/tickets/YOH-068-r040-deploy-readiness.md` — R-040 `deploy/readiness.md` を書く
+- `.ai/tickets/YOH-069-r041-security-manual-test-cases.md` — R-041 security.md の「手」の守りの TC を足す
+- `.ai/tickets/YOH-070-r042-review-tickets-in-prereq-table.md` — R-042 このレビューの指摘のチケットを着手の前に済ませるチケットの表に入れる
+- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
