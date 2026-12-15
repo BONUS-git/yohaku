@@ -133,6 +133,7 @@
 - `.ai/tickets/YOH-053-usecase-and-component-diagrams.md` — R-024 ユースケース図がなく、構成図が別にない（→ `diagrams/usecase.md`・`diagrams/components.md`）
 - `.ai/tickets/YOH-054-m1-sequence-er-state-diagrams.md` — R-025 M1 の範囲の図が構成図の流用だけ（→ `diagrams/capture-sequence.md`・`diagrams/er.md`・`diagrams/occurrence-states.md`・地図の db・async・api の行）
 - `.ai/tickets/YOH-055-decide-first-triage-k.md` — G-036 K-010 着手の前に済ませるチケットを表の行だけにする（決定の確かめ。→ `gaps.md` の G-035・G-036・`roadmap.md` の M1 の「着手の前に済ませるチケット」・`triage.md` の冒頭）
+- `.ai/tickets/YOH-056-decide-next-triage-k.md` — G-035 K-010 最新の仕分けの今決めるが反映済みであることを確かめる（決定の確かめ。→ `triage.md` の仕分け 14〜16・`gaps.md` の G-035・G-036）
 - `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
 - `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
 - `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
