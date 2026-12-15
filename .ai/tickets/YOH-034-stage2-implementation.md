@@ -14,6 +14,7 @@ M: M1
 - YOH-033（段 1）の受け入れ確認を満たしていること
 - YOH-029（段 2 の TC）が done であること（done）。それまでは実装に入らない
 - 設計文書: `security.md`（カメラと写真の権限・画像の保存）・`environment.md`（§1・§2）・`api.md`・`async.md` の ③ ④・ADR 0001・ADR 0004
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 - 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは YOH-018・YOH-019 のまま
 
 ## 受け持つ TC

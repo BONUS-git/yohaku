@@ -14,6 +14,7 @@ M: M1
 - YOH-030（段 3 の FR の TC）が done であること。それまでは実装に入らない
 - 設計文書: `architecture.md`（差し替えられる予定の取得。NFR-012）・`security.md`（カレンダーの権限。NFR-005・NFR-006）・
   `api.md` の `EventSource`・ADR 0004
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 
 ## 受け持つ TC
 

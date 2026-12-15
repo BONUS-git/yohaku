@@ -13,6 +13,7 @@ M: M1
 - YOH-033（段 1）と YOH-036（段 3）の受け入れ確認を満たしていること（FR-019 は端末カレンダーの予定に金額を付けるため）
 - YOH-030（段 4 の FR の TC）が done であること。それまでは実装に入らない
 - 設計文書: `db.md`・`async.md` の ① ②・ADR 0003・ADR 0004・ADR 0006
+- `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 
 ## 受け持つ TC
 
