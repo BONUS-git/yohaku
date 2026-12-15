@@ -5,7 +5,9 @@
 - 確かめた M: M1
 
 対応する文書は `architecture.md` と ADR 0004 の「決定」。構成要素は端末のアプリ 1 つだけで、サーバー・定時の処理・通信
-（Android の INTERNET の権限）はない。Web（ブラウザ）では動かさない。差し替え口は `TextRecognizer`（OCR）と `EventSource`（カレンダー）。
+（Android の INTERNET の権限）はない。Web（ブラウザ）では動かさない。OS に触れる差し替え口は `api.md` の一覧のとおり
+`EventSource`（カレンダー）・`TextRecognizer`（OCR）・`ImagePicker`（カメラ・写真）・`ImageStore`（画像のファイル）・`Clock`・`ShareTarget`
+（図では画像と OCR とカレンダーの流れに関わる 4 つを描く）。部品の名前は `architecture.md` の「部品と責務」と同じ。
 
 ```mermaid
 flowchart TB
@@ -20,11 +22,15 @@ flowchart TB
                 parse["レシートの読み取り<br/>合計・日付・店名"]
                 csv["書き出し CSV"]
                 store[("保存<br/>SQLite・drift<br/>ADR 0006")]
+                ip{{"差し替え口 ImagePicker"}}
                 tr{{"差し替え口 TextRecognizer"}}
                 es{{"差し替え口 EventSource"}}
+                is{{"差し替え口 ImageStore"}}
             end
-            ocr["文字の認識<br/>PP-OCR（ONNX）・ONNX Runtime Mobile<br/>モデルは同梱"]
-            subgraph native["OS に触れる薄い部分（platform channel）"]
+            img[("画像のファイル<br/>images/・images/pending/<br/>アプリの保存領域")]
+            subgraph native["OS に触れる部品（platform/・platform channel）"]
+                ocr["TextRecognizer の実装（文字の認識）<br/>PP-OCR（ONNX）・ONNX Runtime Mobile<br/>モデルは同梱"]
+                ipimpl["ImagePicker・ImageStore の実装<br/>OS 標準のカメラと写真の選択・画像のファイル"]
                 ek["EventKit（Swift・iOS）"]
                 cc["CalendarContract（Kotlin・Android）"]
             end
@@ -36,7 +42,10 @@ flowchart TB
         backup["OS のバックアップ<br/>外す・ADR 0008"]
     end
 
-    cam --> intake --> tr --> ocr
+    cam --> ipimpl --> ip --> intake
+    intake --> tr --> ocr
+    intake --> is --- ipimpl
+    ipimpl --> img
     ocr --> parse --> ui
     ui --> entry --> store
     ui --> rec --> store
@@ -46,6 +55,9 @@ flowchart TB
     es --> ui
     ui -. 作成は OS 標準の画面を開く .-> cal
     store --> csv --> share
+    store -. 画像の参照 image_path .-> img
     store -. 保存領域 .- enc
+    img -. 保存領域 .- enc
     store -. 対象から外す .- backup
+    img -. 対象から外す .- backup
 ```

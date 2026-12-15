@@ -1,5 +1,5 @@
 # YOH-069 R-041 security.md が「手」で確かめるとした守りに TC がない
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 

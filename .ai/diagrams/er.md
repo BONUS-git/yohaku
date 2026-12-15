@@ -1,12 +1,13 @@
 # 図: 表（ER）
 
-- FR: FR-001, FR-002, FR-003, FR-007, FR-008, FR-009, FR-010, FR-012, FR-013, FR-019, FR-022, FR-032, FR-037
-- ADR: 0003, 0006
+- FR: FR-001, FR-002, FR-003, FR-005, FR-007, FR-008, FR-009, FR-010, FR-012, FR-013, FR-016, FR-019, FR-022, FR-032, FR-037, FR-038
+- ADR: 0001, 0003, 0006
 - 確かめた M: M1
 
 対応する文書は `db.md` の「表」と「保存した定期項目の回」。drift の SQLite 1 ファイル（`yohaku.sqlite`）の 4 つの表
 `entries`・`recurring_items`・`event_links`・`settings` を、列・型・主キー（PK）・外部キー（FK）・一意（UK）のとおりに写す。
-CHECK の中身は `db.md` の表にあり、図には主なものだけを注記する。
+列の注記は `db.md` の表の制約の列と同じ順（NOT NULL か NULL 可・CHECK・既定・中身）で、列ごとに書く。
+周期ごとに要る列を縛る CHECK と、表をまたぐ CHECK（`skipped`・`recurring_id` と `source`）は `db.md` の表の下の節に書く。
 
 - `entries` は手入力・取り込み・単発の予定のエントリと、保存した定期項目の回（`source = 'recurring'`・`recurring_id` あり。
   修正・スキップ・変更と削除の前の保存。ADR 0003・ADR 0006）を持つ。1 つの回は UNIQUE (`recurring_id`, `date`) で 1 行
@@ -23,16 +24,16 @@ erDiagram
 
     entries {
         INTEGER id PK
-        INTEGER amount_yen "NOT NULL・1〜9999999999（ADR 0001）"
-        TEXT kind "expense か income"
+        INTEGER amount_yen "NOT NULL・CHECK 1〜9999999999・金額（ADR 0001・上限は FR-038）"
+        TEXT kind "NOT NULL・CHECK expense か income"
         TEXT date "NOT NULL・YYYY-MM-DD・索引"
         TEXT payee "NULL 可"
         TEXT memo "NULL 可"
-        TEXT source "image・manual・recurring・one_off"
+        TEXT source "NOT NULL・CHECK image・manual・recurring・one_off"
         TEXT image_path "NULL 可・images/ からの相対"
         TEXT import_key UK "NULL 可・取り込みのカードごと"
         INTEGER recurring_id FK "NULL 可・UNIQUE (recurring_id, date)"
-        INTEGER skipped "0 か 1・既定 0"
+        INTEGER skipped "NOT NULL・CHECK 0 か 1・既定 0"
         TEXT created_at "NOT NULL"
         TEXT updated_at "NOT NULL"
     }
@@ -40,16 +41,16 @@ erDiagram
     recurring_items {
         INTEGER id PK
         TEXT name "NOT NULL"
-        TEXT kind "expense か income"
-        INTEGER amount_yen "NOT NULL・目安金額"
+        TEXT kind "NOT NULL・CHECK expense か income"
+        INTEGER amount_yen "NOT NULL・CHECK 1〜9999999999・目安金額（上限は FR-038）"
         TEXT start_date "NOT NULL"
-        TEXT end_date "NULL 可・start_date 以後"
+        TEXT end_date "NULL 可・CHECK start_date 以後"
         TEXT generate_from "NOT NULL・回を求める起点（ADR 0003）"
-        TEXT period "weekly・biweekly・monthly・every_n_months・yearly・months"
+        TEXT period "NOT NULL・CHECK weekly・biweekly・monthly・every_n_months・yearly・months"
         INTEGER weekday "NULL 可・1〜7"
         TEXT anchor_date "NULL 可・隔週の起点日"
         INTEGER day_of_month "NULL 可・1〜31"
-        INTEGER month_end "既定 0・1 なら月末"
+        INTEGER month_end "NOT NULL・既定 0・1 なら月末"
         INTEGER interval_months "NULL 可・2〜12"
         TEXT anchor_month "NULL 可・YYYY-MM"
         INTEGER month "NULL 可・1〜12"
@@ -64,13 +65,13 @@ erDiagram
         TEXT event_id "NOT NULL"
         TEXT external_id "NULL 可"
         TEXT instance_start "NOT NULL"
-        INTEGER recurring_event "0 か 1"
+        INTEGER recurring_event "NOT NULL・CHECK 0 か 1"
         TEXT title_snapshot "NOT NULL"
         INTEGER all_day "NOT NULL"
     }
 
     settings {
         TEXT key PK "visible_calendars・week_start・delete_image_after_ocr"
-        TEXT value
+        TEXT value "鍵ごとの値（db.md）"
     }
 ```

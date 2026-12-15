@@ -1,5 +1,5 @@
 # YOH-060 R-032 読めない画像を保存させるかが security.md と api.md で違う
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
