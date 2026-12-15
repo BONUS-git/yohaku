@@ -15,6 +15,8 @@ YOH-033 が受け持つ。YOH-025 の子。
 - YOH-029（G-024 の TC）が done であること（done）
 - 設計文書: `security.md` の「権限」・ADR 0008
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
+- `design/notes.md` の「守ること」（最初に開いたときは権限を求めない・許可を断っても使える操作を止めない）と「モックが見せないもの」。
+  カメラの権限を断ったときの表示はモックにないので、`notes.md` の決まり（配色・文字・余白）に沿って描く `[assumed]`
 
 ## 受け持つ TC
 

@@ -15,6 +15,11 @@ M: M1
 - YOH-027（段 1 の TC）と YOH-029（G-024 の (a) の TC-042・TC-043）が done であること（どちらも done）
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表のチケットがすべて done であることと、
   表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
+- モック `design/mock/a-paper-gray/index.html`（月表示と月のサマリー。`.ai/features.md` の「画面との対応」）
+- モック `design/mock/a-paper-gray/day.html`（日の詳細。段 1 はエントリの一覧と編集・削除・追加の部分）
+- モック `design/mock/a-paper-gray/entry.html`（手入力）
+- モック `design/mock/a-paper-gray/settings.html`（設定。段 1 は週の始まり（FR-032）の部分）
+- `design/notes.md` の「守ること」「デザインの決まり」「配色」「文字」「余白」「レスポンシブの方針」
 - 設計文書: `architecture.md`・`db.md`・`api.md`・`async.md`・`security.md`（「部品を足すときの確かめ方」と「権限」を含む）・
   `environment.md`・ADR 0001・ADR 0003・ADR 0004・ADR 0007・ADR 0008
 
@@ -34,6 +39,11 @@ TC-023・TC-024・TC-027・TC-030・TC-042・TC-043（`.ai/tests/test-plan.md`�
 - 依存を足すときは `scripts/prepare.sh` とマニフェストを更新する（ロックファイルは秘書が作る）
 - 手入力の発生元を作るときの日付で分ける: 明日以後なら `one_off`（FR-018 の手入力の入口）、今日以前なら `manual`。
   作ったあとで日付を編集しても変えない（`api.md` の「手入力で保存する」。TC-016。段 4 の YOH-037 が TC-071 で確かめる）
+- 空の月（エントリも定期項目の回も予定もない月。初めて開いた月を含む）の表示の既定 `[assumed]`（モックが見せないので
+  `design/notes.md` の決まりに沿って描く）: 月表示の 7 列のマスはそのまま出し、マスに金額を出さない。月のサマリーは
+  3 つの数字を「0 円」で出し、ほかの言葉（評価・促し）を足さない。月表示の下に、補助の文字（`#5e5a53`）で
+  「撮って記録」と「手で入れる」で記録できることを 1 行だけ書く。権限は求めない（`notes.md` の「守ること」）。
+  案内のための絵・ダイアログ・閉じる操作は出さない
 - 段 1 の FR-006・FR-032・FR-033・FR-034 のうち、予定の表示（段 3。YOH-036）と定期項目の回（段 4。YOH-037）の部分は範囲の外
 
 ## 受け入れ確認
