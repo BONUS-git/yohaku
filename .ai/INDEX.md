@@ -26,7 +26,7 @@
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
-| 秘書の段階の評価と指摘 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md` |
+| 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
@@ -43,7 +43,7 @@
 - `.ai/db.md` — DB 設計方針（表とデータのライフサイクル）
 - `.ai/async.md` — 非同期処理の設計（処理ごとの起動の条件・冪等性・やり直しと、行わない処理）
 - `.ai/api.md` — API 設計方針（アプリの中の層の境目と差し替え口）
-- `.ai/features.md` — 機能一覧と優先順位・画面との対応（7 画面のモックと F・FR・`api.md` の節・タブの開く所）
+- `.ai/features.md` — 機能一覧と優先順位・画面との対応（7 画面のモックと F・FR・`.ai/api.md` の節・タブの開く所）
 - `.ai/security.md` — セキュリティ設計（守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり）
 - `.ai/environment.md` — 開発・検証環境の構築計画（スタック・検証環境・IaC の設計・しないこと・秘密の値と設定・マスターが用意するもの）
 - `.ai/roadmap.md` — 開発ロードマップ
@@ -55,9 +55,9 @@
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
 - `.ai/diagrams/usecase.md` — 図: ユースケース（利用者・カメラ・端末のカレンダーと F-01〜F-09）
 - `.ai/diagrams/components.md` — 図: コンポーネント（端末・部品・主な技術・差し替え口）
-- `.ai/diagrams/capture-sequence.md` — 図: 撮影から確認カード・保存・月表示までの順（シーケンス。`async.md` の ③・④・⑦・`api.md` の操作）
-- `.ai/diagrams/er.md` — 図: 表（ER。`db.md` の 4 つの表）
-- `.ai/diagrams/occurrence-states.md` — 図: エントリと定期項目の回の状態（状態遷移。`async.md` の「状態の切り替え」・①・②・ADR 0003）
+- `.ai/diagrams/capture-sequence.md` — 図: 撮影から確認カード・保存・月表示までの順（シーケンス。`.ai/async.md` の ③・④・⑦・`.ai/api.md` の操作）
+- `.ai/diagrams/er.md` — 図: 表（ER。`.ai/db.md` の 4 つの表）
+- `.ai/diagrams/occurrence-states.md` — 図: エントリと定期項目の回の状態（状態遷移。`.ai/async.md` の「状態の切り替え」・①・②・ADR 0003）
 - `.ai/adr/README.md` — ADR の書き方
 - `.ai/adr/0001-no-save-without-amount.md` — 金額のないエントリを保存しない
 - `.ai/adr/0002-materialize-past-occurrences.md` — 定期項目の過去の回を変更・削除の前に保存する（状態は置き換え（→ 0003））
@@ -92,23 +92,23 @@
 - `.ai/tickets/YOH-012-risk-list.md` — R-005 リスクと矛盾の一覧
 - `.ai/tickets/YOH-013-diagram-metadata.md` — R-006 図のメタデータの書き方
 - `.ai/tickets/YOH-014-tech-stack.md` — G-001 技術スタックを決める（→ ADR 0004）
-- `.ai/tickets/YOH-015-ocr-accuracy-measurement.md` — G-002 OCR の精度を計測するやり方を決める（→ ADR 0005・`tests/test-plan.md`）
-- `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く（→ `db.md`・`async.md`・`api.md`・ADR 0006）
+- `.ai/tickets/YOH-015-ocr-accuracy-measurement.md` — G-002 OCR の精度を計測するやり方を決める（→ ADR 0005・`.ai/tests/test-plan.md`）
+- `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く（→ `.ai/db.md`・`.ai/async.md`・`.ai/api.md`・ADR 0006）
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
 - `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測を作る（TC-001〜TC-005）
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — 撮影から確認カードまでの時間を計測する（TC-006・NFR-009）
-- `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `features.md`。K-003・G-014）
-- `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `security.md`・ADR 0007・ADR 0008。K-004）
-- `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `environment.md`。K-005・G-020）
-- `.ai/tickets/YOH-023-db-lifecycle.md` — DB 設計のデータのライフサイクルを書く（→ `db.md` の「データのライフサイクル」）
-- `.ai/tickets/YOH-024-async-idempotency.md` — 非同期処理の冪等性とやり直しを書く（→ `async.md` の処理ごとの節・G-027・G-028）
+- `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `.ai/features.md`。K-003・G-014）
+- `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `.ai/security.md`・ADR 0007・ADR 0008。K-004）
+- `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `.ai/environment.md`。K-005・G-020）
+- `.ai/tickets/YOH-023-db-lifecycle.md` — DB 設計のデータのライフサイクルを書く（→ `.ai/db.md` の「データのライフサイクル」）
+- `.ai/tickets/YOH-024-async-idempotency.md` — 非同期処理の冪等性とやり直しを書く（→ `.ai/async.md` の処理ごとの節・G-027・G-028）
 - `.ai/tickets/YOH-025-unblock-k006-k007.md` — R-014 K-006・K-007 を子チケット（YOH-028〜YOH-039）にして動かす（K-008・K-009 も同じ変更）
-- `.ai/tickets/YOH-026-environment-master-provides.md` — R-015 `environment.md` に「マスターが用意するもの」の表と点検を足す
-- `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `tests/test-plan.md` に書き、受け持つ番号を書き入れる（G-030）
-- `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `open-questions.md`・`gaps.md` の G-014。YOH-025 の題に G-014 の子）
+- `.ai/tickets/YOH-026-environment-master-provides.md` — R-015 `.ai/environment.md` に「マスターが用意するもの」の表と点検を足す
+- `.ai/tickets/YOH-027-stage1-fr-test-cases.md` — R-016 段 1 の FR と G-012 の TC を `.ai/tests/test-plan.md` に書き、受け持つ番号を書き入れる（G-030）
+- `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `.ai/open-questions.md`・`.ai/gaps.md` の G-014。YOH-025 の題に G-014 の子）
 - `.ai/tickets/YOH-029-stage2-and-g024-test-cases.md` — G-029 段 2 の FR とカメラの権限の守りの TC-032〜TC-045 を書く（K-008。YOH-025 の子）
 - `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（TC-046〜TC-079。YOH-025 の子）
-- `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子。M2。M1 の達成の確認のあと、次にマスターが `mvp.md` を確かめ直す変更とまとめて出す）
+- `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `.ai/mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子。M2。M1 の達成の確認のあと、次にマスターが `.ai/mvp.md` を確かめ直す変更とまとめて出す）
 - `.ai/tickets/YOH-032-g012-tc-owner-check.md` — G-012 境目の TC と受け持つ実装のチケットのそろいの点検（K-007。YOH-025 の子）
 - `.ai/tickets/YOH-033-stage1-implementation.md` — G-025 段 1 エントリ・月表示・手入力の実装（YOH-025 の子）
 - `.ai/tickets/YOH-034-stage2-implementation.md` — G-020 段 2 画像取り込みの実装（YOH-025 の子）
@@ -119,25 +119,20 @@
 - `.ai/tickets/YOH-039-stage5-implementation.md` — 段 5 書き出しと通しの確認の実装（YOH-025 の子）
 - `.ai/tickets/YOH-040-g030-tc-owner-check.md` — G-030 段 1〜段 4 の TC と受け持つ実装のチケットのそろいの点検（K-009）
 - `.ai/tickets/YOH-041-stage3-5-fr-test-cases-gap.md` — R-017 段 3〜段 5 の FR の TC（YOH-030・YOH-038）を済ませ、受け持つ TC の番号をそろえる
-- `.ai/tickets/YOH-042-align-environment-provides-table.md` — G-031 `environment.md` の「マスターが用意するもの」の表を今の状態にそろえる（待つチケットを YOH-033 に・場所をジョブか CI に）
-- `.ai/tickets/YOH-043-count-open-doc-tickets-in-triage.md` — R-019 仕分けが open の文書のチケットを残りに数えない（→ `triage.md` の冒頭の決まり・`roadmap.md` の M1 の「依存」・`retros.md`）
-- `.ai/tickets/YOH-044-decide-g014-provisional-defaults.md` — G-014 仮の既定の 3 つ（M1 の依存・M2・M3 の受け入れ条件・`db.md` の説明が指す ADR）を見直して決定にする
+- `.ai/tickets/YOH-042-align-environment-provides-table.md` — G-031 `.ai/environment.md` の「マスターが用意するもの」の表を今の状態にそろえる（待つチケットを YOH-033 に・場所をジョブか CI に）
+- `.ai/tickets/YOH-043-count-open-doc-tickets-in-triage.md` — R-019 仕分けが open の文書のチケットを残りに数えない（→ `.ai/triage.md` の冒頭の決まり・`.ai/roadmap.md` の M1 の「依存」・`.ai/retros.md`）
+- `.ai/tickets/YOH-044-decide-g014-provisional-defaults.md` — G-014 仮の既定の 3 つ（M1 の依存・M2・M3 の受け入れ条件・`.ai/db.md` の説明が指す ADR）を見直して決定にする
 - `.ai/tickets/YOH-045-design-refs-for-m1-implementation.md` — G-033 M1 の実装が確かめたモックとデザインの決まりを指す
 - `.ai/tickets/YOH-046-widen-yoh045-to-features-api.md` — R-021 確かめたモックと features・api を照らしていない（→ YOH-045 の範囲を広げる）
 - `.ai/tickets/YOH-047-order-yoh044-045-in-roadmap.md` — R-022 roadmap の順に YOH-044・045 がなく前後も決まらない
-- `.ai/tickets/YOH-048-break-doc-ticket-dependency-cycle.md` — YOH-044・YOH-045 と段の実装のチケットの依存の輪を解く（→ YOH-044・YOH-045 の「依存」・`roadmap.md` の M1 の「着手の前に済ませるチケット」の表・`gaps.md` の G-014・G-033・`retros.md`）
-- `.ai/tickets/YOH-049-requirements-source-tags.md` — requirements.md の各要求に出どころの区別をそろえる（→ `requirements.md` の区分の列。付け直しは 0 件）
-- `.ai/tickets/YOH-050-unblock-doc-order-from-yoh031.md` — G-035 着手の前の順と前に要るものから YOH-031 を外す（K-010。→ `roadmap.md` の M1 の「着手の前に済ませるチケット」の定義・表・表の下の YOH-044・YOH-045・YOH-031（M2）・YOH-033 の依存・YOH-044・YOH-045 の依存・YOH-031・YOH-025 の出し方・`gaps.md` の G-014・G-019・G-033・G-035・G-036（`triage.md` の冒頭の決まりの直し。次の仕分けのジョブ）・YOH-045 の done の実装のチケットの扱い・CF-005・CF-007・`diagrams/roadmap.md`・`retros.md`）
-- `.ai/tickets/YOH-051-drop-yoh044-from-yoh050-deps.md` — YOH-050 の前に要るものから YOH-044 を外す（→ YOH-050 の依存・`roadmap.md` の M1 の表の下の表の外のチケット・`gaps.md` の G-035）
+- `.ai/tickets/YOH-048-break-doc-ticket-dependency-cycle.md` — YOH-044・YOH-045 と段の実装のチケットの依存の輪を解く（→ YOH-044・YOH-045 の「依存」・`.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表・`.ai/gaps.md` の G-014・G-033・`.ai/retros.md`）
+- `.ai/tickets/YOH-049-requirements-source-tags.md` — requirements.md の各要求に出どころの区別をそろえる（→ `.ai/requirements.md` の区分の列。付け直しは 0 件）
+- `.ai/tickets/YOH-050-unblock-doc-order-from-yoh031.md` — G-035 着手の前の順と前に要るものから YOH-031 を外す（K-010。→ `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の定義・表・表の下の YOH-044・YOH-045・YOH-031（M2）・YOH-033 の依存・YOH-044・YOH-045 の依存・YOH-031・YOH-025 の出し方・`.ai/gaps.md` の G-014・G-019・G-033・G-035・G-036（`.ai/triage.md` の冒頭の決まりの直し。次の仕分けのジョブ）・YOH-045 の done の実装のチケットの扱い・CF-005・CF-007・`.ai/diagrams/roadmap.md`・`.ai/retros.md`）
+- `.ai/tickets/YOH-051-drop-yoh044-from-yoh050-deps.md` — YOH-050 の前に要るものから YOH-044 を外す（→ YOH-050 の依存・`.ai/roadmap.md` の M1 の表の下の表の外のチケット・`.ai/gaps.md` の G-035）
 - `.ai/tickets/YOH-052-adr-device-parts-tech.md` — 条件 4 端末・部品の構成・主な技術を ADR 0004 の決定の節にそろえる（→ ADR 0004 の「決定」）
-- `.ai/tickets/YOH-053-usecase-and-component-diagrams.md` — R-024 ユースケース図がなく、構成図が別にない（→ `diagrams/usecase.md`・`diagrams/components.md`）
-- `.ai/tickets/YOH-054-m1-sequence-er-state-diagrams.md` — R-025 M1 の範囲の図が構成図の流用だけ（→ `diagrams/capture-sequence.md`・`diagrams/er.md`・`diagrams/occurrence-states.md`・地図の db・async・api の行）
-- `.ai/tickets/YOH-055-decide-first-triage-k.md` — G-036 K-010 着手の前に済ませるチケットを表の行だけにする（決定の確かめ。→ `gaps.md` の G-035・G-036・`roadmap.md` の M1 の「着手の前に済ませるチケット」・`triage.md` の冒頭）
-- `.ai/tickets/YOH-056-decide-next-triage-k.md` — G-035 K-010 最新の仕分けの今決めるが反映済みであることを確かめる（決定の確かめ。→ `triage.md` の仕分け 14〜16・`gaps.md` の G-035・G-036）
-- `.ai/reviews/0001-phase-evaluation-2026-12-03.md` — 秘書の段階の評価（2026-12-03・設計（詳細）・M1）
-- `.ai/reviews/0002-phase-evaluation-2026-12-04.md` — 秘書の段階の評価（2026-12-04・設計（詳細）・M1）
-- `.ai/reviews/0003-phase-evaluation-2026-12-05.md` — 秘書の段階の評価（2026-12-05・設計（詳細）・M1）
-- `.ai/reviews/0004-phase-evaluation-2026-12-06.md` — 秘書の段階の評価（2026-12-06・設計（詳細）・M1）
-- `.ai/reviews/0005-phase-evaluation-2026-12-07.md` — 秘書の段階の評価（2026-12-07・設計（詳細）・M1）
-- `.ai/reviews/0006-phase-evaluation-2026-12-14.md` — 秘書の段階の評価（2026-12-14・設計（詳細）・M1）
-- `.ai/reviews/0007-phase-evaluation-2026-12-15.md` — 秘書の段階の評価（2026-12-15・設計のレビュー・M1）
+- `.ai/tickets/YOH-053-usecase-and-component-diagrams.md` — R-024 ユースケース図がなく、構成図が別にない（→ `.ai/diagrams/usecase.md`・`.ai/diagrams/components.md`）
+- `.ai/tickets/YOH-054-m1-sequence-er-state-diagrams.md` — R-025 M1 の範囲の図が構成図の流用だけ（→ `.ai/diagrams/capture-sequence.md`・`.ai/diagrams/er.md`・`.ai/diagrams/occurrence-states.md`・地図の db・async・api の行）
+- `.ai/tickets/YOH-055-decide-first-triage-k.md` — G-036 K-010 着手の前に済ませるチケットを表の行だけにする（決定の確かめ。→ `.ai/gaps.md` の G-035・G-036・`.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」・`.ai/triage.md` の冒頭）
+- `.ai/tickets/YOH-056-decide-next-triage-k.md` — G-035 K-010 最新の仕分けの今決めるが反映済みであることを確かめる（決定の確かめ。→ `.ai/triage.md` の仕分け 14〜16・`.ai/gaps.md` の G-035・G-036）
+- `.ai/tickets/YOH-057-index-map-complete.md` — 地図 INDEX.md に .ai/ のすべての文書と図を決まった書き方で載せる（→ `.ai/INDEX.md`）
+- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`
