@@ -15,6 +15,11 @@ M: M1
 - 設計文書: `architecture.md`（差し替えられる予定の取得。NFR-012）・`security.md`（カレンダーの権限。NFR-005・NFR-006）・
   `api.md` の `EventSource`・ADR 0004
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
+- モック `design/mock/a-paper-gray/day.html`（日の詳細。段 3 は予定の表示・予定を作る・予定に金額を付けるときの権限の部分）
+- モック `design/mock/a-paper-gray/settings.html`（設定の「表示するカレンダー」）。モックの文「許可は、ここで初めて求めます。」は
+  直さず、実装の設定の文は `api.md` に合わせる `[assumed]`: カレンダーの許可は、設定の「表示するカレンダー」と日の詳細の
+  「予定に金額を付ける」のうち先に使った所で求める（`api.md` の `EventSource`・`security.md` の「権限」）ので、設定の文は
+  「ここで初めて」と言い切らない（`design/notes.md` の「守ること」の許可の行）
 
 ## 受け持つ TC
 

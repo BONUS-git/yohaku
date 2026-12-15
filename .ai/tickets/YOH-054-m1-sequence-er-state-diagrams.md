@@ -5,9 +5,9 @@ M: M1
 
 ## 目的
 
-地図は、保存の形とライフサイクル（`db.md`）・冪等性と取り込みの順（`async.md`）・層と操作（`api.md`）の図を、
-どれも `diagrams/architecture.md` に向けている。その図は部品の flowchart で、表も状態も処理の順も描いていない
-（レビュー 0007 の R-025・E-029）。M1 の中心の流れのシーケンス図・表の ER 図・回の状態遷移図を足し、地図をそれらに向ける。
+地図の、保存の形とライフサイクル（`db.md`）・冪等性と取り込みの順（`async.md`）・層と操作（`api.md`）の行は、
+図の列が `なし` になっている。構成図（`diagrams/components.md`）は部品の図で、表も状態も処理の順も描いておらず、
+これらの行の図を兼ねない（レビュー 0007 の R-025・E-029）。M1 の中心の流れのシーケンス図・表の ER 図・回の状態遷移図を足し、地図をそれらに向ける。
 
 ## 依存
 
@@ -20,7 +20,7 @@ M: M1
     `async.md` の ③ と `api.md` の操作の名前にそろえる
   - `.ai/diagrams/er.md`: `db.md` の 4 つの表（`entries`・`recurring_items`・`event_links`・`settings`）の `erDiagram`（ADR 0006）
   - `.ai/diagrams/occurrence-states.md`: 回（予定・実績・スキップ・修正した回）の `stateDiagram-v2`（ADR 0003）
-- `.ai/INDEX.md` の「知りたいこと」の表の db・async・api の 3 行の図の列を、`diagrams/architecture.md` から次に向け直す
+- `.ai/INDEX.md` の「知りたいこと」の表の db・async・api の 3 行の図の列を、`なし` から次に向ける
   - db の行 → `er.md`・`occurrence-states.md`
   - async の行 → `capture-sequence.md`・`occurrence-states.md`
   - api の行 → `capture-sequence.md`

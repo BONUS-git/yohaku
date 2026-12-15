@@ -1,5 +1,5 @@
 # YOH-053 R-024 ユースケース図がなく、構成図が別にない
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
@@ -18,6 +18,8 @@ M: M1
 - `.ai/diagrams/usecase.md` を作る。登場人物は利用者・端末のカレンダー・カメラ。ユースケースは `features.md` の
   F-01〜F-09。Mermaid にユースケース図の型がないので、`flowchart LR` で描く `[assumed]`
 - `.ai/diagrams/components.md` を作る。`diagrams/architecture.md` の図の部品と、差し替え口の `EventSource`・`TextRecognizer` を描く
+- `diagrams/architecture.md` は `components.md` と中身がすべて重なるので `components.md` に寄せて消し、地図の db・async・api の
+  3 行の図の列は、構成図で兼ねずに `なし` にする（向ける図は YOH-054 が作る）`[assumed]`
 - どちらの図にも `- FR:`・`- ADR:`・`- 確かめた M: M1` の行と ```mermaid のブロックを置く
 - `.ai/INDEX.md` の「知りたいこと」の表と「文書と図の一覧」に 2 つの図を載せる
 - 変えない文書: `mvp.md`・`roadmap.md`・`design/`・`brief.md`・`status.md`・ADR・`scripts/`

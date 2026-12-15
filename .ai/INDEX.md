@@ -10,11 +10,12 @@
 | 何を作るか（FR・NFR） | なし | `.ai/requirements.md` の「機能要件」「非機能要件」 |
 | 構想の見出しと FR の対応 | なし | `.ai/brief-map.md` |
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
-| システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/architecture.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
-| 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/architecture.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
-| 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | `.ai/diagrams/architecture.md` | `.ai/async.md` |
-| アプリの中の層の境目・差し替え口・操作の一覧 | `.ai/diagrams/architecture.md` | `.ai/api.md` |
+| システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/components.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
+| 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | なし | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
+| 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | なし | `.ai/async.md` |
+| アプリの中の層の境目・差し替え口・操作の一覧 | なし | `.ai/api.md` |
 | 守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり | なし | `.ai/security.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
+| 利用者と外の登場人物（カメラ・端末のカレンダー）から見た M1 の使い方（ユースケース） | `.ai/diagrams/usecase.md` | `.ai/features.md`・`.ai/requirements.md` の「機能要件」 |
 | 機能の一覧と優先順位（F-NN と受け持つ FR・M1 の段ごとの機能） | `.ai/diagrams/roadmap.md` | `.ai/features.md` |
 | M1 の実装の順番（段・依存・受け入れ条件） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」 |
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
@@ -42,7 +43,7 @@
 - `.ai/db.md` — DB 設計方針（表とデータのライフサイクル）
 - `.ai/async.md` — 非同期処理の設計（処理ごとの起動の条件・冪等性・やり直しと、行わない処理）
 - `.ai/api.md` — API 設計方針（アプリの中の層の境目と差し替え口）
-- `.ai/features.md` — 機能一覧と優先順位
+- `.ai/features.md` — 機能一覧と優先順位・画面との対応（7 画面のモックと F・FR・`api.md` の節・タブの開く所）
 - `.ai/security.md` — セキュリティ設計（守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり）
 - `.ai/environment.md` — 開発・検証環境の構築計画（スタック・検証環境・IaC の設計・しないこと・秘密の値と設定・マスターが用意するもの）
 - `.ai/roadmap.md` — 開発ロードマップ
@@ -52,7 +53,8 @@
 - `.ai/open-questions.md` — 未確定事項・リスク・矛盾
 - `.ai/status.md` — 進捗の写し（秘書が書く）
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
-- `.ai/diagrams/architecture.md` — 図: システムアーキテクチャ
+- `.ai/diagrams/usecase.md` — 図: ユースケース（利用者・カメラ・端末のカレンダーと F-01〜F-09）
+- `.ai/diagrams/components.md` — 図: コンポーネント（端末・部品・主な技術・差し替え口）
 - `.ai/adr/README.md` — ADR の書き方
 - `.ai/adr/0001-no-save-without-amount.md` — 金額のないエントリを保存しない
 - `.ai/adr/0002-materialize-past-occurrences.md` — 定期項目の過去の回を変更・削除の前に保存する（状態は置き換え（→ 0003））
@@ -63,7 +65,7 @@
 - `.ai/adr/0007-rely-on-os-encryption.md` — 端末内のデータの暗号化は OS に任せる
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
-- `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
+- `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
 - `.ai/design/mock/index.html` — モック: 案 A「灰の地」の入口と 4 色の役目
 - `.ai/design/mock/a-paper-gray/style.css` — モック 案 A「紙の余白」「灰の地」: 見た目
 - `.ai/design/mock/a-paper-gray/index.html` — モック 案 A 灰の地: 月表示と月のサマリー（トップ）

@@ -14,6 +14,8 @@ M: M1
 - YOH-030（段 4 の FR の TC）が done であること。それまでは実装に入らない
 - 設計文書: `db.md`・`async.md` の ① ②・ADR 0003・ADR 0004・ADR 0006
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
+- モック `design/mock/a-paper-gray/recurring.html`（定期項目の一覧と回の履歴。タブ「定期項目」）
+- モック `design/mock/a-paper-gray/recurring-new.html`（定期項目を足す・終える・消す。カードの引き落としの案内）
 
 ## 受け持つ TC
 
