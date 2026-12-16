@@ -20,7 +20,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 | Android | Android SDK（コマンドラインの道具と platform）・JDK 17・Gradle（プロジェクトの Gradle wrapper） `[assumed]` | Android のビルドと実機での確かめ |
 | OS に触れる薄い部分 | Swift（EventKit）・Kotlin（CalendarContract）。platform channel で呼ぶ（ADR 0004） | 予定の取得 `EventSource` |
 | 保存 | SQLite・drift（コードの生成は `build_runner`） | 保存と移す処理（`db.md`） |
-| OCR の計測の道具 | Python 3.9 以上（集計・点検は標準ライブラリだけ。画像を描き直すときだけ Pillow と Noto Sans JP）`[assumed]`（ADR 0009） | OCR の精度の計測の層 A（TC-002・TC-003・TC-090）と画像の描き直し |
+| OCR の計測の道具 | Python 3.9 以上（集計・点検は標準ライブラリだけ。画像を描き直すときだけ Pillow と Noto Sans JP）`[assumed]`（ADR 0009） | OCR の精度の計測の層 A（TC-002・TC-003・TC-090・TC-092）と画像の描き直し |
 
 - 対応する OS の最低の版は iOS 17・Android 8.0（API 26） `[assumed]`。理由: iOS は `security.md` の「権限」のとおり、
   カレンダーの許可を iOS 17 以上のフルアクセス（`NSCalendarsFullAccessUsageDescription`）だけで求め、使う理由の文を
@@ -89,8 +89,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 | 層 | 置き場所 | 回し方 | いつ |
 |---|---|---|---|
-| 層 A の読み取り（自動・TC-001。G-039・YOH-077） | テストは `app/test/ocr/` | `check.sh` の `flutter test` に含める。OCR を通さず、サンプルの値から作った文字の行（`lines.py`・`lines.json`）を読み取りに渡す | `check.sh` を動かすたび（CI では push のたび） |
-| 層 A の集計と一覧と走らせ方（自動・TC-002・TC-003・TC-090） | テストは `app/tool/ocr_samples/tests/`。サンプルの一覧は `app/tool/ocr_samples/samples.json`（ADR 0009） | `check.sh` の `python3` が `run_tests.py` を動かし、JUnit XML を `test-results/ocr-samples.xml` に出す | `check.sh` を動かすたび（CI では push のたび） |
+| 層 A の読み取り（自動・TC-001。G-039・YOH-088） | テストは `app/test/ocr/` | `check.sh` の `flutter test` に含める。OCR を通さず、サンプルの値から作った文字の行（`app/test_resources/ocr_layer_a/cases.json`。`layer_a.py` が作り、点検は TC-092・YOH-077）を読み取りに渡す | `check.sh` を動かすたび（CI では push のたび） |
+| 層 A の集計と一覧と走らせ方（自動・TC-002・TC-003・TC-090・TC-092） | テストは `app/tool/ocr_samples/tests/`。サンプルの一覧は `app/tool/ocr_samples/samples.json`（ADR 0009） | `check.sh` の `python3` が `run_tests.py` を動かし（`layer_a.py` の点検・TC-092 も同じ `run_tests.py`）、JUnit XML を `test-results/ocr-samples.xml` に出す | `check.sh` を動かすたび（CI では push のたび） |
 | 層 B（手・TC-004・TC-005。G-039・YOH-079） | 計測は `app/integration_test/ocr_accuracy_test.dart`。画像は `app/test_resources/ocr/`（integration_test の資産として端末に入れる） | 両 OS の実機を機内モードにして `flutter test integration_test/ocr_accuracy_test.dart` を実機に向けて動かす。結果は画面とログに JSONL で出し、`app/tool/ocr_samples/metrics.py <samples.json> <結果の JSONL> --date --os --device --model --commit`（5 つとも必須）で「記録の形」の行にして、人が `report.md` に写す | M1 の動作確認のときと、モデル・前処理・読み取りの規則・サンプルのどれかを変えた変更の中 |
 
 - 画像を作る道具（`app/tool/ocr_samples/`）は開発機で動かし、描いた画像をコミットする。計測にネットワークもフォントの取得も要らない

@@ -18,7 +18,7 @@ M: M1
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 - モック `design/mock/a-paper-gray/capture.html`（確認カード。月表示の右下の「撮って記録」から開く。`.ai/features.md` の「画面との対応」）
 - `design/notes.md` の「守ること」（金額のない確認カードは「保存」を押せない形にし、その場で理由を出す）
-- 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは `tests/test-plan.md` の「部品の受け入れ確認」の表のとおり（YOH-018・YOH-077・YOH-079・YOH-019・YOH-074。YOH-073 は YOH-077・YOH-078・YOH-079 の親）
+- 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは `tests/test-plan.md` の「部品の受け入れ確認」の表のとおり（YOH-018・YOH-088・YOH-079・YOH-019・YOH-074。YOH-073 は YOH-077・YOH-088・YOH-078・YOH-079 の親）
 
 ## 受け持つ TC
 
