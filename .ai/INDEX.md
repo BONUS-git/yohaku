@@ -171,4 +171,5 @@
 - `.ai/tickets/YOH-087-break-yoh075-yoh033-cycle.md` — YOH-075 の依存の書き方を直し、YOH-033 との依存の輪を解く
 - `.ai/tickets/YOH-089-g041-stage1-split-bookkeeping.md` — G-041 段 1 の子への分けと TC の付け直しの帳簿（K-012。実装はしない）
 - `.ai/tickets/YOH-090-m1-security-review.md` — M1 のセキュリティの見直し（security.md の守りを TC と受け持つチケットに照らす。→ 記録は reviews の 0010-m1-security-review.md に実装の変更で書く）
+- `.ai/tickets/YOH-091-break-yoh075-yoh080-cycle.md` — YOH-075 と YOH-080 の依存の輪を解く（決定）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
