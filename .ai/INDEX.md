@@ -169,4 +169,5 @@
 - `.ai/tickets/YOH-085-stage1-settings-week-start.md` — 段 1 設定の週の始まり（YOH-033 の子）
 - `.ai/tickets/YOH-086-stage1-device-check.md` — 段 1 を両 OS の実機で確かめる（YOH-033 の子。流れの 1 と 6・NFR-010・TC-086）
 - `.ai/tickets/YOH-087-break-yoh075-yoh033-cycle.md` — YOH-075 の依存の書き方を直し、YOH-033 との依存の輪を解く
+- `.ai/tickets/YOH-089-g041-stage1-split-bookkeeping.md` — G-041 段 1 の子への分けと TC の付け直しの帳簿（K-012。実装はしない）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
