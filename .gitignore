@@ -10,3 +10,5 @@ build/
 coverage/
 *.log
 .DS_Store
+test-results/
+app/tool/ocr_samples/.fonts/
