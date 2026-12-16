@@ -24,7 +24,7 @@
 | 失敗と再発防止 | なし | `.ai/retros.md` |
 | マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
-| テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
+| テスト項目（TC）と OCR の精度・NFR-009 の時間の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」、時間は「NFR-009 の時間の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0009-ocr-tools-in-python-stdlib.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
@@ -100,7 +100,8 @@
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
 - `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測の道具・一覧・集計を作る（TC-002・TC-003・TC-090）
 - `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る（TC-001・TC-004・TC-005）
-- `.ai/tickets/YOH-019-nfr-009-timing.md` — 撮影から確認カードまでの時間を計測する（TC-006・NFR-009）
+- `.ai/tickets/YOH-019-nfr-009-timing.md` — NFR-009 の時間のログの形・記録の形・集計を作る（TC-091）
+- `.ai/tickets/YOH-074-g040-nfr-009-device-timing.md` — G-040 撮影から確認カードまでの時間を実機で測る（TC-006・NFR-009）
 - `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `.ai/features.md`。K-003・G-014）
 - `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `.ai/security.md`・ADR 0007・ADR 0008。K-004）
 - `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `.ai/environment.md`。K-005・G-020）

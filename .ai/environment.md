@@ -93,7 +93,9 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 | 層 B（手・TC-004・TC-005。G-039・YOH-073） | 計測は `app/integration_test/ocr_accuracy_test.dart`。画像は `app/test_resources/ocr/`（integration_test の資産として端末に入れる） | 両 OS の実機を機内モードにして `flutter test integration_test/ocr_accuracy_test.dart` を実機に向けて動かす。結果は画面とログに JSONL で出し、`app/tool/ocr_samples/metrics.py <samples.json> <結果の JSONL> --date --os --device --model --commit`（5 つとも必須）で「記録の形」の行にして、人が `report.md` に写す | M1 の動作確認のときと、モデル・前処理・読み取りの規則・サンプルのどれかを変えた変更の中 |
 
 - 画像を作る道具（`app/tool/ocr_samples/`）は開発機で動かし、描いた画像をコミットする。計測にネットワークもフォントの取得も要らない
-- TC-006（NFR-009 の時間）も端末の確かめで、`app/integration_test/` に置くか手で測る（YOH-019）
+- NFR-009 の時間: 集計（`app/tool/ocr_samples/timing.py`・TC-091）は `check.sh` の `python3` が `run_tests.py` で動かす（YOH-019）。
+  実機の計測（TC-006）は、計測用のビルド（profile ビルドに `--dart-define=YOHAKU_MEASURE_NFR009=true`）が出す JSONL を
+  `timing.py` で行にして `report.md` に写す。G-040・YOH-074 で行う
 
 ## §3 IaC の設計
 
@@ -168,8 +170,8 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 
-- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-073・YOH-019
-- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-073・YOH-019
-- Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-073・YOH-019
+- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-073・YOH-074
+- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-073・YOH-074
+- Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-073・YOH-074
 
 - ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）
