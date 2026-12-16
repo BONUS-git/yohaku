@@ -36,7 +36,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 - Dart の部品は `pubspec.yaml` の範囲と、コミットする `pubspec.lock` で固定する
 - iOS の部品は `Podfile.lock` を、Android は Gradle wrapper の版（`gradle-wrapper.properties`）と依存の版をコミットして固定する
 - この文書には固定する版の数字を書かない。版の正本は上のファイルで、版を上げるときはそのファイルだけを変える（文書と版が食い違わないため）。
-  「マスターが用意するもの」の表の「主版」は大きな線（stable の系列・JDK 17・対応する OS の最低の版）だけを書く
+  「マスターが用意するもの」の表の「主版」は道具の版の大きな線（stable の系列・JDK 17・Xcode の主版）だけを、
+  道具の版の数字で始めて書く。版を問わない道具には数字を書かない。対応する OS の最低の版は主版に書かず、§1 の対応する OS の最低の版の箇条書き（iOS 17・API 26）に置く
 - 部品を足す・版を上げるときは、`security.md` の「部品を足すときの確かめ方」（RK-002）のとおり lock の差分と通信の有無を確かめる
 - OCR のモデル（PP-OCR の検出と日本語の認識。ONNX）のファイルは `app/assets/ocr/` にコミットし、版と SHA-256 を
   `app/assets/ocr/models.sha256` に書く。準備の台本も `check.sh` もモデルを取らず、コミットしたファイルをこの値と照らすだけにする。
@@ -162,12 +163,14 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 | 道具 | 主版 | 場所 | 確かめ方 | 待つチケット |
 |---|---|---|---|---|
-| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブと CI `[assumed]` | `flutter --version` | YOH-080 |
-| Xcode | iOS 17 を対象にビルドできる版 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | YOH-080 |
+| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブ `[assumed]` | `flutter --version` | YOH-080 |
+| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | CI `[assumed]` | `flutter --version` | YOH-080 |
+| Xcode | 15 以上 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | YOH-080 |
 | CocoaPods | 正本は `app/ios/Podfile.lock` `[assumed]` | ジョブ `[assumed]` | `pod --version` | YOH-080 |
-| Android SDK | API 26 以上を対象にビルドできるコマンドラインの道具と platform `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | YOH-080 |
+| Android SDK | 版を問わない（コマンドラインの道具と、`app/` のビルドが使う platform） `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | YOH-080 |
 | JDK 17 | 17 `[assumed]` | ジョブ `[assumed]` | `java --version` | YOH-080 |
-| Python 3 | 3.9 以上 `[assumed]` | ジョブと CI `[assumed]` | `python3 --version` | YOH-018 |
+| Python 3 | 3.9 以上 `[assumed]` | ジョブ `[assumed]` | `python3 --version` | YOH-018 |
+| Python 3 | 3.9 以上 `[assumed]` | CI `[assumed]` | `python3 --version` | YOH-018 |
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 
