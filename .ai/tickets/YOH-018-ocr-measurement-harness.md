@@ -18,7 +18,7 @@ G-039（YOH-073）。
 - `app/tool/ocr_samples/` に、`samples.json`（サンプルの一覧）と、一覧から画像に描く行を作る道具（`lines.py`・`render.py`）
 - 正解と比べるそろえ方と集計（`normalize.py`・`metrics.py`。項目ごとの一致・空・誤り、店名の文字誤り率、3 項目とも一致、
   OCR と読み取りの区間の時間）。結果にない id は誤りに数え、記録の形の 11 列を出す。
-  NFR-009 の撮影から確認カードまでの時間は範囲の外（TC-006。YOH-019 で測る）
+  NFR-009 の撮影から確認カードまでの時間は範囲の外（TC-006。G-040・YOH-074 で測る）
 - 層 A のうち端末なしで動くもの（TC-002・TC-003）と、テストの走らせ方（TC-090）を `scripts/check.sh` から動かし、
   結果を JUnit XML（`test-results/`）に書く。skip にしない
 - 範囲の外（G-039。YOH-073）: TC-001、`app/test_resources/ocr/` の 60 枚の画像とフォントのライセンスの表示、
