@@ -98,7 +98,8 @@
 - `.ai/tickets/YOH-015-ocr-accuracy-measurement.md` — G-002 OCR の精度を計測するやり方を決める（→ ADR 0005・`.ai/tests/test-plan.md`）
 - `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く（→ `.ai/db.md`・`.ai/async.md`・`.ai/api.md`・ADR 0006）
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
-- `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測を作る（TC-001〜TC-005）
+- `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測の道具・一覧・集計を作る（TC-002・TC-003・TC-090）
+- `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る（TC-001・TC-004・TC-005）
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — 撮影から確認カードまでの時間を計測する（TC-006・NFR-009）
 - `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `.ai/features.md`。K-003・G-014）
 - `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `.ai/security.md`・ADR 0007・ADR 0008。K-004）
