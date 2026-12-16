@@ -16,6 +16,9 @@ OCR の精度の計測の道具（YOH-018、ADR 0005・0009）。集計と点検
   `python3 app/tool/ocr_samples/timing.py <results.jsonl> --date D --os "OS・版" --device 機種 --commit C`（4 つの引数は必須）。
   1 行目は「最初の 1 枚」で、中央値と最大に含めない。中央値が 3,000 ms を超えた行は「超えた」で、標準エラーに案内を出す。
   断る入力は 1 で終わる
+- `layer_a.py`: 層 A の入力 `app/test_resources/ocr_layer_a/cases.json`（60 件の行と正解）を、`lines.build_lines` から
+  決まった形で書く（TC-092）。`python3 app/tool/ocr_samples/layer_a.py` で書き、`--check` で一覧と合うか点検する
+  （0 か 1 で終わる）。一覧が `validate.py` の点検に通らないときは、書かずに 1 で終わる。TC-001（`flutter test`）はこの JSON を読む
 - `validate.py`: 一覧と画像の点検（TC-003）。`python3 app/tool/ocr_samples/validate.py`
 - `run_tests.py`: `tests/` を動かし、JUnit XML を `test-results/ocr-samples.xml` に書く（`scripts/check.sh` から動く。
   テスト名に `TC-NNN` が要る）。失敗・エラー・skip・期待した失敗・期待しない成功は、どれも失敗で、1 で終わる（TC-090）
