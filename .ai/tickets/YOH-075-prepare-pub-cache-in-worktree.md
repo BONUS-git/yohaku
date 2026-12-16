@@ -1,0 +1,33 @@
+# YOH-075 YOH-033 の前提: prepare.sh で Flutter の依存の置き場をワークツリーの中にする
+状態: open
+M: M1
+種類: 基盤構築
+
+## 目的
+YOH-033（段 1 の実装）が 2 回失敗した。1 回目は `sh scripts/prepare.sh` の途中で、ホームの下にある pub のキャッシュの
+ディレクトリを作れずに止まった（OS のエラー。ジョブの環境ではホームの下に書き込めない）。2 回目は変更が作られなかった。
+段 1 の実装の前に、ジョブごとの新しい worktree の中だけで依存を入れられるようにする。
+
+## 依存
+- 前に要るもの: なし
+- `.ai/environment.md` の §2「準備と動かし方」・`.ai/gaps.md` の G-025（(a) の `flutter pub get` は YOH-033 が足す）
+
+## 範囲
+- `scripts/prepare.sh`: レポジトリの根に移ったあと、すべての対象（引数なし・`ocr-samples`）の前で
+  `PUB_CACHE` をレポジトリの中の `.pub-cache/` に向けて export し、ディレクトリを作る `[assumed]`（名前は `.pub-cache/`）。
+  パスは実行時に求め（`$(pwd)/.pub-cache`）、利用者名を含む絶対パスを書かない。`app/pubspec.yaml` があるときの
+  `flutter pub get`（または `dart pub get`）は、この `PUB_CACHE` で動き、ホームの下に書かない
+- `scripts/check.sh`: 同じ `PUB_CACHE`（レポジトリの中の `.pub-cache/`）を export する。`flutter test --no-pub` を足すのは YOH-033
+- `.gitignore`: `.pub-cache/` の行を足す
+- `.ai/environment.md` の §2「準備と動かし方」: 依存の置き場がレポジトリの中の `.pub-cache/`（`PUB_CACHE`）で、`prepare.sh` と
+  `check.sh` が同じ置き場を使い、ホームの下に書かないことを書く（今の状態の書き方で）
+- Flutter や Dart がほかにホームの下に書く（設定・利用の統計）ことで準備が止まるときは、その置き場も環境変数でレポジトリの
+  中に向け、`.gitignore` と environment.md の同じ節に書く `[assumed]`
+- 変えない: アプリの機能のコード（`app/` の Dart）・`.github/`・G-025 の (a)〜(c) のうち YOH-033 が受け持つ部分
+
+## 受け入れ確認
+- `scripts/prepare.sh` に `PUB_CACHE` をレポジトリの中の `.pub-cache/` に向ける行がある
+- `scripts/check.sh` が同じ置き場（`.pub-cache/`）を `PUB_CACHE` に使う
+- `.gitignore` に `.pub-cache/` の行がある
+- `.ai/environment.md` の §2「準備と動かし方」に `.pub-cache/`（`PUB_CACHE`）が書かれている
+- `sh scripts/prepare.sh` と `sh scripts/check.sh` が、ネットワークありで一度動かしたあとの再実行で通る
