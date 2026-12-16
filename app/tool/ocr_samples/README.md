@@ -20,6 +20,7 @@ OCR の精度の計測の道具（YOH-018、ADR 0005・0009）。集計と点検
 - `run_tests.py`: `tests/` を動かし、JUnit XML を `test-results/ocr-samples.xml` に書く（`scripts/check.sh` から動く。
   テスト名に `TC-NNN` が要る）。失敗・エラー・skip・期待した失敗・期待しない成功は、どれも失敗で、1 で終わる（TC-090）
 - `render.py`: 画像を描き直す（開発機だけ。Pillow と Noto Sans JP が要る）
+- `place.py`: 渡された出力を点検してから `app/test_resources/ocr/` に置き、`font.sha256` を固定する
 
 ## 画像の描き直し
 
@@ -28,8 +29,19 @@ sh scripts/prepare.sh ocr-samples
 .venv/bin/python app/tool/ocr_samples/render.py
 ```
 
-`app/test_resources/ocr/` に `<id>.png`・`lines.json`・`README.md` を書く。`check.sh` はこれらを点検するだけで、描き直さない。
-一覧の `font.sha256` が空のうちは、`prepare.sh` が表示した SHA-256 を書いて固定する。
+`render.py` は `<id>.png`・`lines.json`・`README.md` を `app/test_resources/ocr/` に書く（出力先は変えられない）。
+`font.sha256` がまだ固定されていないので、そのままでは `check.sh` が通らない。描いたあと `app/test_resources/ocr/` を
+レポジトリの外へ移し（例: `mv app/test_resources/ocr ~/ocr-out`）、そのディレクトリと、`prepare.sh` が表示した
+SHA-256 を秘書に渡す。`check.sh` は点検するだけで、描き直さない。秘書の変更で次のように置く:
 
-画像は G-039（YOH-078）で描く。`app/test_resources/ocr/` ができるまで、TC-003 は一覧と描く行だけを点検し、
-できたあとは画像のファイルと `lines.json` も点検する。
+```
+python3 app/tool/ocr_samples/place.py <出力のディレクトリ> --font-sha256 <SHA-256>
+```
+
+`place.py` は、60 個の `<id>.png`・`lines.json`・`README.md` のほかのファイル、シンボリックリンク、5 MB を超えるファイル、
+点検に通らない出力、置き場と同じディレクトリの出力を断り（1 で終わり、何も書かない）、通ったときだけ `app/test_resources/ocr/` に写して
+一覧の `font.sha256` を固定する。
+
+画像は G-039（YOH-078）で置く。`app/test_resources/ocr/` ができるまで、TC-003 は一覧と描く行だけを点検する。
+できたあとは、画像のファイル・`lines.json`・ライセンスの表示（個人の情報の点検つき）・`font.sha256` が 64 桁の16進数で
+固定されていることも点検する。

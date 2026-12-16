@@ -29,6 +29,10 @@ DATE_FORMATS = ("slash", "kanji", "reiwa", "short")
 STORE_RE = re.compile(r"店[A-L]")
 ID_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
+NOTICE_NAME = "README.md"
+LICENSE_MARK = "SIL Open Font License"  # render.py の NOTICE にある語
+LICENSE_URL = "https://openfontlicense.org/"
 EXPECTED = {"total": 60, "receipt": 48, "screenshot": 12, "receipt_group": 4, "screenshot_group": 6, "nulls": 6}
 
 # 個人の情報に見える形（TC-003）。悪い例のテストはこの形をコードの中で組み立てる。
@@ -202,6 +206,10 @@ def validate(doc, image_dir=None, lines_path=None):
     font = doc.get("font")
     if not (isinstance(font, dict) and font.get("name") and font.get("file") and "sha256" in font):
         errors.append("font に name・file・sha256 がない")
+    elif font["sha256"] is not None and not (
+        isinstance(font["sha256"], str) and SHA256_RE.fullmatch(font["sha256"])
+    ):
+        errors.append("font.sha256 の形（null か小文字 64 桁の16進数）")
     for s in samples:
         errors.extend(_check_sample(s))
     errors.extend(_check_counts(samples))
@@ -225,12 +233,37 @@ def validate(doc, image_dir=None, lines_path=None):
     return errors
 
 
+def check_image_set(doc, image_dir):
+    """描いた画像があるときに要るもの: lines.json・ライセンスの表示・固定したフォントの sha256。"""
+    errors = []
+    if not os.path.isfile(os.path.join(image_dir, "lines.json")):
+        errors.append("lines.json がない")
+    notice = os.path.join(image_dir, NOTICE_NAME)
+    try:
+        with open(notice, encoding="utf-8") as fh:
+            text = fh.read()
+    except (OSError, UnicodeDecodeError):
+        errors.append("%s がない（読めない）" % NOTICE_NAME)
+    else:
+        if LICENSE_MARK not in text:
+            errors.append("%s にフォントのライセンスの表示がない" % NOTICE_NAME)
+        # ライセンスの案内の URL だけは点検から外す（render.py の NOTICE にある）
+        errors.extend(scan_personal_info(text.replace(LICENSE_URL, "").splitlines(), NOTICE_NAME))
+    font = doc.get("font") if isinstance(doc, dict) else None
+    if not (isinstance(font, dict) and font.get("sha256") is not None):
+        errors.append("font.sha256 が固定されていない")
+    return errors
+
+
 def validate_repo():
     """レポジトリの一覧を点検する。画像のディレクトリがあれば画像も確かめる。"""
     with open(SAMPLES_PATH, encoding="utf-8") as fh:
         doc = json.load(fh)
     image_dir = IMAGE_DIR if os.path.isdir(IMAGE_DIR) else None
-    return validate(doc, image_dir, os.path.join(IMAGE_DIR, "lines.json"))
+    errors = validate(doc, image_dir, os.path.join(IMAGE_DIR, "lines.json"))
+    if image_dir is not None:
+        errors.extend(check_image_set(doc, image_dir))
+    return errors
 
 
 def main():

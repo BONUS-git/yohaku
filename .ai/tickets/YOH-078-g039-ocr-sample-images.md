@@ -17,11 +17,11 @@ M: M1
   マスターが開発機で `sh scripts/prepare.sh ocr-samples` と `render.py`（`app/tool/ocr_samples/README.md`）を動かして描く
 - 受け渡し `[assumed]`: マスターは描いた出力のディレクトリ（`<id>.png` 60 枚・`lines.json`・フォントのライセンスの表示）と、
   `prepare.sh` が表示したフォントの sha256 を、秘書に渡す（レポジトリには直接置かない。コミットは秘書が行う）。
-  ジョブは渡されたものを `app/test_resources/ocr/` に置く。渡されていないあいだは、このチケットは open のまま
+  ジョブは渡されたものを `app/tool/ocr_samples/place.py` で点検して `app/test_resources/ocr/` に置く。渡されていないあいだは、このチケットは open のまま
 
 ## 範囲
 
-- ジョブが作るもの: マスターが描いた出力を `app/test_resources/ocr/` に置く（60 枚の `<id>.png`・`lines.json`・`README.md`・
+- ジョブが作るもの: マスターが描いた出力を `place.py`（点検してから置き、`font.sha256` を固定する）で `app/test_resources/ocr/` に置く（60 枚の `<id>.png`・`lines.json`・`README.md`・
   フォントのライセンスの表示）。`samples.json` の `font.sha256` を `prepare.sh` が表示した値で固定する。
   画像に実在の店・人・団体の名と個人の情報がないことを TC-003 で確かめる
 - マスターがするもの（描く）: 開発機での描き直しと、出力・sha256 を秘書に渡すこと

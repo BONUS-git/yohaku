@@ -174,6 +174,6 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 - iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
 - Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
 - Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
-- OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で `app/test_resources/ocr/` に置かれ、`sh scripts/check.sh` の TC-003 の画像の点検が通る）。待つもの: YOH-078
+- OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で `place.py` により `app/test_resources/ocr/` に置かれ、`sh scripts/check.sh` の TC-003 の画像の点検が通る）。待つもの: YOH-078
 
 - ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）

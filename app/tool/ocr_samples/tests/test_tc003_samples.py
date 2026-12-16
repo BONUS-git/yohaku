@@ -8,6 +8,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
+import place  # noqa: E402
 import validate  # noqa: E402
 from lines import build_lines  # noqa: E402
 from normalize import normalize_date  # noqa: E402
@@ -154,6 +155,114 @@ class Samples(unittest.TestCase):
             with open(path, "w", encoding="utf-8") as fh:
                 json.dump(changed, fh, ensure_ascii=False)
             self.assertTrue(_has(validate.validate(doc, None, path), "lines.json"))
+
+    def test_TC_003_font_hash_shape(self):
+        for ok in (None, "0" * 64, "ab" * 32):
+            doc = _load()
+            doc["font"]["sha256"] = ok
+            self.assertFalse(_has(validate.validate(doc), "sha256"), ok)
+        for bad in ("abc", "A" * 64, "0" * 65, 5):
+            doc = _load()
+            doc["font"]["sha256"] = bad
+            self.assertTrue(_has(validate.validate(doc), "sha256 の形"), bad)
+
+    def test_TC_003_image_set_requires_lines_notice_and_font_hash(self):
+        doc = _load()
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = validate.check_image_set(doc, tmp)
+            self.assertTrue(_has(errors, "lines.json がない"))
+            self.assertTrue(_has(errors, validate.NOTICE_NAME))
+            self.assertTrue(_has(errors, "font.sha256"))
+            _write_set(tmp, doc)
+            doc["font"]["sha256"] = "0" * 64
+            self.assertEqual(validate.check_image_set(doc, tmp), [])
+            _write(tmp, validate.NOTICE_NAME, "# 画像\n")
+            self.assertTrue(_has(validate.check_image_set(doc, tmp), "ライセンス"))
+
+    def test_TC_003_notice_is_scanned(self):
+        doc = _load()
+        doc["font"]["sha256"] = "0" * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            _write_set(tmp, doc)
+            phone = "-".join(["12", "3456", "7890"])
+            _write(tmp, validate.NOTICE_NAME, NOTICE + phone + "\n")
+            self.assertTrue(_has(validate.check_image_set(doc, tmp), "電話の形"))
+
+    def test_TC_003_place_refuses_bad_hand_off(self):
+        doc = _load()
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "out")
+            _write_set(src, doc)
+            samples = os.path.join(tmp, "samples.json")
+            _write(tmp, "samples.json", json.dumps(doc, ensure_ascii=False))
+            dest = os.path.join(tmp, "dest")
+            before = open(samples, encoding="utf-8").read()
+
+            def run(sha="0" * 64):
+                return place.main([src, "--font-sha256", sha, "--samples", samples, "--dest", dest])
+
+            self.assertEqual(run("abc"), 1)
+            _write(src, ".DS_Store", "x")
+            self.assertEqual(run(), 1)
+            os.remove(os.path.join(src, ".DS_Store"))
+            first = doc["samples"][0]["id"] + ".png"
+            os.rename(os.path.join(src, first), os.path.join(tmp, first))
+            self.assertEqual(run(), 1)
+            os.rename(os.path.join(tmp, first), os.path.join(src, first))
+            _write(src, "lines.json", "{}")
+            self.assertEqual(run(), 1)
+            self.assertFalse(os.path.exists(dest))
+            self.assertEqual(open(samples, encoding="utf-8").read(), before)
+
+    def test_TC_003_place_refuses_same_source_and_dest(self):
+        doc = _load()
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "out")
+            _write_set(src, doc)
+            _write(tmp, "samples.json", json.dumps(doc, ensure_ascii=False))
+            samples = os.path.join(tmp, "samples.json")
+            before = open(samples, encoding="utf-8").read()
+            code = place.main([src, "--font-sha256", "0" * 64, "--samples", samples, "--dest", src])
+            self.assertEqual(code, 1)
+            self.assertEqual(open(samples, encoding="utf-8").read(), before)
+
+    def test_TC_003_place_copies_and_fixes_font_hash(self):
+        doc = _load()
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "out")
+            _write_set(src, doc)
+            _write(tmp, "samples.json", json.dumps(doc, ensure_ascii=False, indent=1))
+            samples = os.path.join(tmp, "samples.json")
+            dest = os.path.join(tmp, "dest")
+            sha = "ab" * 32
+            code = place.main([src, "--font-sha256", sha.upper(), "--samples", samples, "--dest", dest])
+            self.assertEqual(code, 0)
+            self.assertEqual(len(os.listdir(dest)), 62)
+            with open(samples, encoding="utf-8") as fh:
+                after = json.load(fh)
+            self.assertEqual(after["font"]["sha256"], sha)
+            after["font"]["sha256"] = None
+            self.assertEqual(after, doc)
+
+
+NOTICE = "# 画像\nフォント: Noto Sans CJK JP（SIL Open Font License 1.1。https://openfontlicense.org/ ）。\n"
+
+
+def _write(directory, name, text):
+    os.makedirs(directory, exist_ok=True)
+    with open(os.path.join(directory, name), "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def _write_set(directory, doc):
+    """偽の出力: PNG の印だけの画像・正しい lines.json・ライセンスの表示。"""
+    os.makedirs(directory, exist_ok=True)
+    for s in doc["samples"]:
+        with open(os.path.join(directory, s["id"] + ".png"), "wb") as fh:
+            fh.write(validate.PNG_SIGNATURE + b"0")
+    built = {s["id"]: build_lines(s) for s in doc["samples"]}
+    _write(directory, "lines.json", json.dumps(built, ensure_ascii=False))
+    _write(directory, validate.NOTICE_NAME, NOTICE)
 
 
 if __name__ == "__main__":
