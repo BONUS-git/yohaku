@@ -29,6 +29,7 @@
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
 | M1 の設計の文書と図を互いに照らしたレビュー（指摘とチケット） | なし | `.ai/reviews/0009-m1-design-docs-review.md` |
+| M1 のセキュリティの見直し（守りと TC・受け持つチケットの表・指摘） | なし | `.ai/reviews/0010-m1-security-review.md` |
 | 進捗 | なし | `.ai/status.md`（秘書が書く） |
 | `.ai/` の文書の役目 | なし | `.ai/README.md` |
 
@@ -170,6 +171,10 @@
 - `.ai/tickets/YOH-086-stage1-device-check.md` — 段 1 を両 OS の実機で確かめる（YOH-033 の子。流れの 1 と 6・NFR-010・TC-086）
 - `.ai/tickets/YOH-087-break-yoh075-yoh033-cycle.md` — YOH-075 の依存の書き方を直し、YOH-033 との依存の輪を解く
 - `.ai/tickets/YOH-089-g041-stage1-split-bookkeeping.md` — G-041 段 1 の子への分けと TC の付け直しの帳簿（K-012。実装はしない）
-- `.ai/tickets/YOH-090-m1-security-review.md` — M1 のセキュリティの見直し（security.md の守りを TC と受け持つチケットに照らす。→ 記録は reviews の 0010-m1-security-review.md に実装の変更で書く）
+- `.ai/tickets/YOH-090-m1-security-review.md` — M1 のセキュリティの見直し（security.md の守りを TC と受け持つチケットに照らす。→ `.ai/reviews/0010-m1-security-review.md`）
 - `.ai/tickets/YOH-091-break-yoh075-yoh080-cycle.md` — YOH-075 と YOH-080 の依存の輪を解く（決定）
-- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
+- `.ai/tickets/YOH-092-r049-secure-delete-test-cases.md` — R-049 secure_delete と wal_checkpoint の TC を足す（→ `.ai/reviews/0010-m1-security-review.md`）
+- `.ai/tickets/YOH-093-r050-picker-cache-test-case.md` — R-050 選ぶ部品のキャッシュの写しを消す TC を足す（→ `.ai/reviews/0010-m1-security-review.md`）
+- `.ai/tickets/YOH-094-r051-edit-path-limit-test-cases.md` — R-051 編集と予定の金額の保存の断る条件の TC を足す（→ `.ai/reviews/0010-m1-security-review.md`）
+- `.ai/tickets/YOH-095-r052-backup-exclusion-manual-test-case.md` — R-052 バックアップから外す守りの手の TC を足す（→ `.ai/reviews/0010-m1-security-review.md`）
+- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
