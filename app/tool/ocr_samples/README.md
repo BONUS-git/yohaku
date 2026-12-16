@@ -31,5 +31,5 @@ sh scripts/prepare.sh ocr-samples
 `app/test_resources/ocr/` に `<id>.png`・`lines.json`・`README.md` を書く。`check.sh` はこれらを点検するだけで、描き直さない。
 一覧の `font.sha256` が空のうちは、`prepare.sh` が表示した SHA-256 を書いて固定する。
 
-画像は G-039（YOH-073）で描く。`app/test_resources/ocr/` ができるまで、TC-003 は一覧と描く行だけを点検し、
+画像は G-039（YOH-078）で描く。`app/test_resources/ocr/` ができるまで、TC-003 は一覧と描く行だけを点検し、
 できたあとは画像のファイルと `lines.json` も点検する。
