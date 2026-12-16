@@ -4,13 +4,13 @@
 
 - 段階: 実装
 - 今の M: M1
-- 点検 0
-- チケット 62/74
+- 点検 1 件
+- チケット 62/81
 - TC 0/76
 - FR の TC 38/38
-- gaps のチケットなし 0
+- gaps のチケットなし 1
 - CI はコンソールで
-- 今決める 1（K-011）
+- 今決める 0
 
 ## 達成の事実
 - [x] MVP（`.ai/mvp.md`）をマスターが確かめている
@@ -21,12 +21,12 @@
 - [x] M1 の FR にすべてテスト項目（`.ai/tests/test-plan.md` の TC）がある
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
-- [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
+- [ ] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
 - [x] M1 に向かう `[外待ち]` の gaps の行がない（外の作業が済んだら、印を外してチケットを切るか、行を閉じる）
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [ ] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
-- [ ] M1 の最新の仕分け（`.ai/triage.md`）があり、「今決める」が 0 件
+- [x] M1 の最新の仕分け（`.ai/triage.md`）があり、「今決める」が 0 件
 
 ## 実装済み（M1 のチケットで done）
 - YOH-005 G-004 土日祝の支払い日の調整を検討する
@@ -105,6 +105,13 @@
 - YOH-077 G-039 OCR の読み取りの層 A のテストを作る（open）
 - YOH-078 G-039 OCR の計測の画像 60 枚を置く（open）
 - YOH-079 G-039 OCR の精度を両 OS の実機で測る（open）
+- YOH-080 G-025 段 1 の骨組みと準備・点検を作る（open）
+- YOH-081 段 1 エントリの保存を作る（open）
+- YOH-082 段 1 月表示と月のサマリーを作る（open）
+- YOH-083 段 1 手入力の画面を作る（open）
+- YOH-084 段 1 日の詳細の一覧と編集・削除・追加を作る（open）
+- YOH-085 段 1 設定の週の始まりを作る（open）
+- YOH-086 段 1 を両 OS の実機で確かめる（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-003（M2）アプリ名・ブランドは未決定。M1 の間は仮の名前「余白」で進める
@@ -115,7 +122,7 @@
 - G-018（M2）ストアの開発者の登録（App Store と Google Play。費用がかかる）とアカウント。M1 に要るアカウントは 2 つに分ける（`architecture.md` の「費用とアカウント」）。実機で確かめる分は費用がかからない（iOS は Xcode と Apple ID の開発用の署名で自分の端末に入れる。Android は開発者モードと USB デバッグで入れ、署名の鍵は自分で作る）。公開できる形に署名する分（iOS の App Store・TestFlight 向けの署名、Google Play への提出）は登録が要る。M1 は登録せず、「最初の流れが両 OS の実機で通る」は登録なしで確かめ、「両 OS で公開できる状態」は登録のあとに残る手順が配布用の署名・提出・審査の申請だけの状態と読む [assumed]。その手順と登録の有無で変わる箇所は `deploy/readiness.md` に書く。この読み方なら M1 の完了を止めないので要回答にしない。登録するか・いつ・誰の名義かはお金と公開の範囲にかかるので、公開に進むときにマスターに聞く。Apple ID の用意と実機での確かめはマスターが行う。実際の ID などはレポジトリに書かない
 - G-019（M2）`mvp.md` の範囲を変えない参照の直しが 2 つ残っている。(a) 「未確定」の表の「技術スタック・アプリ名・データ移行」の行から技術スタックを外す（ADR 0004・G-001 で決定。CF-007）。(b) 「M1 の完了の目安」の「両 OS で公開できる状態」の項に NFR-001 の番号を添える（CF-005）。どちらも範囲を変えない参照の直しで、`mvp.md` を直すと確認が外れるので、それだけで確認を外す変更として出さず、M1 の達成の確認のあと、次にマスターが `mvp.md` を確かめ直す変更とまとめて出す（YOH-031。`M: M2`。`roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (b)。K-010）。直すまでの影響: `mvp.md` だけを読むと技術スタックが未決定と読めるが、正本は ADR 0004・`architecture.md`・`requirements.md` の「未決定事項」。NFR-001 の扱いは `roadmap.md` の M1 の受け入れ条件と CF-005 にある。どちらも範囲を変えないので M1 の実装を止めない。M1 の FR を指さない参照の直しで、あとで変えても安いので暫定。受け持つのは YOH-031（題に G-019）で、YOH-031 の変更で G-019 を「決定」にし、CF-005・CF-007 を解決済みにする
 - G-020（M1）ONNX Runtime を Dart から呼ぶ方法と、PP-OCR の検出・認識の前処理と後処理は `environment.md` の §1 の「OCR の呼び方」に仮の既定として書いてある `[assumed]`。形にするのは段 2（OCR）の実装の YOH-034（題に G-020。受け持つ TC は `tests/test-plan.md` の TC-032〜TC-041 で、YOH-029 が書いた）。作ってから見直す。公式の ONNX Runtime Mobile の C API を `dart:ffi` で直に呼び（第三者の包みを使わない）、前処理と後処理は Dart で書いて端末なしで単体テストする。ADR 0004 は置き換えない（呼び方は差し替え口 `TextRecognizer` の内側に閉じ、あとで変えても安い）。危うさ（ffi の結び付けを保つ手間・Dart の処理が NFR-009 の時間を食うこと）の扱いは `open-questions.md` の RK-001
-- G-024（M1）`security.md` の守りの確かめを、M1 の段に乗せる。`app/` がまだないので、今は点検できない。(a) 段 1（`app/` を作る）で `scripts/check.sh` に自動の点検を足す: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の YOH-033（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]`
-- G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` の引数なしの準備に足す（`prepare.sh` は OCR の画像の道具の `ocr-samples` の準備だけ今ある）: `.flutter-version` の Flutter SDK を確かめ、`flutter pub get` で依存を取り、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。段 1 のチケットは YOH-033（題に G-025）で、その受け入れ確認に (a)〜(c) がある。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029） `[assumed]`
+- G-024（M1）`security.md` の守りの確かめを、M1 の段に乗せる。`app/` がまだないので、今は点検できない。(a) 段 1（`app/` を作る）で `scripts/check.sh` に自動の点検を足す: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の子の YOH-080（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]`
+- G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 の最初の子（YOH-080）で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` の引数なしの準備に足す（`prepare.sh` は OCR の画像の道具の `ocr-samples` の準備だけ今ある）: `.flutter-version` の Flutter SDK を確かめ、`flutter pub get` で依存を取り、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。受け持つチケットは YOH-080（題に G-025。段 1 の YOH-033 の最初の子）で、その受け入れ確認に (a)〜(c) がある。モデルのファイルは YOH-034（FR-026）が置き、YOH-080 は行のない `models.sha256` とそれを照らす点検を作る `[assumed]`。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029）で、受け持つ子は `roadmap.md` の「段 1 の子チケット」の表 `[assumed]`
 - G-039（M1）YOH-018 が作らないで残る OCR の計測の 3 つ。(a) TC-001（レシートの読み取りの層 A のテスト。`app/test/ocr/` の `flutter test`）は、`app/` と読み取り（FR-026）ができてから（YOH-077）。(b) 60 枚の画像・`lines.json`・フォントのライセンスの表示・`font.sha256` の固定は、Pillow と Noto Sans JP の取得にネットワークが要り、ジョブの中で作れない（描く道具と一覧と点検は YOH-018 で済んだ。置くのは YOH-078）。(c) TC-004・TC-005（両 OS の実機の計測）と `report.md` の「動作確認」の「OCR の精度」の小節は、実機と `app/` が要る（YOH-079）。親は YOH-073（題に G-039）で、(a) は YOH-077、(b) は YOH-078、(c) は YOH-079 で作る。M1 の FR（FR-026・FR-028）と NFR-014・NFR-015 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）
 - G-040（M1）YOH-019 が作らないで残る NFR-009 の実機の計測。YOH-019 は、時間のログの形・記録の形・集計の道具（`app/tool/ocr_samples/timing.py`）と TC-091 を作った。残りは (a) 計測用のビルド（profile ビルドに `--dart-define=YOHAKU_MEASURE_NFR009=true`）のタイマーとログ（`{"source", "ms"}` を 1 回ごとに 1 行。`app/` と写真の記録の流れ（FR-025・FR-029）ができてから）、(b) 両 OS の実機で、OS ごとにアプリを 1 回起動し、撮影 10 回・画像の選択 10 回を続けて測って 1 つの JSONL にし（起動をまたぐときは起動ごとに `timing.py` を動かす）、`timing.py` で行にして `report.md` の「動作確認」の「NFR-009 の時間」の小節に書く（TC-006）、(c) 3 秒を超えた OS があれば RK-001 の扱いを検討するチケットを切り、番号を記録の行に書く。YOH-074（題に G-040）で作る。M1 の FR（FR-025・FR-029）と NFR-009 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）
