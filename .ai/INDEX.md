@@ -156,4 +156,5 @@
 - `.ai/tickets/YOH-071-r029-one-ticket-per-merge.md` — R-029 YOH-045 が YOH-053 のマージに相乗りした（→ `.ai/reviews/0009-m1-design-docs-review.md` の「YOH-045 の受け入れ確認」・`.ai/retros.md`）
 - `.ai/tickets/YOH-072-r030-usecase-user-to-f05.md` — G-038 R-030 ユースケース図に利用者から F-05 への線を足す（→ `.ai/diagrams/usecase.md`）
 - `.ai/tickets/YOH-075-prepare-pub-cache-in-worktree.md` — YOH-033 の前提: prepare.sh で Flutter の依存の置き場（`PUB_CACHE`）をワークツリーの中の `.pub-cache/` にする
+- `.ai/tickets/YOH-076-retros-m1-build-failures.md` — M1 の実装で失敗した変更の振り返りを retros.md に書く（→ `.ai/retros.md`）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`
