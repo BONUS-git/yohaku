@@ -99,7 +99,10 @@
 - `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く（→ `.ai/db.md`・`.ai/async.md`・`.ai/api.md`・ADR 0006）
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
 - `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測の道具・一覧・集計を作る（TC-002・TC-003・TC-090）
-- `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る（TC-001・TC-004・TC-005）
+- `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る親（子は YOH-077・YOH-078・YOH-079）
+- `.ai/tickets/YOH-077-g039-ocr-reader-layer-a-test.md` — OCR の読み取りの層 A のテストを作る（TC-001）
+- `.ai/tickets/YOH-078-g039-ocr-sample-images.md` — OCR の計測の画像 60 枚を置く
+- `.ai/tickets/YOH-079-g039-ocr-device-measurement.md` — OCR の精度を両 OS の実機で測る（TC-004・TC-005）
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — NFR-009 の時間のログの形・記録の形・集計を作る（TC-091）
 - `.ai/tickets/YOH-074-g040-nfr-009-device-timing.md` — G-040 撮影から確認カードまでの時間を実機で測る（TC-006・NFR-009）
 - `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `.ai/features.md`。K-003・G-014）
