@@ -1,0 +1,30 @@
+# YOH-085 段 1 設定の週の始まりを作る
+状態: open
+M: M1
+種類: 実装
+
+## 目的
+
+段 1 の FR-032 のうち、設定（`settings.html`）の週の始まり（日曜か月曜）の部分を作る。ほかの設定（表示するカレンダー・CSV・
+自動削除）は範囲の外。YOH-033 の子。
+
+## 依存
+
+- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-085 の行の「前に要るもの」が done
+- `roadmap.md` の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
+- モック `design/mock/a-paper-gray/settings.html`（設定。段 1 は週の始まり（FR-032）の部分）
+- `design/notes.md` の「守ること」「デザインの決まり」「配色」「文字」「余白」
+- 設計文書: `db.md`（`settings`）・`api.md`
+
+## 受け持つ TC
+
+TC-024（`.ai/tests/test-plan.md`）
+
+## 範囲
+
+- `settings` の `week_start`（なければ日曜から。`monday` で月曜から）の保存と読み出し、設定の画面の選択、月表示への反映
+
+## 受け入れ確認
+
+- TC-024 が `sh scripts/check.sh` から自動で動いて通る
+- `sh scripts/check.sh` が通る

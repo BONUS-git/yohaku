@@ -17,7 +17,7 @@
 | 守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり | なし | `.ai/security.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
 | 利用者と外の登場人物（カメラ・端末のカレンダー）から見た M1 の使い方（ユースケース） | `.ai/diagrams/usecase.md` | `.ai/features.md`・`.ai/requirements.md` の「機能要件」 |
 | 機能の一覧と優先順位（F-NN と受け持つ FR・M1 の段ごとの機能） | `.ai/diagrams/roadmap.md` | `.ai/features.md` |
-| M1 の実装の順番（段・依存・受け入れ条件） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」 |
+| M1 の実装の順番（段・依存・受け入れ条件。段 1 の子 7 枚の順も） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」と、段 1 の「段 1 の子チケット」の表 |
 | 段階ごとの FR・依存・受け入れ条件 | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M ごとの FR」と各 M の節 |
 | M1 の外に持ち越すもの・未確定のもの | `.ai/diagrams/roadmap.md` | `.ai/gaps.md` |
 | 段階ごとの残りの仕分け（今決める K-NNN・チケットのある open の文書のチケット） | なし | `.ai/triage.md`（冒頭の決まり）・`.ai/roadmap.md` の M1 の「依存」の「着手の前に済ませるチケット」 |
@@ -118,9 +118,9 @@
 - `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（TC-046〜TC-079。YOH-025 の子）
 - `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `.ai/mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子。M2。M1 の達成の確認のあと、次にマスターが `.ai/mvp.md` を確かめ直す変更とまとめて出す）
 - `.ai/tickets/YOH-032-g012-tc-owner-check.md` — G-012 境目の TC と受け持つ実装のチケットのそろいの点検（K-007。YOH-025 の子）
-- `.ai/tickets/YOH-033-stage1-implementation.md` — G-025 段 1 エントリ・月表示・手入力の実装（YOH-025 の子）
+- `.ai/tickets/YOH-033-stage1-implementation.md` — G-025 段 1 エントリ・月表示・手入力の実装の親（YOH-025 の子。子は YOH-080〜YOH-086。K-011・G-041）
 - `.ai/tickets/YOH-034-stage2-implementation.md` — G-020 段 2 画像取り込みの実装（YOH-025 の子）
-- `.ai/tickets/YOH-035-security-guard-checks.md` — G-024 両 OS でカメラの権限を断ったときを手で確かめる（YOH-025 の子。(a) の自動の点検は YOH-033）
+- `.ai/tickets/YOH-035-security-guard-checks.md` — G-024 両 OS でカメラの権限を断ったときを手で確かめる（YOH-025 の子。(a) の自動の点検は YOH-080）
 - `.ai/tickets/YOH-036-stage3-implementation.md` — 段 3 カレンダーの予定の実装（YOH-025 の子）
 - `.ai/tickets/YOH-037-stage4-implementation.md` — 段 4 定期項目と単発の予定の実装（YOH-025 の子）
 - `.ai/tickets/YOH-038-stage5-fr-test-cases.md` — 段 5 の FR（FR-036）と CSV の守りの TC を書く（YOH-025 の子）
@@ -160,4 +160,11 @@
 - `.ai/tickets/YOH-072-r030-usecase-user-to-f05.md` — G-038 R-030 ユースケース図に利用者から F-05 への線を足す（→ `.ai/diagrams/usecase.md`）
 - `.ai/tickets/YOH-075-prepare-pub-cache-in-worktree.md` — YOH-033 の前提: prepare.sh で Flutter の依存の置き場（`PUB_CACHE`）をワークツリーの中の `.pub-cache/` にする
 - `.ai/tickets/YOH-076-retros-m1-build-failures.md` — M1 の実装で失敗した変更の振り返りを retros.md に書く（→ `.ai/retros.md`）
+- `.ai/tickets/YOH-080-g025-stage1-skeleton.md` — G-025 段 1 の骨組みと準備・点検（YOH-033 の子。G-024 の (a)・TC-042・TC-043。画面は作らない）
+- `.ai/tickets/YOH-081-stage1-entry-repository.md` — 段 1 エントリの保存（YOH-033 の子。画面は作らない）
+- `.ai/tickets/YOH-082-stage1-month-view.md` — 段 1 月表示と月のサマリー（YOH-033 の子）
+- `.ai/tickets/YOH-083-stage1-entry-screen.md` — 段 1 手入力の画面（YOH-033 の子）
+- `.ai/tickets/YOH-084-stage1-day-detail.md` — 段 1 日の詳細の一覧と編集・削除・追加（YOH-033 の子）
+- `.ai/tickets/YOH-085-stage1-settings-week-start.md` — 段 1 設定の週の始まり（YOH-033 の子）
+- `.ai/tickets/YOH-086-stage1-device-check.md` — 段 1 を両 OS の実機で確かめる（YOH-033 の子。流れの 1 と 6・NFR-010・TC-086）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`

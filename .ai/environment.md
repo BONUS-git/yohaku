@@ -40,7 +40,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 - 部品を足す・版を上げるときは、`security.md` の「部品を足すときの確かめ方」（RK-002）のとおり lock の差分と通信の有無を確かめる
 - OCR のモデル（PP-OCR の検出と日本語の認識。ONNX）のファイルは `app/assets/ocr/` にコミットし、版と SHA-256 を
   `app/assets/ocr/models.sha256` に書く。準備の台本も `check.sh` もモデルを取らず、コミットしたファイルをこの値と照らすだけにする。
-  ファイルがないか値が合わなければ失敗させる。モデルを替えるときは、ファイルと `models.sha256` を同じ変更で替える
+  `models.sha256` に行があるときだけ、ファイルがないか値が合わなければ失敗させる。行は、モデルを置く段 2 の YOH-034 が足す。
+  それまでは行がなく、照らすものがないので、モデルがなくても `check.sh` は通る `[assumed]`（G-025）。モデルを替えるときは、ファイルと `models.sha256` を同じ変更で替える
 
 ### OCR の呼び方（G-020） `[assumed]`
 
@@ -161,11 +162,11 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 | 道具 | 主版 | 場所 | 確かめ方 | 待つチケット |
 |---|---|---|---|---|
-| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブと CI `[assumed]` | `flutter --version` | YOH-033 |
-| Xcode | iOS 17 を対象にビルドできる版 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | YOH-033 |
-| CocoaPods | 正本は `app/ios/Podfile.lock` `[assumed]` | ジョブ `[assumed]` | `pod --version` | YOH-033 |
-| Android SDK | API 26 以上を対象にビルドできるコマンドラインの道具と platform `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | YOH-033 |
-| JDK 17 | 17 `[assumed]` | ジョブ `[assumed]` | `java --version` | YOH-033 |
+| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブと CI `[assumed]` | `flutter --version` | YOH-080 |
+| Xcode | iOS 17 を対象にビルドできる版 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | YOH-080 |
+| CocoaPods | 正本は `app/ios/Podfile.lock` `[assumed]` | ジョブ `[assumed]` | `pod --version` | YOH-080 |
+| Android SDK | API 26 以上を対象にビルドできるコマンドラインの道具と platform `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | YOH-080 |
+| JDK 17 | 17 `[assumed]` | ジョブ `[assumed]` | `java --version` | YOH-080 |
 | Python 3 | 3.9 以上 `[assumed]` | ジョブと CI `[assumed]` | `python3 --version` | YOH-018 |
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:

@@ -10,6 +10,7 @@ M: M1
 ## 依存
 
 - YOH-033〜YOH-037（段 1〜段 4 と G-024）の受け入れ確認を満たしていること
+- `roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (e)（着手の前に範囲の画面と機能を数え、2 つ以上なら先に子に分ける）
 - YOH-038（段 5 の FR の TC）が done であること。それまでは実装に入らない
 - 設計文書: `api.md` の「CSV」・`async.md` の ⑧・`security.md` の「個人情報の扱い」の「CSV」・ADR 0004
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）

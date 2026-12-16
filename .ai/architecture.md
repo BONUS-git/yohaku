@@ -111,7 +111,8 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 
 - アプリのコードは `app/` に置く [assumed]（Flutter のプロジェクト）。純粋な Dart の部品と OS に触れる部品は、`app/lib/` の中でディレクトリを分ける [assumed]
 - OCR のモデルのファイルは `app/assets/ocr/` にコミットする [assumed]。版と SHA-256 を `app/assets/ocr/models.sha256` に書き、
-  準備の台本（`scripts/prepare.sh`）と `scripts/check.sh` がネットワークなしで照らす（`environment.md` の §1）。モデルのライセンス（Apache-2.0）の表示をアプリに入れる
+  準備の台本（`scripts/prepare.sh`）と `scripts/check.sh` がネットワークなしで照らす（`environment.md` の §1）。`models.sha256` に行があるときだけ、ファイルがないか値が合わなければ失敗する。
+  行は YOH-034 がモデルを置くときに足す。それまでは行がなく、照らすものがないので、モデルがなくても `check.sh` は通る [assumed]。モデルのライセンス（Apache-2.0）の表示をアプリに入れる
 - テストは、単体と結合を `app/test/`、端末での確かめを `app/integration_test/` に置く [assumed]（`environment.md` の §2）
 - OCR の精度の計測の画像を作る道具と `samples.json` は `app/tool/ocr_samples/`、描いた画像とフォントのライセンスの表示は
   `app/test_resources/ocr/` に置く [assumed]（ADR 0005）
