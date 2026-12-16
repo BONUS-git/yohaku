@@ -12,6 +12,7 @@ M: M1
 ## 依存
 
 - 前に要るもの: `roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表の、YOH-078 の行の「前に要るもの」が done
+- `roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (e)（着手の前に範囲の画面と機能を数え、2 つ以上なら先に子に分ける）
 - 描く作業にはネットワークが要る（Pillow と Noto Sans JP の取得）ので、ジョブの中では描けない。
   マスターが開発機で `sh scripts/prepare.sh ocr-samples` と `render.py`（`app/tool/ocr_samples/README.md`）を動かして描く
 - 受け渡し `[assumed]`: マスターは描いた出力のディレクトリ（`<id>.png` 60 枚・`lines.json`・フォントのライセンスの表示）と、

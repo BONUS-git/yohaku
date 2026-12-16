@@ -1,0 +1,48 @@
+# YOH-080 G-025 段 1 の骨組みと準備・点検を作る
+状態: open
+M: M1
+種類: 実装
+
+## 目的
+
+`app/`（Flutter のプロジェクト）の骨組みを作り、`.ai/gaps.md` の G-025 の (a)〜(c)（`environment.md` の §1・§2・§5 の準備と点検）と、
+G-024 の (a)（`security.md` の守りの自動の点検。ADR 0007・ADR 0008）を形にする。画面は作らない。YOH-033 の子。
+TC-042・TC-043 を受け持つ。
+
+## 依存
+
+- 前に要るもの: `roadmap.md` の M1 の「着手の前に済ませるチケット」の表がすべて done（YOH-075 を含む）
+- YOH-029（G-024 の (a) の TC-042・TC-043）が done であること（done）
+- 設計文書: `architecture.md`・`security.md`（「部品を足すときの確かめ方」と「権限」を含む）・`environment.md`・
+  ADR 0001・ADR 0004・ADR 0007・ADR 0008
+
+## 受け持つ TC
+
+TC-042・TC-043（`.ai/tests/test-plan.md`）
+
+## 範囲
+
+- `app/` の骨組み（Flutter のプロジェクト・両 OS のマニフェストと Info.plist・entitlements・`.flutter-version`）と、
+  アプリのデータのディレクトリを作るコード（`NSURLIsExcludedFromBackupKey` を付ける。ADR 0007・ADR 0008）。画面は作らない
+- G-025 の (a) `scripts/prepare.sh`、(b) `.gitignore` の追加、(c) `scripts/check.sh` に `flutter test --no-pub`・モデルの
+  SHA-256 の照らし合わせ・署名の鍵と `key.properties` がないことの点検を足す。(d) は秘書の CI の側の作業で、`.github/` を変えない
+- モデルの扱い `[assumed]`: 行のない `app/assets/ocr/models.sha256` と、それを照らす点検（崩れた値・ファイルがない場合に失敗する
+  テスト付き）を作る。OCR のモデルのファイルとその行は、FR-026 を作る YOH-034 が置く
+- G-024 の (a): `scripts/check.sh` に、Android のリリース版のマージ済みのマニフェストと iOS の Info.plist・entitlements の点検と、
+  アプリのデータのディレクトリに `NSURLIsExcludedFromBackupKey` を付けることの結合テストを足す。点検が崩れた入力で失敗することも
+  テストで確かめる（TC-042・TC-043）。G-024 の (b) の両 OS の手の確かめは、カメラの取り込み（段 2）のあとで YOH-035 が受け持つ
+- 依存を足すときは `scripts/prepare.sh` とマニフェストを更新する（ロックファイルは秘書が作る）
+
+## 受け入れ確認
+
+- TC-042・TC-043 が `sh scripts/check.sh` から自動で動いて通る
+- `environment.md` の守り（Flutter SDK がなければ `check.sh` が黙って飛ばさず失敗する・モデルの SHA-256 が合わなければ失敗する・
+  署名の鍵と `key.properties` がレポジトリにない）が `scripts/check.sh` で確かめられている（G-025 の (a)〜(c)）
+- マニフェストと Info.plist の守り（ADR 0008・NFR-004・NFR-005・NFR-008）が TC-042・TC-043 で `scripts/check.sh` から自動で
+  確かめられている: Android のリリース版のマージ済みのマニフェストの権限が `READ_CALENDAR` だけで、`android:allowBackup="false"` と
+  cloud-backup と device-transfer をどちらも外す `dataExtractionRules` がある。iOS の Info.plist に `NSAppTransportSecurity` がなく、
+  使う理由の文が `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけで、entitlements に通信の項目がない。
+  崩した偽のマニフェストと Info.plist では点検が失敗する
+- アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けることが、TC-043 の結合テストで確かめられている
+  （ADR 0007・ADR 0008）
+- `sh scripts/check.sh` が通る

@@ -12,6 +12,7 @@ integration_test と両 OS の実機の計測（TC-004・TC-005）を足し、`r
 ## 依存
 
 - 前に要るもの: `roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表の、YOH-079 の行の「前に要るもの」が done
+- `roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (e)（着手の前に範囲の画面と機能を数え、2 つ以上なら先に子に分ける）
 - `app/`・レシートの読み取り（FR-026）・`TextRecognizer`
 - `environment.md`（両 OS の実機）
 
