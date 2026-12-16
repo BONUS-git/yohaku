@@ -50,6 +50,7 @@ OCR の精度は、作った画像のサンプルを、両 OS の実機でネッ
 
 ## 影響
 
-- 計測の道具・画像・集計・integration_test は YOH-018 で作る（TC-001〜TC-005）
+- 計測の道具・一覧・集計は YOH-018 で作る（TC-002・TC-003・TC-090）。読み取りの確かめ・画像・実機の計測・integration_test は
+  YOH-073（G-039）で作る（TC-001・TC-004・TC-005）
 - 置き場所: `app/tool/ocr_samples/`（道具と `samples.json`）・`app/test_resources/ocr/`（画像とフォントのライセンスの表示） [assumed]
 - 作った画像と実際のレシートの差は残る。実際のレシートでの計測は G-016（M2）

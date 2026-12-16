@@ -46,6 +46,8 @@ def normalize_date(raw):
         m = re.fullmatch(r"令和(元|\d+)年(\d{1,2})月(\d{1,2})日", t)
         if m:
             n = 1 if m.group(1) == "元" else int(m.group(1))
+            if n < 1:  # 令和 0 年はない
+                return "?" + s
             return _iso(2018 + n, int(m.group(2)), int(m.group(3)))
         m = re.fullmatch(r"(\d{2})-(\d{1,2})-(\d{1,2})", t)
         if m:

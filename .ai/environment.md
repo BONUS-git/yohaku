@@ -20,7 +20,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 | Android | Android SDK（コマンドラインの道具と platform）・JDK 17・Gradle（プロジェクトの Gradle wrapper） `[assumed]` | Android のビルドと実機での確かめ |
 | OS に触れる薄い部分 | Swift（EventKit）・Kotlin（CalendarContract）。platform channel で呼ぶ（ADR 0004） | 予定の取得 `EventSource` |
 | 保存 | SQLite・drift（コードの生成は `build_runner`） | 保存と移す処理（`db.md`） |
-| OCR の計測の道具 | Python 3.9 以上（集計・点検は標準ライブラリだけ。画像を描き直すときだけ Pillow と Noto Sans JP）`[assumed]`（ADR 0009） | OCR の精度の計測の層 A（TC-002・TC-003）と画像の描き直し |
+| OCR の計測の道具 | Python 3.9 以上（集計・点検は標準ライブラリだけ。画像を描き直すときだけ Pillow と Noto Sans JP）`[assumed]`（ADR 0009） | OCR の精度の計測の層 A（TC-002・TC-003・TC-090）と画像の描き直し |
 
 - 対応する OS の最低の版は iOS 17・Android 8.0（API 26） `[assumed]`。理由: iOS は `security.md` の「権限」のとおり、
   カレンダーの許可を iOS 17 以上のフルアクセス（`NSCalendarsFullAccessUsageDescription`）だけで求め、使う理由の文を
@@ -88,9 +88,9 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 | 層 | 置き場所 | 回し方 | いつ |
 |---|---|---|---|
-| 層 A の読み取り（自動・TC-001） | テストは `app/test/ocr/` | `check.sh` の `flutter test` に含める。OCR を通さず、サンプルの値から作った文字の行（`lines.py`・`lines.json`）を読み取りに渡す | `check.sh` を動かすたび（CI では push のたび） |
-| 層 A の集計と一覧（自動・TC-002・TC-003） | テストは `app/tool/ocr_samples/tests/`。サンプルの一覧は `app/tool/ocr_samples/samples.json`（ADR 0009） | `check.sh` の `python3` が `run_tests.py` を動かし、JUnit XML を `test-results/ocr-samples.xml` に出す | `check.sh` を動かすたび（CI では push のたび） |
-| 層 B（手・TC-004・TC-005） | 計測は `app/integration_test/ocr_accuracy_test.dart`。画像は `app/test_resources/ocr/`（integration_test の資産として端末に入れる） | 両 OS の実機を機内モードにして `flutter test integration_test/ocr_accuracy_test.dart` を実機に向けて動かす。結果は画面とログに JSONL で出し、`app/tool/ocr_samples/metrics.py` で「記録の形」の行にして、人が `report.md` に写す | M1 の動作確認のときと、モデル・前処理・読み取りの規則・サンプルのどれかを変えた変更の中 |
+| 層 A の読み取り（自動・TC-001。G-039・YOH-073） | テストは `app/test/ocr/` | `check.sh` の `flutter test` に含める。OCR を通さず、サンプルの値から作った文字の行（`lines.py`・`lines.json`）を読み取りに渡す | `check.sh` を動かすたび（CI では push のたび） |
+| 層 A の集計と一覧と走らせ方（自動・TC-002・TC-003・TC-090） | テストは `app/tool/ocr_samples/tests/`。サンプルの一覧は `app/tool/ocr_samples/samples.json`（ADR 0009） | `check.sh` の `python3` が `run_tests.py` を動かし、JUnit XML を `test-results/ocr-samples.xml` に出す | `check.sh` を動かすたび（CI では push のたび） |
+| 層 B（手・TC-004・TC-005。G-039・YOH-073） | 計測は `app/integration_test/ocr_accuracy_test.dart`。画像は `app/test_resources/ocr/`（integration_test の資産として端末に入れる） | 両 OS の実機を機内モードにして `flutter test integration_test/ocr_accuracy_test.dart` を実機に向けて動かす。結果は画面とログに JSONL で出し、`app/tool/ocr_samples/metrics.py <samples.json> <結果の JSONL> --date --os --device --model --commit`（5 つとも必須）で「記録の形」の行にして、人が `report.md` に写す | M1 の動作確認のときと、モデル・前処理・読み取りの規則・サンプルのどれかを変えた変更の中 |
 
 - 画像を作る道具（`app/tool/ocr_samples/`）は開発機で動かし、描いた画像をコミットする。計測にネットワークもフォントの取得も要らない
 - TC-006（NFR-009 の時間）も端末の確かめで、`app/integration_test/` に置くか手で測る（YOH-019）
@@ -168,8 +168,8 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 
-- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-018・YOH-019
-- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-018・YOH-019
-- Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-018・YOH-019
+- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-073・YOH-019
+- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-073・YOH-019
+- Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-073・YOH-019
 
 - ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）

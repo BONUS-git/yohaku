@@ -1,11 +1,14 @@
 """精度の集計（`.ai/tests/test-plan.md` の「指標」）。標準ライブラリだけ。
 
 使い方（層 B のログの JSONL から記録の行を作る）:
-  python3 app/tool/ocr_samples/metrics.py <samples.json> <results.jsonl>
+  python3 app/tool/ocr_samples/metrics.py <samples.json> <results.jsonl> \\
+      --date D --os OS --device 機種 --model モデル --commit C
 
 samples.json は {"samples": [{id, condition, total, date, store, ...}]}。
 JSONL の 1 行は {"id", "total", "date", "store", "ms"}（取れなかった項目は null）。
+結果にない id と一覧にない id があれば、行を出したうえで標準エラーに id を出し、1 で終わる。
 """
+import argparse
 import json
 import os
 import statistics
@@ -54,29 +57,43 @@ def _rates(counts, n):
 
 
 def aggregate(samples, results):
+    """集計する。結果にないサンプルは 3 項目とも誤りに数え、一覧にない結果の id は数えずに並べる。
+
+    返す値の missing_ids・unknown_ids に、その id を並べる。id の重なりは ValueError。
+    """
     sample_ids = [s["id"] for s in samples]
     if len(set(sample_ids)) != len(sample_ids):
         raise ValueError("一覧の id が重なっている")
     result_ids = [r["id"] for r in results]
     if len(set(result_ids)) != len(result_ids):
         raise ValueError("結果の id が重なっている")
-    unknown = sorted(set(result_ids) - set(sample_ids))
-    if unknown:
-        raise ValueError("一覧にない id: " + ", ".join(unknown))
-    missing = sorted(set(sample_ids) - set(result_ids))
-    if missing:
-        raise ValueError("結果にない id: " + ", ".join(missing))
+    known = set(sample_ids)
+    unknown = sorted(set(result_ids) - known)
+    missing = sorted(known - set(result_ids))
 
     sample_by_id = {s["id"]: s for s in samples}
     # 実行の順（結果の並び）に並べる。時間の「最初の 1 枚」は、実行の最初の結果
-    pairs = [(sample_by_id[r["id"]], r) for r in results]
+    pairs = [(sample_by_id[r["id"]], r) for r in results if r["id"] in known]
+    pairs += [(sample_by_id[i], None) for i in missing]
     first_id = results[0]["id"] if results else None
     out = _summarize(pairs, first_id)
     groups = {}
     for pair in pairs:
         groups.setdefault(pair[0]["condition"], []).append(pair)
     out["by_condition"] = {k: _summarize(groups[k], first_id) for k in sorted(groups)}
+    out["missing_ids"] = missing
+    out["unknown_ids"] = unknown
     return out
+
+
+def _ms(r):
+    """結果の ms。null は None。数でない・負・真偽値は ValueError。"""
+    v = r.get("ms")
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or v < 0:
+        raise ValueError("ms が 0 以上の数でない: id=%s ms=%r" % (r.get("id"), v))
+    return v
 
 
 def _summarize(pairs, first_id):
@@ -94,8 +111,12 @@ def _summarize(pairs, first_id):
         ok = True
         for f in FIELDS:
             norm = _NORMALIZERS[f]
-            exp, act = norm(s.get(f)), norm(r.get(f))
-            c = classify(exp, act)
+            exp = norm(s.get(f))
+            if r is None:  # 結果にないサンプルは誤り
+                c, act = "wrong", None
+            else:
+                act = norm(r.get(f))
+                c = classify(exp, act)
             counts[f][c] += 1
             ok = ok and c == "match"
             if f == "store":
@@ -103,7 +124,9 @@ def _summarize(pairs, first_id):
                 if v is not None:
                     cers.append(v)
         all_match += ok
-        ms = r.get("ms")
+        if r is None:
+            continue
+        ms = _ms(r)
         if r["id"] == first_id:
             first_ms = ms
         elif ms is not None:
@@ -125,7 +148,7 @@ def _summarize(pairs, first_id):
 
 
 def _fmt(v):
-    return "-" if v is None else ("%g" % v)
+    return "-" if v is None else str(int(round(v)))
 
 
 def format_rows(agg, meta, name=None):
@@ -159,17 +182,34 @@ def format_rows(agg, meta, name=None):
 
 
 def _main(argv):
-    if len(argv) != 3:
-        print("使い方: metrics.py <samples.json> <results.jsonl>", file=sys.stderr)
-        return 2
-    with open(argv[1], encoding="utf-8") as fh:
+    p = argparse.ArgumentParser(prog="metrics.py", description="層 B の結果から「記録の形」の行を出す")
+    p.add_argument("samples")
+    p.add_argument("results")
+    for key in ("date", "os", "device", "model", "commit"):
+        p.add_argument("--" + key, required=True)
+    try:
+        args = p.parse_args(argv[1:])
+    except SystemExit as e:
+        return e.code if isinstance(e.code, int) else 2
+    with open(args.samples, encoding="utf-8") as fh:
         samples = json.load(fh)["samples"]
-    with open(argv[2], encoding="utf-8") as fh:
+    with open(args.results, encoding="utf-8") as fh:
         results = [json.loads(line) for line in fh if line.strip()]
-    agg = aggregate(samples, results)
-    print("| " + " | ".join(format_rows(agg, {})) + " |")
+    try:
+        agg = aggregate(samples, results)
+    except ValueError as e:
+        print("metrics: " + str(e), file=sys.stderr)
+        return 1
+    meta = {k: getattr(args, k) for k in ("date", "os", "device", "model", "commit")}
+    print("| " + " | ".join(format_rows(agg, meta)) + " |")
     for name, v in agg["by_condition"].items():
-        print("| " + " | ".join(format_rows(v, {}, name)) + " |")
+        print("| " + " | ".join(format_rows(v, meta, name)) + " |")
+    if agg["missing_ids"] or agg["unknown_ids"]:
+        if agg["missing_ids"]:
+            print("結果にない id（誤りに数えた）: " + ", ".join(agg["missing_ids"]), file=sys.stderr)
+        if agg["unknown_ids"]:
+            print("一覧にない id（数えなかった）: " + ", ".join(agg["unknown_ids"]), file=sys.stderr)
+        return 1
     return 0
 
 
