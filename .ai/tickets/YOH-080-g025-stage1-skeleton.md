@@ -12,6 +12,7 @@ TC-042・TC-043 を受け持つ。
 ## 依存
 
 - 前に要るもの: `roadmap.md` の M1 の「着手の前に済ませるチケット」の表がすべて done（YOH-075 を含む）
+- 向き: `scripts/prepare.sh` の依存の置き場（`PUB_CACHE` の `.pub-cache/`）を最初に作るのは YOH-075 で、このチケットはその置き場で `flutter pub get` を足すので、YOH-075 はこのチケットの前に要り、このチケットを待たない
 - YOH-029（G-024 の (a) の TC-042・TC-043）が done であること（done）
 - 設計文書: `architecture.md`・`security.md`（「部品を足すときの確かめ方」と「権限」を含む）・`environment.md`・
   ADR 0001・ADR 0004・ADR 0007・ADR 0008

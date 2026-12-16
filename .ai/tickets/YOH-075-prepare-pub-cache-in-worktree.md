@@ -10,11 +10,11 @@ YOH-033（段 1 の実装）が 2 回失敗した。1 回目は `sh scripts/prep
 
 ## 依存
 - 前に要るもの: なし
-- 設計文書: `.ai/environment.md` の §2「準備と動かし方」・`.ai/gaps.md` の G-025（(a) の `flutter pub get` は YOH-080 が足す）
+- 設計文書: `.ai/environment.md` の §2「準備と動かし方」・`.ai/gaps.md` の G-025
 
 ## 後に続くもの
 - 段 1 の最初の子 YOH-080 と、親の YOH-033（`.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表にこのチケットがあり、
-  YOH-080 の前に要るものはその表がすべて done）。このチケットは YOH-033 を待たない
+  YOH-080 の前に要るものはその表がすべて done）。このチケットは YOH-080 も YOH-033 も待たない
 
 ## 範囲
 - `scripts/prepare.sh`: レポジトリの根に移ったあと、すべての対象（引数なし・`ocr-samples`）の前で
