@@ -25,7 +25,7 @@
 | マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
 | テスト項目（TC）と OCR の精度の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
-| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
+| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0009-ocr-tools-in-python-stdlib.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
 | M1 の設計の文書と図を互いに照らしたレビュー（指摘とチケット） | なし | `.ai/reviews/0009-m1-design-docs-review.md` |
@@ -69,6 +69,7 @@
 - `.ai/adr/0006-store-saved-occurrences-as-entries.md` — 保存した定期項目の回をエントリの表に置く
 - `.ai/adr/0007-rely-on-os-encryption.md` — 端末内のデータの暗号化は OS に任せる
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
+- `.ai/adr/0009-ocr-tools-in-python-stdlib.md` — OCR の計測の道具と層 A を Python で書く
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
 - `.ai/design/mock/index.html` — モック: 案 A「灰の地」の入口と 4 色の役目
