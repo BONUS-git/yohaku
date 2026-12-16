@@ -5,7 +5,7 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 0
-- チケット 58/67
+- チケット 59/68
 - TC 0/76
 - FR の TC 38/38
 - gaps のチケットなし 0
@@ -42,6 +42,7 @@
 - YOH-015 G-002 OCR の精度を計測するやり方を決める
 - YOH-016 R-011 M1 の 38 件の FR を受け持つ設計文書もチケットもない
 - YOH-017 R-012 先送りした文書の食い違いが 7 件たまっている
+- YOH-018 OCR の精度の計測を作る
 - YOH-020 機能一覧と優先順位を書く
 - YOH-021 セキュリティ設計を書く
 - YOH-022 開発・検証環境の構築計画を書く
@@ -89,7 +90,6 @@
 - YOH-071 R-029 YOH-045 が YOH-053 のマージに相乗りした
 
 ## 未実装（M1 のチケットで done でない）
-- YOH-018 OCR の精度の計測を作る（open）
 - YOH-019 撮影から確認カードまでの時間を計測する（open）
 - YOH-033 G-025 段 1 エントリ・月表示・手入力を実装する（open）
 - YOH-034 G-020 段 2 画像取り込みを実装する（open）
@@ -98,6 +98,7 @@
 - YOH-037 段 4 定期項目と単発の予定を実装する（open）
 - YOH-039 段 5 書き出しと通しの確認を実装する（open）
 - YOH-072 G-038 ユースケース図で F-05 に利用者からの線がない（open）
+- YOH-073 G-039 OCR の読み取りの確かめと画像と実機の計測を作る（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-003（M2）アプリ名・ブランドは未決定。M1 の間は仮の名前「余白」で進める
@@ -111,3 +112,4 @@
 - G-024（M1）`security.md` の守りの確かめを、M1 の段に乗せる。`app/` がまだないので、今は点検できない。(a) 段 1（`app/` を作る）で `scripts/check.sh` に自動の点検を足す: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の YOH-033（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]`
 - G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` の引数なしの準備に足す（`prepare.sh` は OCR の画像の道具の `ocr-samples` の準備だけ今ある）: `.flutter-version` の Flutter SDK を確かめ、`flutter pub get` で依存を取り、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。段 1 のチケットは YOH-033（題に G-025）で、その受け入れ確認に (a)〜(c) がある。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029） `[assumed]`
 - G-038（M1）レビュー 0008 の R-030（軽微）。`.ai/diagrams/usecase.md` で、F-05（画像の保存と削除・FR-037）に利用者からの線がない。`features.md` の「画面との対応」では、設定の画面で利用者が「OCR 後に画像を自動削除する」（FR-037）を直接選ぶが、図では F-04 からの「使う」でしか届かない。YOH-063 は usecase.md の線を直したが、この線は足していない。直し方は `user --> f05` を足すことで、図の 1 行の直しであとで変えても安いので暫定。M1 の FR（FR-037）を指すので向かう M は M1。実装の前に済ませるチケットの順とほかのチケットの前に要るものには入れない。`mvp.md` の中身は変えない。YOH-072 で直す
+- G-039（M1）YOH-018 が作らないで残る OCR の計測の 3 つ。(a) TC-001（レシートの読み取りの層 A のテスト。`app/test/ocr/` の `flutter test`）は、`app/` と読み取り（FR-026）ができてから。(b) 60 枚の画像・`lines.json`・フォントのライセンスの表示・`font.sha256` の固定は、Pillow と Noto Sans JP の取得にネットワークが要り、ジョブの中で作れない（描く道具と一覧と点検は YOH-018 で済んだ）。(c) TC-004・TC-005（両 OS の実機の計測）と `report.md` の「動作確認」の「OCR の精度」の小節は、実機と `app/` が要る。YOH-073（題に G-039）で作る。M1 の FR（FR-026・FR-028）と NFR-014・NFR-015 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）。受け持ちの食い違い（秘書がそろえ直す。この変更はほかのチケットに触れない）: TC-001・TC-004・TC-005 の受け持ちは YOH-073 で、open の YOH-019 の「依存」の『YOH-018（…TC-005）』と、open の YOH-034 の『TC-001〜TC-006 … 受け持ちは YOH-018・YOH-019 のまま』の 2 つが古い。正は `tests/test-plan.md` と `roadmap.md` の表
