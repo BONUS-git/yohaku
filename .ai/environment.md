@@ -73,6 +73,11 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 - 依存の置き場: `prepare.sh` と `check.sh` は最初に `PUB_CACHE` をレポジトリの中の `.pub-cache/` に向ける。パスは実行時に
   求め、`.gitignore` に入れる。Flutter と Dart の依存はホームの下に書かない（ジョブの環境はワークツリーの中にしか書けない）。
   点検は TC-093（`scripts/test_prepare_pub_cache.sh`）
+- ジョブの環境（2026-12-17 に確かめた）: Flutter SDK は 3.50（stable）が入っているが、SDK の `bin/cache/` に書けず動かない。
+  Xcode 27.3・CocoaPods 1.17.0・JDK 17.0.21.1・Android SDK のコマンドラインの道具 22.0（platform は android-36、
+  build-tools は 36.0.0。`$ANDROID_HOME` は未設定）。ネットワークあり。書けるのはワークツリーの中だけ。引数なしの `prepare.sh` の再実行は
+  ジョブの中で確かめられる（今は `app/pubspec.yaml` がないので `flutter` を呼ばず、0 で終わる）。`flutter pub get` の再実行と
+  `flutter test --no-pub` は、`flutter` が動かないので G-044 が済むまで確かめられない。G-044 のあと YOH-080 で確かめる
 - 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
   `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の
   `dart pub get` では取れない。dart だけあっても Flutter SDK がない扱い）。`app/pubspec.yaml` がないか `flutter` がなければ、
@@ -163,18 +168,18 @@ M2 以降でクラウドの資源が要りうるのは、Google Calendar API と
 ## マスターが用意するもの
 
 M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用意が要るもの。種類と置く場所だけを書き、アカウントの ID・
-プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。主版の値と場所の振り分けは `[assumed]`。
+プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。ジョブの行は、ジョブの環境で確かめた値（2026-12-17）。`[assumed]` は CI の行と Python の行だけ。
 「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境。表の場所はジョブか CI だけ。
 手元で用意するものは表の下の箇条書き（`gaps.md` の G-031）。
 
 | 道具 | 主版 | 場所 | 確かめ方 | 待つチケット |
 |---|---|---|---|---|
-| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | ジョブ `[assumed]` | `flutter --version` | YOH-080 |
+| Flutter SDK | stable の系列（正本は `app/.flutter-version`）。ジョブの中では動かない。マスターの用意が要る（G-044） | ジョブ | `flutter --version` | YOH-080 |
 | Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | CI `[assumed]` | `flutter --version` | YOH-080 |
-| Xcode | 15 以上 `[assumed]` | ジョブ `[assumed]` | `xcodebuild -version` | YOH-080 |
-| CocoaPods | 正本は `app/ios/Podfile.lock` `[assumed]` | ジョブ `[assumed]` | `pod --version` | YOH-080 |
-| Android SDK | 版を問わない（コマンドラインの道具と、`app/` のビルドが使う platform） `[assumed]` | ジョブ `[assumed]` | `sdkmanager --version` | YOH-080 |
-| JDK 17 | 17 `[assumed]` | ジョブ `[assumed]` | `java --version` | YOH-080 |
+| Xcode | 27 | ジョブ | `xcodebuild -version` | YOH-080 |
+| CocoaPods | 版を問わない（正本は `app/ios/Podfile.lock`） | ジョブ | `pod --version` | YOH-080 |
+| Android SDK | 版を問わない（コマンドラインの道具と platform と build-tools） | ジョブ | `sdkmanager --version` | YOH-080 |
+| JDK 17 | 17 | ジョブ | `java -version` | YOH-080 |
 | Python 3 | 3.9 以上 `[assumed]` | ジョブ `[assumed]` | `python3 --version` | YOH-018 |
 | Python 3 | 3.9 以上 `[assumed]` | CI `[assumed]` | `python3 --version` | YOH-018 |
 
