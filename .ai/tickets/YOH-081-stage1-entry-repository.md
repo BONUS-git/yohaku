@@ -10,13 +10,13 @@ M: M1
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-081 の行の「前に要るもの」が done
+- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-081 の行の「前に要るもの」が done（YOH-092 を含む）
 - YOH-027（段 1 の TC）が done であること（done）
-- 設計文書: `db.md`・`api.md`・`async.md`・`security.md`（「経路ごとの断る条件と流量の上限」）・ADR 0001・ADR 0003・ADR 0004
+- 設計文書: `db.md`・`api.md`・`async.md`・`security.md`（「経路ごとの断る条件と流量の上限」「端末内の保存」）・ADR 0001・ADR 0003・ADR 0004
 
 ## 受け持つ TC
 
-TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018・TC-021・TC-022（`.ai/tests/test-plan.md`）
+TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018・TC-021・TC-022・TC-094（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
@@ -24,10 +24,12 @@ TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018�
 - 手入力の発生元を作るときの日付で分ける: 明日以後なら `one_off`（FR-018 の手入力の入口）、今日以前なら `manual`。
   作ったあとで日付を編集しても変えない（`api.md` の「手入力で保存する」。TC-016。段 4 の YOH-037 が TC-071 で確かめる）
 - 値はパラメータで渡す（`security.md` の「LLM と OCR の結果に任せない決まり」。TC-018）
+- DB を開くたびに `PRAGMA journal_mode = WAL`・`PRAGMA foreign_keys = ON`・ `PRAGMA secure_delete = ON` にする（`db.md` の「置き場所と共通の決まり」。TC-094）
 
 ## 受け入れ確認
 
 - 受け持つ TC のすべてが `sh scripts/check.sh` から自動で動いて通る
 - 手入力の経路の守り（`security.md` の「経路ごとの断る条件と流量の上限」: 金額 1〜9,999,999,999 円・利用先 100 字・メモ 1,000 字）が
   TC-021・TC-022 で確かめられている
+- `security.md` の「端末内の保存」の `secure_delete` が TC-094 で確かめられている
 - `sh scripts/check.sh` が通る

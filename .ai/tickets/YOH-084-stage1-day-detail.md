@@ -10,22 +10,23 @@ M: M1
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-084 の行の「前に要るもの」が done
+- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-084 の行の「前に要るもの」が done（YOH-092 を含む）
 - `roadmap.md` の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 - モック `design/mock/a-paper-gray/day.html`（日の詳細。段 1 はエントリの一覧と編集・削除・追加の部分）
 - `design/notes.md` の「守ること」「デザインの決まり」「配色」「文字」「余白」
-- 設計文書: `api.md`・`security.md`（「経路ごとの断る条件と流量の上限」）
+- 設計文書: `api.md`・`db.md`（「データのライフサイクル」）・`security.md`（「経路ごとの断る条件と流量の上限」「端末内の保存」）
 
 ## 受け持つ TC
 
-TC-027（`.ai/tests/test-plan.md`）
+TC-027・TC-095（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
 - 日のエントリ（実績・予定）の一覧、1 件の編集（保存の前に入力の確かめを通す）・削除、その日からの追加（日付の欄はその日）
+- 削除のトランザクションの確定のあとに `PRAGMA wal_checkpoint(TRUNCATE)` を行う（`db.md` の「データのライフサイクル」。TC-095）
 
 ## 受け入れ確認
 
-- TC-027 が `sh scripts/check.sh` から自動で動いて通る
+- TC-027・TC-095 が `sh scripts/check.sh` から自動で動いて通る
 - 編集の保存が、入力の確かめを必ず通ることが、テストで確かめられている
 - `sh scripts/check.sh` が通る

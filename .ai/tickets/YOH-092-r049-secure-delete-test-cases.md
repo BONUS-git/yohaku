@@ -1,5 +1,5 @@
 # YOH-092 R-049 secure_delete と wal_checkpoint の TC を足す
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
