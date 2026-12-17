@@ -31,9 +31,9 @@ G-044 の閉じ方は「ジョブの中で `.flutter-sdk/` の SDK の `flutter 
   前置きの `[assumed]` から、確かめた Flutter SDK の主版を外す。前置きの「ジョブの PATH の Flutter SDK は動かないので…」の文を今の状態に合わせる
 - `.ai/gaps.md` の G-044: 仕分けを「決定」にし、理由に `残りはない` と、どこで確かめたか（このチケット）を書く。出どころに YOH-107 を足す
 - `.ai/deploy/readiness.md` の「ジョブの Flutter SDK」の行: 出どころに YOH-107 を足す（`check_readiness.sh` が通る形で）
-- 動かないとき（`.flutter-sdk/` の SDK が権限などで動かない）: このチケットは done にしない。分かった原因を G-044 の理由に書く。
-  まず `.ai/open-questions.md` に、マスターがジョブに SDK の `bin/cache/` への書き込みを許すかの同じ論点がないか確かめる。
-  なければ要回答を 1 件足し、本文に `- 止める M: M1` を書く
+- 動かないとき（`.flutter-sdk/` の SDK が権限などで動かない、またはジョブの道具が `sh scripts/prepare.sh` 自体を断る）: このチケットは done にしない。分かった原因を G-044 の理由に書く。
+  マスターに聞く論点は、ジョブで `sh scripts/prepare.sh` を許すか（SDK を取るネットワークと `bin/cache/` への書き込みを含む）で、
+  `.ai/open-questions.md` の OQ-006（要回答。`- 止める M: M1`）にすでにある。新しく立てず、答えを待つ
 - 変えないもの: `scripts/prepare.sh` の作り（YOH-106 の範囲）・`app/` の中身・CI の Flutter SDK（別の gaps の行）・`.ai/roadmap.md`・`.ai/mvp.md`
 
 ## 受け入れ確認
