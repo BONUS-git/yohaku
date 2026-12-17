@@ -5,6 +5,7 @@ __pycache__/
 *.pyc
 .venv/
 .pub-cache/
+.flutter-sdk/
 node_modules/
 dist/
 build/

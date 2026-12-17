@@ -7,6 +7,8 @@ cd "$(dirname "$0")/.."
 # prepare.sh と同じ置き場（YOH-075）。flutter test --no-pub は YOH-080 が足す。
 PUB_CACHE="$(pwd)/.pub-cache"
 export PUB_CACHE
+# prepare.sh が .flutter-sdk/ に用意した Flutter SDK は、版が .flutter-version と同じときだけ使う（YOH-106）
+. scripts/use_flutter_sdk.sh
 
 test -s .ai/brief.md
 test -s LICENSE
@@ -39,6 +41,7 @@ sh scripts/check_readiness.sh
 sh scripts/test_check_ticket_deps.sh
 sh scripts/check_ticket_deps.sh
 sh scripts/test_prepare_pub_cache.sh
+sh scripts/test_prepare_flutter_sdk.sh
 command -v python3 >/dev/null 2>&1 || { echo "python3 がない（OCR の計測のテストに要る）" >&2; exit 1; }
 python3 -B app/tool/ocr_samples/run_tests.py
 echo "check: ok"

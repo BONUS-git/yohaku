@@ -1,5 +1,5 @@
 # YOH-106 YOH-080 の前提: prepare.sh が Flutter の SDK を決まった版で用意する
-状態: open
+状態: done
 M: M1
 種類: 基盤構築
 
