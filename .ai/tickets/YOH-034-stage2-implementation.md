@@ -11,15 +11,12 @@ M: M1
 
 ## 依存
 
-- 前に要るもの: YOH-093 が done
-- YOH-033（段 1）の受け入れ確認を満たしていること
+- 前に要るもの: YOH-093・YOH-029・YOH-033 が done か受け入れ確認を満たしている（YOH-029 は段 2 の TC で done。YOH-033 は段 1 `[assumed]`）
 - `roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (e)（着手の前に範囲の画面と機能を数え、2 つ以上なら先に子に分ける）
-- YOH-029（段 2 の TC）が done であること（done）。それまでは実装に入らない
 - 設計文書: `security.md`（カメラと写真の権限・画像の保存）・`environment.md`（§1・§2）・`api.md`・`async.md` の ③ ④・ADR 0001・ADR 0004
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 - モック `design/mock/a-paper-gray/capture.html`（確認カード。月表示の右下の「撮って記録」から開く。`.ai/features.md` の「画面との対応」）
 - `design/notes.md` の「守ること」（金額のない確認カードは「保存」を押せない形にし、その場で理由を出す）
-- 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは `tests/test-plan.md` の「部品の受け入れ確認」の表のとおり（YOH-018・YOH-088・YOH-079・YOH-019・YOH-074。YOH-073 は YOH-077・YOH-088・YOH-078・YOH-079 の親）
 
 ## 受け持つ TC
 
@@ -27,6 +24,7 @@ TC-032・TC-033・TC-034・TC-035・TC-036・TC-037・TC-038・TC-039・TC-040�
 
 ## 範囲
 
+- 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは `tests/test-plan.md` の「部品の受け入れ確認」の表のとおり（YOH-018・YOH-088・YOH-079・YOH-019・YOH-074。YOH-073 は YOH-077・YOH-088・YOH-078・YOH-079 の親）
 - 撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ取り込み、`TextRecognizer` の ONNX Runtime の実装、読み取りの
   ドメインの関数、確認カード、まとめての取り込み、画像の保存と掃除と自動削除
 - OCR のモデルのファイルを `app/assets/ocr/` に置き、行を `models.sha256` に足す `[assumed]`（行のない `models.sha256` と、それを

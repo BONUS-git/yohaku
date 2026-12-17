@@ -10,9 +10,8 @@ M: M1
 
 ## 依存
 
-- YOH-034（段 2）の受け入れ確認を満たしていること
+- 前に要るもの: YOH-034・YOH-030 が done か受け入れ確認を満たしている（YOH-034 は段 2、YOH-030 は段 3 の FR の TC `[assumed]`）
 - `roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (e)（着手の前に範囲の画面と機能を数え、2 つ以上なら先に子に分ける）
-- YOH-030（段 3 の FR の TC）が done であること。それまでは実装に入らない
 - 設計文書: `architecture.md`（差し替えられる予定の取得。NFR-012）・`security.md`（カレンダーの権限。NFR-005・NFR-006）・
   `api.md` の `EventSource`・ADR 0004
 - `.ai/roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）

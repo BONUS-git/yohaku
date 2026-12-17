@@ -12,8 +12,6 @@ TC-042・TC-043 を受け持つ。
 ## 依存
 
 - 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-080 の行の「前に要るもの」が済んでいる
-- 向き: `scripts/prepare.sh` の依存の置き場（`PUB_CACHE` の `.pub-cache/`）を最初に作るのは YOH-075 で、このチケットは YOH-075 が置いた `.pub-cache/` を前提に、`prepare.sh` に `.flutter-version` の確認とモデルの照らし合わせを足し、`pub get` を初めて動かすときの Flutter・Dart の設定と利用の統計の置き場を確かめる（G-025 の (a)）ので、YOH-075 はこのチケットの前に要り、このチケットを待たない
-- YOH-029（G-024 の (a) の TC-042・TC-043）が done であること（done）
 - 設計文書: `architecture.md`・`security.md`（「部品を足すときの確かめ方」と「権限」を含む）・`environment.md`・
   ADR 0001・ADR 0004・ADR 0007・ADR 0008
 
@@ -23,6 +21,7 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
+- 向き: `scripts/prepare.sh` の依存の置き場（`PUB_CACHE` の `.pub-cache/`）を最初に作るのは YOH-075 で、このチケットは YOH-075 が置いた `.pub-cache/` を前提に、`prepare.sh` に `.flutter-version` の確認とモデルの照らし合わせを足し、`pub get` を初めて動かすときの Flutter・Dart の設定と利用の統計の置き場を確かめる（G-025 の (a)）ので、YOH-075 はこのチケットの前に要り、このチケットを待たない
 - `app/` の骨組み（Flutter のプロジェクト・両 OS のマニフェストと Info.plist・entitlements・`.flutter-version`）と、
   アプリのデータのディレクトリを作るコード（`NSURLIsExcludedFromBackupKey` を付ける。ADR 0007・ADR 0008）。画面は作らない
 - G-025 の (a) `scripts/prepare.sh`（`.flutter-version` の確認・モデルの照らし合わせと、`pub get` を初めて動かすときに
