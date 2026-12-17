@@ -29,7 +29,8 @@ NFR-013・NFR-017。サーバー側の DB はない（`architecture.md`）。後
 
 - drift の SQLite 1 ファイル（`yohaku.sqlite`）を、OS がアプリごとに分けた保存領域（iOS は Application Support、
   Android はアプリの内部の領域）に置く（NFR-003・NFR-008） `[assumed]`
-- 開くたびに `PRAGMA foreign_keys = ON` と `PRAGMA secure_delete = ON`（消した行を上書きする）にする `[assumed]`
+- 開くたびに `PRAGMA journal_mode = WAL`・`PRAGMA foreign_keys = ON`・`PRAGMA secure_delete = ON`（消した行を
+  上書きする）にする `[assumed]`
 - 暗号化はアプリでせず、OS のファイルの暗号化に任せる（ADR 0007）
 - DB（`yohaku.sqlite` と `-wal`・`-shm`）・`.bak`・`images/` を OS のバックアップと端末間の移行から外す（ADR 0008）
 - 日付は端末のローカルの暦日を `YYYY-MM-DD` の TEXT で持つ。時刻とタイムゾーンは持たない `[assumed]`

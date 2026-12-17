@@ -64,7 +64,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 | 確かめ方 | 対象 | 動かし方 | `tests/test-plan.md` の種類 |
 |---|---|---|---|
-| 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない | 自動 |
+| 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ・DB を開くときの設定と削除のあとの片付け（TC-094・TC-095。テストの一時領域のファイルの SQLite を使う）） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない | 自動 |
 | 結合 | 部品をつないだ操作（保存と移す処理・テンプレートを変える前の保存・取り込みの操作）。DB は開発機の SQLite のメモリ上の DB、`EventSource` と `TextRecognizer` はテスト用の偽物に替える | `app/test/` の `flutter test` `[assumed]` | 自動 |
 | 端末 | OS に触れる部分（カメラ・写真の選択・カレンダー・ONNX Runtime Mobile）と、時間（NFR-009・NFR-010）と、最初の流れ | 両 OS の実機を機内モードにして、`app/integration_test/` を `flutter test integration_test` で実機に向けて動かすか、人が手で操作する | 手 |
 

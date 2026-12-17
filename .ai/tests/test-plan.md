@@ -12,13 +12,16 @@ M1 の受け入れ確認（TC-NNN）の一覧と、確かめ方の節。各 TC �
 TC-032〜TC-041）と、`security.md` の守りの確かめ（`gaps.md` の G-024 の (a)(b)。TC-042〜TC-045。
 `security.md` が「手」で確かめるとした守り。TC-087〜TC-089）と、段 3 の FR
 （FR-021〜FR-024。TC-046〜TC-055）と、段 4 の FR（FR-009〜FR-020・FR-035。TC-056〜TC-079）と、段 5 の FR
-（FR-036。TC-080〜TC-085）と、段 1 の月表示の時間（NFR-010。TC-086）の受け入れ確認の行。
+（FR-036。TC-080〜TC-085）と、段 1 の月表示の時間（NFR-010。TC-086）と、段 1 の DB の削除の守り
+（`security.md` の「端末内の保存」。TC-094・TC-095）の受け入れ確認の行。
 受け持つチケットは段の実装のチケット（段 1 は YOH-033 の子の YOH-080〜YOH-086（`roadmap.md` の「段 1 の子チケット」の表。
 G-024 の (a) は YOH-080）・段 2 は YOH-034・G-024 の (b) は YOH-035・段 3 は YOH-036・段 4 は YOH-037・段 5 は YOH-039。
-TC-087〜TC-089 は YOH-035）で、各チケットの「受け持つ TC」の欄にも同じ番号がある。
+TC-087〜TC-089 は YOH-035・TC-094 は YOH-081・TC-095 は YOH-084）で、各チケットの「受け持つ TC」の欄にも同じ番号がある。
 
 - 確かめ方は `environment.md` の §2 の単体・結合・端末。確かめる段は、その TC を確かめる `roadmap.md` の段
 - 段 1 の FR-006・FR-032・FR-033・FR-034 のうち、予定の表示は段 3、定期項目の回は段 4 で確かめ、別の行にする（`roadmap.md` の段 1 の注）
+- TC-094・TC-095 は、DB を開く関数と削除の操作を、テストの一時領域に置いたファイルの SQLite で確かめる
+  （メモリ上の DB では `-wal` ができず、ファイルのバイト列も見られない） `[assumed]`
 - 今日は偽物の `Clock` で 2026-12-15（火）に固定する `[assumed]`。値はすべて偽
 - 段 2 の自動の TC は、OCR を通さず、偽物の `ImagePicker`（`test_resources/` の画像を返す）と偽物の `TextRecognizer`
   （決めた文字の行か失敗を返す）で動かす `[assumed]`。実機の OCR とカメラは TC-004〜TC-006 と TC-044・TC-045 で確かめる
@@ -115,6 +118,8 @@ TC-087〜TC-089 は YOH-035）で、各チケットの「受け持つ TC」の�
 | TC-087 | NFR-008（`security.md` の「他のアプリから読まれる」） | 端末 | 手 | 段 2 | 両 OS の実機で、手入力で 1 件・写真を残す設定（`delete_image_after_ocr` = 0）で撮影した 1 件を保存したあと、データのファイルがアプリ専用の保存領域にだけあることを見る。iOS はアプリのコンテナ（Xcode の Devices and Simulators の「Download Container」）の中に `yohaku.sqlite` と `images/` があり、写真アプリ・ファイルアプリの共有の領域（`Documents` を公開する設定の `UIFileSharingEnabled`・`LSSupportsOpeningDocumentsInPlace`）に出ていないこと。Android は `adb shell run-as <アプリの ID>` で `yohaku.sqlite` と `images/` がアプリの内部ストレージ（`/data/data/…`）にだけあり、共有ストレージ（`/sdcard/` の下・端末の写真アプリ）に画像も DB もなく、別のアプリ（`adb shell` の通常のユーザー）からその置き場所が読めないこと。確かめた日・OS の版・端末・見た置き場所と結果を `report.md` の「動作確認」に書く | OS のアプリ専用の保存領域と、ほかのアプリからの見え方は端末なしの `flutter test` では確かめられない（テストは置き場所を決めるコードまでしか見ない） | YOH-035 |
 | TC-088 | NFR-008（`security.md` の「端末をなくす・盗まれる」。ADR 0007） | 端末 | 手 | 段 2 | 両 OS の実機で、TC-087 と同じデータを入れた端末に画面ロックをかけた状態で、アプリのデータが OS のファイルの暗号化に任されていることを確かめる。iOS は `yohaku.sqlite` と `images/` のファイルの保護の属性が `NSFileProtectionComplete` か `…CompleteUntilFirstUserAuthentication` のどちらか（初期値の保護）で、`NSFileProtectionNone` に下げていないこと（`FileManager.attributesOfItem` を出す確認用のログを一時的に足して読み、確かめたあと外す `[assumed]`）。Android は端末の設定で画面ロックとファイルベースの暗号化（`ro.crypto.state` が `encrypted`、`adb shell getprop ro.crypto.state`）が有効なことと、アプリが独自の暗号化や鍵を持たないこと。画面ロックを外した端末は対象にしない（ADR 0007）。確かめた日・OS の版・端末・結果を TC-087 と同じ場所に書く | 端末の画面ロックと OS のファイルの暗号化の状態は、端末なしの `flutter test` では見えない | YOH-035 |
 | TC-089 | NFR-007（`security.md` の「ログやクラッシュ報告から漏れる」） | 端末 | 手 | 段 2 | 両 OS の実機で、偽の値（利用先「テスト用 ストア」・金額 1,234 円・メモ「テスト用 メモ」）の取り込みと保存を通し、わざと失敗させる操作（読めない画像・金額が空の保存）を行ったあと、OS のログ（iOS は Xcode の Console、Android は `adb logcat`）に、金額・利用先・メモ・OCR で読んだ文字・画像のパスが出ていないことを検索して確かめる。あわせて、`pubspec.yaml` と iOS・Android のビルドの設定にクラッシュ報告・解析の部品（Firebase Crashlytics・Sentry など）がなく、OS のクラッシュ報告の送信を、アプリの側から有効にする設定がないことを見直しで確かめる（見直しは変更の説明に書く）。確かめた日・OS の版・探した語・結果を TC-087 と同じ場所に書く | OS が出すログと、ほかのアプリや OS が読める範囲は端末なしの `flutter test` では見えない。部品の有無は読んで決める見直しで、`scripts/check.sh` の点検の対象にしない `[assumed]` | YOH-035 |
+| TC-094 | FR-001 | 単体 | 自動 | 段 1 | `secure_delete` の確かめ（`security.md` の「端末内の保存」・`db.md` の「置き場所と共通の決まり」。NFR-008）: DB を開く関数でテストの一時領域に `yohaku.sqlite` を開くと、`PRAGMA journal_mode` が `wal` を、`PRAGMA secure_delete` と `PRAGMA foreign_keys` が 1 を返し、閉じて開き直しても同じ。`EntryRepository.save` で 2026-12-15・支出 1,234・利用先「テスト用 消す店」のエントリを保存し、`EntryRepository.delete` で消し、テストが `PRAGMA wal_checkpoint(TRUNCATE)` を行って閉じると、`yohaku.sqlite` のバイト列に「テスト用 消す店」の UTF-8 のバイト列がない。DB はメモリ上でなくテストの一時領域のファイル。ネットワークなし | — | YOH-081 |
+| TC-095 | FR-033 | 単体 | 自動 | 段 1 | `wal_checkpoint` の確かめ（`security.md` の「端末内の保存」・`db.md` の「データのライフサイクル」）: DB を開く関数でテストの一時領域に `yohaku.sqlite` を開き、その DB をそのまま使う（テストで WAL にしない）。2026-12-15・支出 1,234・利用先「テスト用 消す店」のエントリを保存し、日の詳細の削除の操作（`api.md` の「日を出す」）で消すと、操作が戻った時点で、ほかの読み手のない状態で `yohaku.sqlite-wal` が 0 バイトかなく（確定のあとに `PRAGMA wal_checkpoint(TRUNCATE)` が走った）、`yohaku.sqlite` と `-wal` のバイト列に「テスト用 消す店」の UTF-8 のバイト列がない。その行は `entries` から消えている。DB はメモリ上でなくテストの一時領域のファイル。ネットワークなし | — | YOH-084 |
 
 ## 部品の受け入れ確認
 
