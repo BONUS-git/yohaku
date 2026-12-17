@@ -4,8 +4,9 @@ M: M1
 種類: 基盤構築
 
 ## 目的
-YOH-080（段 1 の最初の子）の実装が 2 回続けて止まった（`retros.md` の「YOH-080 の 2 回」）。1 回目は Bash の `flutter --version` が
-権限で断られ、2 回目は `sh scripts/prepare.sh` が「flutter: 版が app/.flutter-version と違う: 出力なし」で止まった。
+YOH-080（段 1 の最初の子）の実装が 2 回続けて止まった（`retros.md` の「YOH-080 の 2 回」）。1 回目は
+`sh scripts/prepare.sh` が「flutter: 版が app/.flutter-version と違う: 出力なし」で止まり、2 回目はジョブの中で
+`sh scripts/prepare.sh` が権限で断られた。同じ日に、Bash の `flutter --version` が権限で断られたこともあった。
 ジョブの環境の `flutter` は、見つからないか、何も出力しない（`gaps.md` の G-044）。
 ジョブの新しい worktree で、Flutter がないか版が違うときにも `scripts/prepare.sh` が止まらず、`app/.flutter-version` の版の
 SDK を用意できるようにする。YOH-080 の前提で、段 1 の子（YOH-080〜YOH-086）がここで止まっている。
@@ -27,7 +28,7 @@ SDK を用意できるようにする。YOH-080 の前提で、段 1 の子（YO
   （`.flutter-sdk/flutter/bin` を PATH の先頭に置く）。入れ方は、Flutter の公式の配布の一覧（`releases_<os>.json`）から
   その版の stable を選び、取って、SHA-256 を照らし、展開する。`.flutter-sdk/` に同じ版がすでにあれば取らない。
   取れないか SHA-256 が合わなければ、理由を書いて 1 で終わる。`.flutter-version` がないときは今のまま（TC-093）
-- ジョブの道具の断り（1 回目: Bash が生の `flutter --version` を権限で断った）は台本が動く前に起きるので、`prepare.sh` は見分けられない。
+- ジョブの道具の断り（Bash が生の `flutter --version` を権限で断った）は台本が動く前に起きるので、`prepare.sh` は見分けられない。
   この種類は、ジョブが `flutter` を直接動かさず `sh scripts/prepare.sh`・`sh scripts/check.sh` を通して使うことで避ける
   （`environment.md` の §2 にこの決まりを書く）。`.flutter-sdk/` の SDK が実行ビットや書き込みの権限で動かないときは、
   その原因を分けた文で書いて 1 で終わる

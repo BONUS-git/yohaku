@@ -88,7 +88,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
   （G-044。`.flutter-sdk/` の SDK を使えば要らない）。
   Xcode 27.3・CocoaPods 1.17.0・JDK 17.0.21.1・Android SDK のコマンドラインの道具 22.0（platform は android-36、
   build-tools は 36.0.0。`$ANDROID_HOME` は未設定）。ネットワークあり。書けるのはワークツリーの中だけ。引数なしの `prepare.sh` の再実行は
-  ジョブの中で確かめられる（今は `app/pubspec.yaml` がないので `flutter` を呼ばず、0 で終わる）。`flutter pub get` の再実行と
+  ジョブの中で確かめられる（今は `app/pubspec.yaml` がないので `flutter` を呼ばず、0 で終わる）。ただし、ジョブの道具が
+  `sh scripts/prepare.sh` を権限で断ることがある（YOH-080 の 2 回目。`retros.md`）。ジョブの中で動くかは YOH-107 が確かめる。`flutter pub get` の再実行と
   `flutter test --no-pub` は、`.flutter-sdk/` の SDK が動くと確かめられるまで（G-044）確かめられない。そのあと YOH-080 で確かめる
 - 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
   `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の
