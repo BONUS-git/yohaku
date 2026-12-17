@@ -36,7 +36,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 - Dart の部品は `pubspec.yaml` の範囲と、コミットする `pubspec.lock` で固定する
 - iOS の部品は `Podfile.lock` を、Android は Gradle wrapper の版（`gradle-wrapper.properties`）と依存の版をコミットして固定する
 - この文書には固定する版の数字を書かない。版の正本は上のファイルで、版を上げるときはそのファイルだけを変える（文書と版が食い違わないため）。
-  「マスターが用意するもの」の表の「主版」は道具の版の大きな線（stable の系列・JDK 17・Xcode の主版）だけを、
+  「マスターが用意するもの」の表の「主版」は道具の版の大きな線（Flutter SDK の 3・JDK 17・Xcode 27・Python 3.9 以上）だけを、
   道具の版の数字で始めて書く。版を問わない道具には数字を書かない。対応する OS の最低の版は主版に書かず、§1 の対応する OS の最低の版の箇条書き（iOS 17・API 26）に置く
 - 部品を足す・版を上げるときは、`security.md` の「部品を足すときの確かめ方」（RK-002）のとおり lock の差分と通信の有無を確かめる
 - OCR のモデル（PP-OCR の検出と日本語の認識。ONNX）のファイルは `app/assets/ocr/` にコミットし、版と SHA-256 を
@@ -168,20 +168,23 @@ M2 以降でクラウドの資源が要りうるのは、Google Calendar API と
 ## マスターが用意するもの
 
 M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用意が要るもの。種類と置く場所だけを書き、アカウントの ID・
-プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。ジョブの行は、ジョブの環境で確かめた値（2026-12-17）。`[assumed]` は CI の行と Python の行だけ。
+プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。ジョブの行は、ジョブの環境で確かめた値（2026-12-17）。
+表の欄には決まった形の値だけを書き、補足は前置きと表の下に書く。`[assumed]` は CI の 2 行と Python の 2 行の値（主版・場所）と、Flutter SDK の主版 `3`。
+版の正本は、Flutter SDK が `app/.flutter-version`、CocoaPods が `app/ios/Podfile.lock`。Android SDK はコマンドラインの道具と platform と build-tools。
+ジョブの Flutter SDK は入っているが動かず、マスターの用意が要る（G-044）。CI の Flutter SDK の用意は G-046。
 「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境。表の場所はジョブか CI だけ。
 手元で用意するものは表の下の箇条書き（`gaps.md` の G-031）。
 
 | 道具 | 主版 | 場所 | 確かめ方 | 待つチケット |
 |---|---|---|---|---|
-| Flutter SDK | stable の系列（正本は `app/.flutter-version`）。ジョブの中では動かない。マスターの用意が要る（G-044） | ジョブ | `flutter --version` | YOH-080 |
-| Flutter SDK | stable の系列（正本は `app/.flutter-version`） `[assumed]` | CI `[assumed]` | `flutter --version` | YOH-080 |
+| Flutter SDK | 3 | ジョブ | `flutter --version` | YOH-080 |
+| Flutter SDK | 3 | CI | `flutter --version` | YOH-080 |
 | Xcode | 27 | ジョブ | `xcodebuild -version` | YOH-080 |
-| CocoaPods | 版を問わない（正本は `app/ios/Podfile.lock`） | ジョブ | `pod --version` | YOH-080 |
-| Android SDK | 版を問わない（コマンドラインの道具と platform と build-tools） | ジョブ | `sdkmanager --version` | YOH-080 |
+| CocoaPods | 版を問わない | ジョブ | `pod --version` | YOH-080 |
+| Android SDK | 版を問わない | ジョブ | `sdkmanager --version` | YOH-080 |
 | JDK 17 | 17 | ジョブ | `java -version` | YOH-080 |
-| Python 3 | 3.9 以上 `[assumed]` | ジョブ `[assumed]` | `python3 --version` | YOH-018 |
-| Python 3 | 3.9 以上 `[assumed]` | CI `[assumed]` | `python3 --version` | YOH-018 |
+| Python 3 | 3.9 以上 | ジョブ | `python3 --version` | YOH-018 |
+| Python 3 | 3.9 以上 | CI | `python3 --version` | YOH-018 |
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 
