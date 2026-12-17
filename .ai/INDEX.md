@@ -189,4 +189,5 @@
 - `.ai/tickets/YOH-104-g048-ios-privacy-manifest.md` — G-048 iOS のプライバシーマニフェストを置く（→ `.ai/security.md` の「ストアの審査の申告」）
 - `.ai/tickets/YOH-105-g048-export-compliance.md` — G-048 暗号の輸出の申告の設定を置く（→ `.ai/security.md` の「ストアの審査の申告」）
 - `.ai/tickets/YOH-106-yoh080-prepare-flutter-sdk.md` — YOH-080 の前提: prepare.sh が Flutter の SDK を決まった版で `.flutter-sdk/` に用意する（G-044・TC-105）
+- `.ai/tickets/YOH-107-g044-confirm-flutter-sdk-in-job.md` — G-044 ジョブの中で `.flutter-sdk/` の Flutter SDK が動くと確かめて行を閉じる（→ `.ai/environment.md` の §2）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`
