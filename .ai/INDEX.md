@@ -180,4 +180,6 @@
 - `.ai/tickets/YOH-096-r054-tc-tickets-before-implementation.md` — R-054 TC 追加のチケットを実装の前に要るものに入れる（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
 - `.ai/tickets/YOH-097-r055-stage1-implementation-order.md` — R-055 段 1 の表の順の間に表の外の変更を入れない（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
 - `.ai/tickets/YOH-098-r056-verify-job-toolchain.md` — R-056 ジョブの環境の道具を確かめて environment.md に書く（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
+- `.ai/tickets/YOH-099-g045-dependency-section-ticket-numbers.md` — G-045 依存の節の前に要るもの以外の行にチケットの番号を書かない（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
+- `.ai/tickets/YOH-100-g047-readiness-verified-m.md` — G-047 準備書に「確かめた M」の行を足す（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`
