@@ -168,7 +168,7 @@
 - `.ai/tickets/YOH-083-stage1-entry-screen.md` — 段 1 手入力の画面（YOH-033 の子）
 - `.ai/tickets/YOH-084-stage1-day-detail.md` — 段 1 日の詳細の一覧と編集・削除・追加（YOH-033 の子）
 - `.ai/tickets/YOH-085-stage1-settings-week-start.md` — 段 1 設定の週の始まり（YOH-033 の子）
-- `.ai/tickets/YOH-086-stage1-device-check.md` — 段 1 を両 OS の実機で確かめる（YOH-033 の子。流れの 1 と 6・NFR-010・TC-086）
+- `.ai/tickets/YOH-086-stage1-device-check.md` — 段 1 を両 OS の実機で確かめる（YOH-033 の子。流れの 1 と 6・NFR-010・OS のバックアップから外す守り・TC-086・TC-099）
 - `.ai/tickets/YOH-087-break-yoh075-yoh033-cycle.md` — YOH-075 の依存の書き方を直し、YOH-033 との依存の輪を解く
 - `.ai/tickets/YOH-089-g041-stage1-split-bookkeeping.md` — G-041 段 1 の子への分けと TC の付け直しの帳簿（K-012。実装はしない）
 - `.ai/tickets/YOH-090-m1-security-review.md` — M1 のセキュリティの見直し（security.md の守りを TC と受け持つチケットに照らす。→ `.ai/reviews/0010-m1-security-review.md`）
