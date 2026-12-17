@@ -16,7 +16,7 @@ TC-032〜TC-041）と、`security.md` の守りの確かめ（`gaps.md` の G-02
 （`security.md` の「端末内の保存」。TC-094・TC-095）と、段 2 の選ぶ部品のキャッシュの写しの守り（TC-096）と、編集の経路と予定に金額を付ける保存の断る条件（`security.md` の「経路ごとの断る条件と流量の上限」。TC-097・TC-098）と、OS のバックアップから外す守りの手の確かめ（TC-099・TC-100）と、ストアの審査の申告（ライセンスの表示・プライバシーマニフェスト・暗号の輸出の申告。`architecture.md` の「ライセンスの表示」・`security.md` の「ストアの審査の申告」。TC-101〜TC-104）の受け入れ確認の行。
 受け持つチケットは段の実装のチケット（段 1 は YOH-033 の子の YOH-080〜YOH-086（`roadmap.md` の「段 1 の子チケット」の表。
 G-024 の (a) は YOH-080）・段 2 は YOH-034・G-024 の (b) は YOH-035・段 3 は YOH-036・段 4 は YOH-037・段 5 は YOH-039。
-TC-087〜TC-089・TC-100 は YOH-035・TC-094 は YOH-081・TC-095 は YOH-084・TC-096 は YOH-034・TC-097 は YOH-084・TC-098 は YOH-037・TC-099 は YOH-086・TC-101 は YOH-103・TC-102 と TC-103 は YOH-104・TC-104 は YOH-105）で、各チケットの「受け持つ TC」の欄にも同じ番号がある。
+TC-087〜TC-089・TC-100 は YOH-035・TC-094 は YOH-081・TC-095 は YOH-084・TC-096 は YOH-034・TC-097 は YOH-084・TC-098 は YOH-037・TC-099 は YOH-086・TC-101 は YOH-103・TC-102 と TC-103 は YOH-104・TC-104 は YOH-105・TC-105 は YOH-106）で、各チケットの「受け持つ TC」の欄にも同じ番号がある。
 
 - 確かめ方は `environment.md` の §2 の単体・結合・端末。確かめる段は、その TC を確かめる `roadmap.md` の段
 - 段 1 の FR-006・FR-032・FR-033・FR-034 のうち、予定の表示は段 3、定期項目の回は段 4 で確かめ、別の行にする（`roadmap.md` の段 1 の注）
@@ -148,6 +148,7 @@ FR の受け入れ確認ではなく、部品を確かめる TC。
 | TC-091 | 自動 | NFR-009 の時間の集計（`app/tool/ocr_samples/timing.py`）が、1 行目を「最初の 1 枚」として中央値と最大から外し、取り込み方ごとの行で最初の 1 枚を最初の行の組にだけ入れ、中央値 3,000 ms を「以内」・3,001 ms を「超えた」（チケットの列が「要」）にする。`ms` が数でない・負・NaN・bool・null・欠け、`source` が `camera`・`picker` 以外、壊れた JSON、0 行を断る。CLI は 4 つの必須の引数から「記録の形」の 9 列をすべて埋め、断る入力で 1 で終わり、超えたときに標準エラーに案内を出す（NFR-009） | — | YOH-019 |
 | TC-092 | 自動 | 層 A の入力（`app/tool/ocr_samples/layer_a.py` が作る `app/test_resources/ocr_layer_a/cases.json`）の点検: レポジトリの `cases.json` が `samples.json` から作り直した結果と 1 バイトも違わない・60 件が `samples.json` と同じ順で id が重ならない・正解の値（合計金額・日付・店名）が行から取れる・値のない 6 件は正解も null・ファイルがない／古い／崩れた入力を断る・個人の情報に見える形を断る・`--check` が 0 と 1 で終わり、一覧が点検に通らないときは書かずに 1 で終わる。レシートの読み取り（TC-001）は確かめない（NFR-014・NFR-015） | — | YOH-077 |
 | TC-093 | 自動 | 依存の置き場の点検（部品の確かめ。FR は確かめない）: `prepare.sh` が `case` より前で `PUB_CACHE` を `$(pwd)/.pub-cache` に向けて export する・`check.sh` が同じ 2 行を持つ・`.gitignore` に `.pub-cache/` がある・両方の台本がホームの下（`$HOME`・`~/`）を指さない・`app/pubspec.yaml` がなければ `.pub-cache/` を作って 0 で終わる・`flutter pub get` が `app/` の中でレポジトリの中の `PUB_CACHE` で動く・flutter がなければ（dart だけあっても）「Flutter SDK がない」の文を出して 0 で終わる。書き込めないホームと、先にホームの下を指した `PUB_CACHE` を与えても、置き場がレポジトリの中になる。ネットワークなし。テストは `scripts/test_prepare_pub_cache.sh`、結果は `test-results/prepare-pub-cache.xml` | — | YOH-075 |
+| TC-105 | 自動 | Flutter SDK の用意の点検（部品の確かめ。FR は確かめない）: `app/.flutter-version` があり PATH の `flutter` が見つからない・ファイルの権限（実行ビット・`bin/cache/` への書き込み）で動かない・出力がない・版が違うとき、`prepare.sh` が原因を分けた文を出し、偽の配布の一覧から版を選んで偽のアーカイブを取り、SHA-256 を照らして `.flutter-sdk/` に展開し、以降はそれを使う・同じ版が `.flutter-sdk/` にあれば取らない・SHA-256 が合わないか取れなければ理由を出して 1 で終わる・`.flutter-version` がなければ今のまま（TC-093）・`.gitignore` に `.flutter-sdk/` がある・台本がホームの下を指さない。偽物は一時領域に作り `file://` で渡す。ネットワークなし。テストは `scripts/test_prepare_flutter_sdk.sh`、結果は `test-results/prepare-flutter-sdk.xml` | — | YOH-106 |
 
 ## OCR の精度の計測
 
