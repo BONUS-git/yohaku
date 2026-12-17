@@ -5,7 +5,7 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 1 件
-- チケット 80/102
+- チケット 80/103
 - TC 0/81
 - FR の TC 38/38
 - gaps のチケットなし 0
@@ -133,6 +133,7 @@
 - YOH-104 G-048 iOS のプライバシーマニフェストを置く（open）
 - YOH-105 G-048 暗号の輸出の申告の設定を置く（open）
 - YOH-107 G-044 ジョブの中で `.flutter-sdk/` の Flutter SDK が動くと確かめて行を閉じる（open）
+- YOH-108 G-050 open のチケットの `担当:` の行の抜けを直す（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-003（M2）アプリ名・ブランドは未決定。M1 の間は仮の名前「余白」で進める
@@ -149,3 +150,4 @@
 - G-040（M1）YOH-019 が作らないで残る NFR-009 の実機の計測。YOH-019 は、時間のログの形・記録の形・集計の道具（`app/tool/ocr_samples/timing.py`）と TC-091 を作った。残りは (a) 計測用のビルド（profile ビルドに `--dart-define=YOHAKU_MEASURE_NFR009=true`）のタイマーとログ（`{"source", "ms"}` を 1 回ごとに 1 行。`app/` と写真の記録の流れ（FR-025・FR-029）ができてから）、(b) 両 OS の実機で、OS ごとにアプリを 1 回起動し、撮影 10 回・画像の選択 10 回を続けて測って 1 つの JSONL にし（起動をまたぐときは起動ごとに `timing.py` を動かす）、`timing.py` で行にして `report.md` の「動作確認」の「NFR-009 の時間」の小節に書く（TC-006）、(c) 3 秒を超えた OS があれば RK-001 の扱いを検討するチケットを切り、番号を記録の行に書く。YOH-074（題に G-040）で作る。M1 の FR（FR-025・FR-029）と NFR-009 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）
 - G-044（M1）ジョブの環境（2026-12-17 に確かめた）で、Flutter SDK（3.50 stable）は入っているが `flutter` が動かない。ラッパーが動かすたびに SDK の `bin/cache/` に書こうとし、ジョブはワークツリーの中にしか書けないので止まる。YOH-080 は Flutter がなければ `check.sh` を失敗させるので、このままでは段 1 を始められない。暫定の扱い: YOH-106 が `scripts/prepare.sh` に、`app/.flutter-version` の版の Flutter SDK をワークツリーの中の `.flutter-sdk/` に用意させる（PATH の `flutter` が見つからない・権限で断られる・出力がない・版が違うときに、原因を分けて書いて入れ、以降はそれを使う）。YOH-106 は YOH-080 の前に要る（`roadmap.md` の「着手の前に済ませるチケット」の表）。閉じ方: ジョブの中で `.flutter-sdk/` の SDK の `flutter --version` が動いたら、`environment.md` の表の版を確かめた値に直し、この行を「決定」にする。動かないときは、マスターがジョブに SDK の `bin/cache/` への書き込みを許す（次の手段）。済むまで `flutter pub get` の再実行と `flutter test --no-pub` はジョブの中で確かめられない（`environment.md` §2）。Xcode 27・CocoaPods 1.17・JDK 17・Android SDK は確かめ済みで用意は要らない
 - G-046（M1）`[外待ち]` レビュー 0011 の R-057（中）。秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす作業（G-025 の (d)）は、秘書の CI の側で、ジョブは `.github/` を変えない。今の CI に Flutter SDK がなく、YOH-080 が `check.sh` に `flutter test --no-pub` を足すと、CI は赤になる（Flutter がなければ黙って飛ばさず失敗する）。ジョブが作るものはなく、チケットは切らない。マスターか秘書が用意するもの: (a) CI のランナーに `.flutter-version` の版の Flutter SDK を入れる、(b) CI の手順で `check.sh` の前に `sh scripts/prepare.sh` を動かす。閉じ方: YOH-080 のあとの CI で `check.sh` が通ったら、`environment.md` の表の CI の行を確かめた値に直し、この行を「決定」にする。G-025 の行は変えない（既にある行の直しは承認を待つ）。M1 の達成の「CI が緑」はこの行が済むまで満たせない
+- G-050（M1）open のチケット 22 枚の 5 行目に `担当:` の行がない（固定コードの点検）。直しはヘッダーに 1 行足すだけで、あとで変えても安い。担当の既定 `[assumed]`: 22 枚はどれもジョブが作るものを含むので、すべてジョブ（マスターの手の確かめだけの作業は、着手のときに子チケットに分けて、その子だけをマスターにする）。YOH-108 で直す
