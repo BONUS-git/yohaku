@@ -5,10 +5,11 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 0
-- チケット 74/93
+- チケット 75/93
 - TC 0/81
 - FR の TC 38/38
 - gaps のチケットなし 0
+- gaps の外待ち 1
 - CI はコンソールで
 - 仕分け 読めない
 
@@ -22,7 +23,7 @@
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
 - [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
-- [x] M1 に向かう `[外待ち]` の gaps の行がない（外の作業が済んだら、印を外してチケットを切るか、行を閉じる）
+- [ ] M1 に向かう `[外待ち]` の gaps の行がない（外の作業が済んだら、印を外してチケットを切るか、行を閉じる）
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [ ] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
@@ -103,6 +104,7 @@
 - YOH-095 R-052 バックアップから外す守りの手の TC を足す
 - YOH-096 R-054 TC 追加の YOH-092〜095 が実装の前に要るものにない
 - YOH-097 R-055 build で実装が始まらず、前提なしの YOH-075 が残る
+- YOH-098 R-056 ジョブの環境の Flutter と Xcode が確かめられていない
 
 ## 未実装（M1 のチケットで done でない）
 - YOH-033 G-025 段 1 エントリ・月表示・手入力を実装する（open）
@@ -123,7 +125,6 @@
 - YOH-085 段 1 設定の週の始まりを作る（open）
 - YOH-086 段 1 を両 OS の実機で確かめる（open）
 - YOH-088 G-039 OCR の読み取りの層 A の flutter test を作る（open）
-- YOH-098 R-056 ジョブの環境の Flutter と Xcode が確かめられていない（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-003（M2）アプリ名・ブランドは未決定。M1 の間は仮の名前「余白」で進める
@@ -138,3 +139,4 @@
 - G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 の最初の子（YOH-080）で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` の引数なしの準備に足す（`prepare.sh` は今、`PUB_CACHE` を `.pub-cache/` に向け、`app/pubspec.yaml` があれば `pub get` を動かす。SDK がなければ文を出して飛ばす（YOH-075）。OCR の画像の道具の `ocr-samples` の準備もある。以下は YOH-080 が足す残り）: `.flutter-version` の Flutter SDK を確かめ、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。あわせて、`app/pubspec.yaml` ができて `pub get` を初めて動かすときに、Flutter や Dart がホームの下に書く設定・利用の統計（`.flutter`・`.dart-tool` など）の置き場を確かめ、止まるものは環境変数でレポジトリの中に向けて `.gitignore` と `environment.md` の §2 に書く `[assumed]`（YOH-075 は `app/pubspec.yaml` がなく Flutter を呼ばないので向けていない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。受け持つチケットは YOH-080（題に G-025。段 1 の YOH-033 の最初の子）で、その受け入れ確認に (a)〜(c) がある。YOH-080 の前に要るものは `roadmap.md` の「着手の前に済ませるチケット」の表がすべて done。モデルのファイルは YOH-034（FR-026）が置き、YOH-080 は行のない `models.sha256` とそれを照らす点検を作る `[assumed]`。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029）で、受け持つ子は `roadmap.md` の「段 1 の子チケット」の表 `[assumed]`
 - G-039（M1）YOH-018 が作らないで残る OCR の計測の 3 つ。(a) 層 A は 2 つ。入力（`app/test_resources/ocr_layer_a/cases.json`）を作る道具 `layer_a.py` とその点検 TC-092 は YOH-077 で済んだ。TC-001（レシートの読み取りの層 A のテスト。`app/test/ocr/` の `flutter test`）は、`app/` と読み取り（FR-026）ができてから（YOH-088）。(b) 60 枚の画像・`lines.json`・フォントのライセンスの表示・`font.sha256` の固定は、Pillow と Noto Sans JP の取得にネットワークが要り、ジョブの中で作れない（描く道具と一覧と点検は YOH-018 で済んだ。置くのは YOH-078）。(c) TC-004・TC-005（両 OS の実機の計測）と `report.md` の「動作確認」の「OCR の精度」の小節は、実機と `app/` が要る（YOH-079）。親は YOH-073（題に G-039）で、(a) は YOH-077 と YOH-088、(b) は YOH-078、(c) は YOH-079 で作る。M1 の FR（FR-026・FR-028）と NFR-014・NFR-015 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）
 - G-040（M1）YOH-019 が作らないで残る NFR-009 の実機の計測。YOH-019 は、時間のログの形・記録の形・集計の道具（`app/tool/ocr_samples/timing.py`）と TC-091 を作った。残りは (a) 計測用のビルド（profile ビルドに `--dart-define=YOHAKU_MEASURE_NFR009=true`）のタイマーとログ（`{"source", "ms"}` を 1 回ごとに 1 行。`app/` と写真の記録の流れ（FR-025・FR-029）ができてから）、(b) 両 OS の実機で、OS ごとにアプリを 1 回起動し、撮影 10 回・画像の選択 10 回を続けて測って 1 つの JSONL にし（起動をまたぐときは起動ごとに `timing.py` を動かす）、`timing.py` で行にして `report.md` の「動作確認」の「NFR-009 の時間」の小節に書く（TC-006）、(c) 3 秒を超えた OS があれば RK-001 の扱いを検討するチケットを切り、番号を記録の行に書く。YOH-074（題に G-040）で作る。M1 の FR（FR-025・FR-029）と NFR-009 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）
+- G-044（M1）`[外待ち]` ジョブの環境（2026-12-17 に確かめた）で、Flutter SDK（3.50 stable）は入っているが `flutter` が動かない。ラッパーが動かすたびに SDK の `bin/cache/` に書こうとし、ジョブはワークツリーの中にしか書けないので止まる。YOH-080 は Flutter がなければ `check.sh` を失敗させるので、このままでは段 1 を始められない。マスターの用意は次のどちらか: (a) ジョブが書ける置き場に `.flutter-version` の版の Flutter SDK を置く、(b) ジョブに SDK の `bin/cache/` への書き込みを許す。ジョブが作るものはなく、済むまで YOH-080 は着手しない（`roadmap.md` の YOH-080 の行の「前に要るもの」）。閉じ方: ジョブの中で `flutter --version` が動いたら、`environment.md` の表の版を確かめた値に直し、この行を「決定」にする。済むまで `flutter pub get` の再実行と `flutter test --no-pub` はジョブの中で確かめられない（`environment.md` §2）。Xcode 27・CocoaPods 1.17・JDK 17・Android SDK は確かめ済みで用意は要らない
