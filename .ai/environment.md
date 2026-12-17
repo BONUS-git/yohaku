@@ -70,14 +70,20 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 ### 準備と動かし方 `[assumed]`
 
-- 準備: `sh scripts/prepare.sh`。ネットワークありで、`.flutter-version` の Flutter SDK があることを確かめ、`flutter pub get` で
-  依存を取り、コミットした OCR のモデルの SHA-256 を照らす（§1）。依存を入れるのはこの台本だけで、モデルは取らない
+- 依存の置き場: `prepare.sh` と `check.sh` は最初に `PUB_CACHE` をレポジトリの中の `.pub-cache/` に向ける。パスは実行時に
+  求め、`.gitignore` に入れる。Flutter と Dart の依存はホームの下に書かない（ジョブの環境はワークツリーの中にしか書けない）。
+  点検は TC-093（`scripts/test_prepare_pub_cache.sh`）
+- 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
+  `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の
+  `dart pub get` では取れない。dart だけあっても Flutter SDK がない扱い）。`app/pubspec.yaml` がないか `flutter` がなければ、
+  分かる文を出して 0 で終わる（SDK がないことを確かめて止めるのは `check.sh` の側）。依存を入れるのはこの台本だけで、モデルは取らない。
+  `.flutter-version` の確認とコミットした OCR のモデルの SHA-256 の照らし合わせ（§1）は YOH-080 で足す
 - OCR の計測の画像を描き直すとき: `sh scripts/prepare.sh ocr-samples`。ネットワークありで、`python3` の確認、`.venv` への
   Pillow、`app/tool/ocr_samples/.fonts/` への Noto Sans JP（`samples.json` の SHA-256 と照らす）を用意する。`check.sh`（テスト）には要らない
 - `check.sh` は `python3` で `app/tool/ocr_samples/run_tests.py` を動かし、結果を JUnit XML で `test-results/` に出す（`.gitignore` に入れる）。
   `python3` がなければ失敗する
-- 確かめ: `sh scripts/check.sh`。ネットワークなしで、文書の点検に加えて `app/` で `flutter test --no-pub` を動かし、
-  コミットした OCR のモデルの SHA-256 を照らす。モデルはレポジトリにあるので、準備をしていない手元や秘書の CI でも照らせる。
+- 確かめ: `sh scripts/check.sh`。同じ `PUB_CACHE`（`.pub-cache/`）を使う。ネットワークなしで、文書の点検に加えて `app/` で `flutter test --no-pub` を動かし、
+  コミットした OCR のモデルの SHA-256 を照らす（この 2 つは YOH-080 で足す）。モデルはレポジトリにあるので、準備をしていない手元や秘書の CI でも照らせる。
   ファイルがないか値が合わなければ失敗する
 - `app/` があるのに Flutter SDK がないときは、`check.sh` を黙って飛ばさず失敗させる（確かめていないのに通ったと読ませないため）
 - 秘書の CI は push のたびに `check.sh` を動かす。CI に Flutter SDK を用意するのは秘書の CI の側（`gaps.md` の G-025）
