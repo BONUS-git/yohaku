@@ -112,10 +112,22 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 - アプリのコードは `app/` に置く [assumed]（Flutter のプロジェクト）。純粋な Dart の部品と OS に触れる部品は、`app/lib/` の中でディレクトリを分ける [assumed]
 - OCR のモデルのファイルは `app/assets/ocr/` にコミットする [assumed]。版と SHA-256 を `app/assets/ocr/models.sha256` に書き、
   準備の台本（`scripts/prepare.sh`）と `scripts/check.sh` がネットワークなしで照らす（`environment.md` の §1）。`models.sha256` に行があるときだけ、ファイルがないか値が合わなければ失敗する。
-  行は YOH-034 がモデルを置くときに足す。それまでは行がなく、照らすものがないので、モデルがなくても `check.sh` は通る [assumed]。モデルのライセンス（Apache-2.0）の表示をアプリに入れる
+  行は YOH-034 がモデルを置くときに足す。それまでは行がなく、照らすものがないので、モデルがなくても `check.sh` は通る [assumed]。モデルのライセンス（Apache-2.0）の表示は、下の「ライセンスの表示」のとおり
 - テストは、単体と結合を `app/test/`、端末での確かめを `app/integration_test/` に置く [assumed]（`environment.md` の §2）
 - OCR の精度の計測の画像を作る道具と `samples.json` は `app/tool/ocr_samples/`、描いた画像とフォントのライセンスの表示は
   `app/test_resources/ocr/` に置く [assumed]（ADR 0005）
+
+## ライセンスの表示
+
+関係する NFR: NFR-001・NFR-004・NFR-007。ADR は作らない: ADR 0004（同梱の部品）から出る設定で、比べる案がない `[assumed]`。
+
+- 設定の画面のいちばん下に「ライセンス」の行を置き、押すと Flutter 標準の `showLicensePage` を開く `[assumed]`
+- Dart の部品のライセンスは Flutter が `LicenseRegistry` に自動で集める
+- 同梱する PP-OCR のモデル（Apache-2.0）と ONNX Runtime（MIT）は Dart の部品ではないので、ライセンスの文を `app/assets/licenses/` に置き、
+  起動のときに `LicenseRegistry.addLicense` で足す。実行時に通信して取らない
+- フォントは同梱しない（端末のものを使う）ので対象外。OCR の計測のためのフォント（`app/test_resources/ocr/`）はアプリに入らない
+- 「ライセンス」の行は FR を持たず、モックにもない。モックは変えず、`design/notes.md` の決まりに沿って実装の中で描く
+- 確かめ: TC-101（YOH-103）。部品を足すときは、同梱するものならライセンスの文も足す（`security.md` の「部品を足すときの確かめ方」）
 
 ## 費用とアカウント（計画）
 
