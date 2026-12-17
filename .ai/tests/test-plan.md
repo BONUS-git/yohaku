@@ -131,6 +131,7 @@ FR の受け入れ確認ではなく、部品を確かめる TC。
 | TC-090 | 自動 | 計測のテストの走らせ方（`app/tool/ocr_samples/run_tests.py`）が、失敗・エラー・skip・期待した失敗・期待しない成功のどれも「通った」と数えず 1 で終わり、JUnit XML に書き、名前に TC の番号がないテストを断る（TC-002・TC-003 を skip にしない。NFR-014） | — | YOH-018 |
 | TC-091 | 自動 | NFR-009 の時間の集計（`app/tool/ocr_samples/timing.py`）が、1 行目を「最初の 1 枚」として中央値と最大から外し、取り込み方ごとの行で最初の 1 枚を最初の行の組にだけ入れ、中央値 3,000 ms を「以内」・3,001 ms を「超えた」（チケットの列が「要」）にする。`ms` が数でない・負・NaN・bool・null・欠け、`source` が `camera`・`picker` 以外、壊れた JSON、0 行を断る。CLI は 4 つの必須の引数から「記録の形」の 9 列をすべて埋め、断る入力で 1 で終わり、超えたときに標準エラーに案内を出す（NFR-009） | — | YOH-019 |
 | TC-092 | 自動 | 層 A の入力（`app/tool/ocr_samples/layer_a.py` が作る `app/test_resources/ocr_layer_a/cases.json`）の点検: レポジトリの `cases.json` が `samples.json` から作り直した結果と 1 バイトも違わない・60 件が `samples.json` と同じ順で id が重ならない・正解の値（合計金額・日付・店名）が行から取れる・値のない 6 件は正解も null・ファイルがない／古い／崩れた入力を断る・個人の情報に見える形を断る・`--check` が 0 と 1 で終わり、一覧が点検に通らないときは書かずに 1 で終わる。レシートの読み取り（TC-001）は確かめない（NFR-014・NFR-015） | — | YOH-077 |
+| TC-093 | 自動 | 依存の置き場の点検（部品の確かめ。FR は確かめない）: `prepare.sh` が `case` より前で `PUB_CACHE` を `$(pwd)/.pub-cache` に向けて export する・`check.sh` が同じ 2 行を持つ・`.gitignore` に `.pub-cache/` がある・両方の台本がホームの下（`$HOME`・`~/`）を指さない・`app/pubspec.yaml` がなければ `.pub-cache/` を作って 0 で終わる・`flutter pub get` が `app/` の中でレポジトリの中の `PUB_CACHE` で動く・flutter がなければ（dart だけあっても）「Flutter SDK がない」の文を出して 0 で終わる。書き込めないホームと、先にホームの下を指した `PUB_CACHE` を与えても、置き場がレポジトリの中になる。ネットワークなし。テストは `scripts/test_prepare_pub_cache.sh`、結果は `test-results/prepare-pub-cache.xml` | — | YOH-075 |
 
 ## OCR の精度の計測
 

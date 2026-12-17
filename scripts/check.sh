@@ -4,6 +4,10 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# prepare.sh と同じ置き場（YOH-075）。flutter test --no-pub は YOH-080 が足す。
+PUB_CACHE="$(pwd)/.pub-cache"
+export PUB_CACHE
+
 test -s .ai/brief.md
 test -s LICENSE
 for f in .ai/*.md .ai/adr/*.md .ai/reviews/*.md .ai/tickets/*.md; do
@@ -30,6 +34,7 @@ sh scripts/test_check_security.sh
 sh scripts/check_security.sh
 sh scripts/test_check_environment.sh
 sh scripts/check_environment.sh
+sh scripts/test_prepare_pub_cache.sh
 command -v python3 >/dev/null 2>&1 || { echo "python3 がない（OCR の計測のテストに要る）" >&2; exit 1; }
 python3 -B app/tool/ocr_samples/run_tests.py
 echo "check: ok"

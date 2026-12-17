@@ -160,7 +160,7 @@
 - `.ai/tickets/YOH-070-r042-review-tickets-in-prereq-table.md` — R-042 このレビューの指摘のチケットを着手の前に済ませるチケットの表に入れる
 - `.ai/tickets/YOH-071-r029-one-ticket-per-merge.md` — R-029 YOH-045 が YOH-053 のマージに相乗りした（→ `.ai/reviews/0009-m1-design-docs-review.md` の「YOH-045 の受け入れ確認」・`.ai/retros.md`）
 - `.ai/tickets/YOH-072-r030-usecase-user-to-f05.md` — G-038 R-030 ユースケース図に利用者から F-05 への線を足す（→ `.ai/diagrams/usecase.md`）
-- `.ai/tickets/YOH-075-prepare-pub-cache-in-worktree.md` — 段 1 の準備: prepare.sh で Flutter の依存の置き場（`PUB_CACHE`）をワークツリーの中の `.pub-cache/` にする（後に続くのは YOH-080）
+- `.ai/tickets/YOH-075-prepare-pub-cache-in-worktree.md` — 段 1 の準備: prepare.sh で Flutter の依存の置き場（`PUB_CACHE`）をワークツリーの中の `.pub-cache/` にする（後に続くのは YOH-080）（TC-093）
 - `.ai/tickets/YOH-076-retros-m1-build-failures.md` — M1 の実装で失敗した変更の振り返りを retros.md に書く（→ `.ai/retros.md`）
 - `.ai/tickets/YOH-080-g025-stage1-skeleton.md` — G-025 段 1 の骨組みと準備・点検（YOH-033 の子。G-024 の (a)・TC-042・TC-043。画面は作らない）
 - `.ai/tickets/YOH-081-stage1-entry-repository.md` — 段 1 エントリの保存（YOH-033 の子。画面は作らない）
