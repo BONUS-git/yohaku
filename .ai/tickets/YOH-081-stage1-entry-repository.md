@@ -11,7 +11,6 @@ M: M1
 ## 依存
 
 - 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-081 の行の「前に要るもの」が done
-- YOH-027（段 1 の TC）が done であること（done）
 - 設計文書: `db.md`・`api.md`・`async.md`・`security.md`（「経路ごとの断る条件と流量の上限」「端末内の保存」）・ADR 0001・ADR 0003・ADR 0004
 
 ## 受け持つ TC
