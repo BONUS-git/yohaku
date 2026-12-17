@@ -116,8 +116,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 理由: `architecture.md` のとおり、M1 の構成要素は端末のアプリ 1 つだけで、サーバー・クラウドの DB・ホスティング・
 ストレージ・定時の処理を持たない（NFR-002・NFR-004・NFR-016・ADR 0004）。データはすべて端末内の SQLite と画像のファイルに
-置き、OCR のモデルはアプリに同梱する（RK-002）。M1 に要るのはストアの開発者の登録と実機の署名だけで、これはアカウントで
-クラウドの資源ではない（`gaps.md` の G-018）。秘書の CI は秘書の側のもので、このレポジトリの資源ではない。
+置き、OCR のモデルはアプリに同梱する（RK-002）。M1 に要るのは実機の署名だけで、ストアの開発者の登録は公開に進むとき（`gaps.md` の G-018。M2）。
+どちらもアカウントで、クラウドの資源ではない。秘書の CI は秘書の側のもので、このレポジトリの資源ではない。
 
 M2 以降でクラウドの資源が要りうるのは、Google Calendar API との直接連携（G-007・M3。API の利用の設定と OAuth の
 クライアント）・クラウドバックアップと端末間の同期（G-009・M3。保存先とその鍵。G-023）・OCR のクラウド補助（G-011・M3）。
@@ -191,6 +191,7 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 - iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
 - Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
 - Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
+- Android のリリース版の署名の鍵（自分で作る。置き場所は §5。公開の準備の確かめで、`deploy/readiness.md` の §1 の「署名」の行） `[assumed]`: 確かめ方は鍵が開発機のレポジトリの外にあること。待つもの: 段 5 の通しの確認
 - OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で `place.py` により `app/test_resources/ocr/` に置かれ、`sh scripts/check.sh` の TC-003 の画像の点検が通る）。待つもの: YOH-078
 
 - ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）
