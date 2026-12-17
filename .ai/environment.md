@@ -73,16 +73,23 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 - 依存の置き場: `prepare.sh` と `check.sh` は最初に `PUB_CACHE` をレポジトリの中の `.pub-cache/` に向ける。パスは実行時に
   求め、`.gitignore` に入れる。Flutter と Dart の依存はホームの下に書かない（ジョブの環境はワークツリーの中にしか書けない）。
   点検は TC-093（`scripts/test_prepare_pub_cache.sh`）
-- ジョブの環境（2026-12-17 に確かめた）: Flutter SDK は 3.50（stable）が入っているが、SDK の `bin/cache/` に書けず動かない。
+- Flutter SDK の用意: `app/.flutter-version` があるとき、`prepare.sh` は PATH の `flutter` を確かめる（見つからない・ファイルの権限
+  （実行ビット・`bin/cache/` への書き込み）で動かない・出力がない・版が違う。原因を分けて書く）。ジョブの道具が生の `flutter` を断る
+  のは台本が動く前で見えないので、ジョブは `flutter` を直接動かさず `sh scripts/prepare.sh`・`sh scripts/check.sh` を通して使う。どれかなら、その版の stable を公式の配布の一覧（`releases_<os>.json`）から選び、取って、
+  SHA-256 を照らし、レポジトリの中の `.flutter-sdk/` に展開する（同じ版がすでにあれば取らない。取れないか値が合わなければ理由を書いて
+  1 で終わる）。以降の `prepare.sh` と `check.sh` は `.flutter-sdk/flutter/bin` を PATH の先頭に置いて使う。`.gitignore` に入れ、
+  ホームの下に書かない `[assumed]`（名前は `.flutter-sdk/`）。点検は TC-105（`scripts/test_prepare_flutter_sdk.sh`）。YOH-106 が作る
+- ジョブの環境（2026-12-17 に確かめた）: ジョブの PATH の Flutter SDK は 3.50（stable）が入っているが、SDK の `bin/cache/` に書けず動かない
+  （G-044。`.flutter-sdk/` の SDK を使えば要らない）。
   Xcode 27.3・CocoaPods 1.17.0・JDK 17.0.21.1・Android SDK のコマンドラインの道具 22.0（platform は android-36、
   build-tools は 36.0.0。`$ANDROID_HOME` は未設定）。ネットワークあり。書けるのはワークツリーの中だけ。引数なしの `prepare.sh` の再実行は
   ジョブの中で確かめられる（今は `app/pubspec.yaml` がないので `flutter` を呼ばず、0 で終わる）。`flutter pub get` の再実行と
-  `flutter test --no-pub` は、`flutter` が動かないので G-044 が済むまで確かめられない。G-044 のあと YOH-080 で確かめる
+  `flutter test --no-pub` は、`.flutter-sdk/` の SDK が動くと確かめられるまで（G-044）確かめられない。そのあと YOH-080 で確かめる
 - 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
   `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の
   `dart pub get` では取れない。dart だけあっても Flutter SDK がない扱い）。`app/pubspec.yaml` がないか `flutter` がなければ、
   分かる文を出して 0 で終わる（SDK がないことを確かめて止めるのは `check.sh` の側）。依存を入れるのはこの台本だけで、モデルは取らない。
-  `.flutter-version` の確認とコミットした OCR のモデルの SHA-256 の照らし合わせ（§1）は YOH-080 で足す
+  コミットした OCR のモデルの SHA-256 の照らし合わせ（§1）は YOH-080 で足す
 - OCR の計測の画像を描き直すとき: `sh scripts/prepare.sh ocr-samples`。ネットワークありで、`python3` の確認、`.venv` への
   Pillow、`app/tool/ocr_samples/.fonts/` への Noto Sans JP（`samples.json` の SHA-256 と照らす）を用意する。`check.sh`（テスト）には要らない
 - `check.sh` は `python3` で `app/tool/ocr_samples/run_tests.py` を動かし、結果を JUnit XML で `test-results/` に出す（`.gitignore` に入れる）。
@@ -171,7 +178,7 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。ジョブの行は、ジョブの環境で確かめた値（2026-12-17）。
 表の欄には決まった形の値だけを書き、補足は前置きと表の下に書く。`[assumed]` は CI の 2 行と Python の 2 行の値（主版・場所）と、Flutter SDK の主版 `3`。
 版の正本は、Flutter SDK が `app/.flutter-version`、CocoaPods が `app/ios/Podfile.lock`。Android SDK はコマンドラインの道具と platform と build-tools。
-ジョブの Flutter SDK は入っているが動かず、マスターの用意が要る（G-044）。CI の Flutter SDK の用意は G-046。
+ジョブの PATH の Flutter SDK は動かないので、`prepare.sh` が `.flutter-sdk/` に版の SDK を用意する（G-044・YOH-106）。CI の Flutter SDK の用意は G-046。
 「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境。表の場所はジョブか CI だけ。
 手元で用意するものは表の下の箇条書き（`gaps.md` の G-031）。
 
