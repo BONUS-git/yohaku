@@ -34,6 +34,8 @@ sh scripts/test_check_security.sh
 sh scripts/check_security.sh
 sh scripts/test_check_environment.sh
 sh scripts/check_environment.sh
+sh scripts/test_check_readiness.sh
+sh scripts/check_readiness.sh
 sh scripts/test_prepare_pub_cache.sh
 command -v python3 >/dev/null 2>&1 || { echo "python3 がない（OCR の計測のテストに要る）" >&2; exit 1; }
 python3 -B app/tool/ocr_samples/run_tests.py

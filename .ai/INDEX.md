@@ -24,6 +24,7 @@
 | 失敗と再発防止 | なし | `.ai/retros.md` |
 | マスターに聞いたこと・決まったこと・リスク・矛盾 | なし | `.ai/open-questions.md`（リスクは「リスクの一覧」、矛盾は「矛盾の一覧」） |
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
+| 公開の準備の状態（ストアの登録・署名・識別子・掲載情報・審査・ビルドの環境。確かめた M） | なし | `.ai/deploy/readiness.md`（§1 の表と §2） |
 | テスト項目（TC）と OCR の精度・NFR-009 の時間の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」、時間は「NFR-009 の時間の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
 | 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0009-ocr-tools-in-python-stdlib.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
@@ -54,7 +55,7 @@
 - `.ai/retros.md` — 失敗の記録（問題・根本原因・気づけなかった理由・再発防止）
 - `.ai/open-questions.md` — 未確定事項・リスク・矛盾
 - `.ai/status.md` — 進捗の写し（秘書が書く）
-- `.ai/deploy/readiness.md` — デプロイの準備書（両 OS で公開できる状態までの手順。公開とデプロイはしない）
+- `.ai/deploy/readiness.md` — デプロイの準備書（確かめた M・準備の項目の表・両 OS で公開できる状態までの手順。公開とデプロイはしない）
 - `.ai/diagrams/roadmap.md` — 図: 開発ロードマップ
 - `.ai/diagrams/usecase.md` — 図: ユースケース（利用者・カメラ・端末のカレンダーと F-01〜F-09）
 - `.ai/diagrams/components.md` — 図: コンポーネント（端末・部品・主な技術・差し替え口）
@@ -183,4 +184,5 @@
 - `.ai/tickets/YOH-099-g045-dependency-section-ticket-numbers.md` — G-045 依存の輪の再発を retros に残す（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
 - `.ai/tickets/YOH-101-g045-ticket-deps-rewrite-and-check.md` — G-045 open のチケットの依存の節を書き分けて点検を足す（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
 - `.ai/tickets/YOH-100-g047-readiness-verified-m.md` — G-047 準備書に「確かめた M」の行を足す（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
+- `.ai/tickets/YOH-102-g048-store-readiness-three-items.md` — G-048 準備書で未確認の 3 行の受け持ちを置く（→ `.ai/deploy/readiness.md`）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`
