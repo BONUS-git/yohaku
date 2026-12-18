@@ -192,4 +192,7 @@
 - `.ai/tickets/YOH-107-g044-confirm-flutter-sdk-in-job.md` — G-044 ジョブの中で `.flutter-sdk/` の Flutter SDK が動くと確かめて行を閉じる（→ `.ai/environment.md` の §2）
 - `.ai/tickets/YOH-108-g050-ticket-assignee-lines.md` — G-050 open のチケットの `担当:` の行の抜けを直して行を閉じる（→ `.ai/triage.md`）
 - `.ai/tickets/YOH-109-retros-failed-changes-1217.md` — 2026-12-17 に失敗した変更（YOH-078・YOH-080 の 2 回）の振り返りを retros.md に書く（→ `.ai/retros.md`）
+- `.ai/tickets/YOH-110-r059-yoh080-wait-oq006.md` — R-059 YOH-080 の前に要るものに OQ-006 を足す（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
+- `.ai/tickets/YOH-111-r060-flutter-version-order.md` — R-060 `.flutter-version` を YOH-107 に移し、YOH-080 との前後を一方にする（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
+- `.ai/tickets/YOH-112-r061-master-task-tickets.md` — R-061 マスターの作業を `担当: マスター` のチケットに分ける（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`
