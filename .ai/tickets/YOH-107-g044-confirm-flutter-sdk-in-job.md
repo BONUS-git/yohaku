@@ -12,7 +12,7 @@ G-044 の閉じ方は「ジョブの中で `.flutter-sdk/` の SDK の `flutter 
 このチケットはそれを受け持つ。
 
 ## 依存
-- 前に要るもの: YOH-106 が done で、`app/.flutter-version` がある（`.flutter-sdk/` の SDK を確かめられる最小の条件）
+- 前に要るもの: YOH-106 が done で、`app/.flutter-version` がある（`.flutter-sdk/` の SDK を確かめられる最小の条件）。OQ-006 の答えが出て、ジョブで `sh scripts/prepare.sh` が動く（`open-questions.md` の OQ-006。要回答）
 - 設計文書: `.ai/gaps.md` の G-044・`.ai/environment.md` の §2「準備と動かし方」と「マスターが用意するもの」
 
 ## 受け持つ TC
