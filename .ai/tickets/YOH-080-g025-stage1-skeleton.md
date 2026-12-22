@@ -12,7 +12,7 @@ TC-042・TC-043 を受け持つ。
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-080 の行の「前に要るもの」が済んでいる（YOH-106 を含む）。OQ-006 の答えが出て、ジョブで `sh scripts/prepare.sh` が動く（`open-questions.md` の OQ-006。要回答）
+- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-080 の行の「前に要るもの」が済んでいる。OQ-006 の答えが出て、ジョブで `sh scripts/prepare.sh` が動く（`open-questions.md` の OQ-006。要回答）
 - 設計文書: `architecture.md`・`security.md`（「部品を足すときの確かめ方」と「権限」を含む）・`environment.md`・
   ADR 0001・ADR 0004・ADR 0007・ADR 0008
 
@@ -22,9 +22,11 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
-- 向き: `scripts/prepare.sh` の依存の置き場（`PUB_CACHE` の `.pub-cache/`）を最初に作るのは YOH-075 で、このチケットは YOH-075 が置いた `.pub-cache/` を前提に、`prepare.sh` にモデルの照らし合わせを足し（`.flutter-version` の版の SDK を `.flutter-sdk/` に用意するのは YOH-106 で、`check.sh` はあれば `.flutter-sdk/flutter/bin` を PATH の先頭に置く）、`pub get` を初めて動かすときの Flutter・Dart の設定と利用の統計の置き場を確かめる（G-025 の (a)）ので、YOH-075 はこのチケットの前に要り、このチケットを待たない
-- `app/` の骨組み（Flutter のプロジェクト・両 OS のマニフェストと Info.plist・entitlements・`.flutter-version`）と、
+- 向き: `scripts/prepare.sh` の依存の置き場（`PUB_CACHE` の `.pub-cache/`）を最初に作るのは YOH-075 で、このチケットは YOH-075 が置いた `.pub-cache/` を前提に、`prepare.sh` にモデルの照らし合わせを足し（`.flutter-version` の版の SDK を `.flutter-sdk/` に用意するのは YOH-106 で、`check.sh` はあれば `.flutter-sdk/flutter/bin` を PATH の先頭に置く。`app/.flutter-version` を置くのは YOH-107 で、このチケットはそれを前提にする）、`pub get` を初めて動かすときの Flutter・Dart の設定と利用の統計の置き場を確かめる（G-025 の (a)）ので、YOH-075 はこのチケットの前に要り、このチケットを待たない
+- `app/` の骨組み（Flutter のプロジェクト・両 OS のマニフェストと Info.plist・entitlements）と、
   アプリのデータのディレクトリを作るコード（`NSURLIsExcludedFromBackupKey` を付ける。ADR 0007・ADR 0008）。画面は作らない
+- `flutter pub get` と `flutter test --no-pub` がジョブの `check.sh` の中で通ることを確かめ、`environment.md` §2 の
+  「そのあと YOH-080 で確かめる」を、確かめた日と結果に書き直す（G-044）
 - G-025 の (a) `scripts/prepare.sh`（モデルの照らし合わせと、`pub get` を初めて動かすときに
   ホームの下へ書く Flutter・Dart の設定と利用の統計の置き場をレポジトリの中に向けること）、(b) `.gitignore` の追加、(c) `scripts/check.sh` に `flutter test --no-pub`・モデルの
   SHA-256 の照らし合わせ・署名の鍵と `key.properties` がないことの点検を足す。(d) は秘書の CI の側の作業で、`.github/` を変えない
@@ -47,4 +49,5 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
   崩した偽のマニフェストと Info.plist では点検が失敗する
 - アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けることが、TC-043 の結合テストで確かめられている
   （ADR 0007・ADR 0008）
-- `sh scripts/check.sh` が通る
+- `.ai/environment.md` §2 に、ジョブの中で `flutter pub get` の再実行と `flutter test --no-pub` が通ったことが、確かめた日と結果とともに書かれている（G-044）
+- `sh scripts/check.sh` が `flutter test --no-pub` を含めて通る

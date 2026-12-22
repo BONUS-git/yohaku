@@ -61,13 +61,14 @@ NFR-001〜NFR-018 は、すべて M1 で守る（`mvp.md` の「非機能要件�
   | 14 | YOH-069（R-041 セキュリティの手の TC。done） | なし（done） |
   | 15 | YOH-075（段 1 の準備。依存の置き場をワークツリーの中に。TC-093。done） | なし（done） |
   | 16 | YOH-098（R-056 ジョブの環境の道具を確かめる。done） | なし（done） |
-  | 17 | YOH-106（YOH-080 の前提。prepare.sh が Flutter の SDK を決まった版で用意する。TC-105） | なし |
+  | 17 | YOH-106（YOH-080 の前提。prepare.sh が Flutter の SDK を決まった版で用意する。TC-105。done） | なし（done） |
+  | 18 | YOH-107（G-044 ジョブの中で .flutter-sdk/ の SDK が動くと確かめ、app/.flutter-version を置く） | YOH-106 が done。OQ-006 の答えが出て、ジョブで `sh scripts/prepare.sh` が動く |
 
   表の下の決まり:
   - (c) 設計のレビュー 0009 の中の指摘（R-031〜R-041）のチケット（YOH-059〜YOH-069）は、YOH-068 だけを表に入れない。
     ほかは段の実装が読む設計文書・TC を直すので表に入れる（段の実装のチケットは、表の行がすべて done であることを前に要る
     とする）。YOH-068（R-040 `deploy/readiness.md`）は段 5 の通しの確認で要るので、前に要るものに入れない（上の
-    `deploy/readiness.md` の項）。表のどの行も前に要るものは「なし」で、輪にならない `[assumed]`
+    `deploy/readiness.md` の項）。表の行の前に要るものは、行 18 のほかは「なし」。行 18 は表の前の行（行 17）の done と OQ-006 の答えだけを前に要り、表の後に出す段 1 の子を待たないので、輪にならない `[assumed]`
   - (a) 段の実装のチケット（YOH-033〜YOH-037・YOH-039）は、画面を作る前に `design/notes.md` とモック
     （`design/mock/a-paper-gray/`）を読む `[assumed]`。YOH-033 の画面は、子の YOH-082〜YOH-085 が作る。それぞれ自分の「依存」でこの (a) を指し、受け持つ画面のモックと
     `notes.md` の行を持つ（YOH-045。G-033）。モックが見せない画面（空の月・許可を断ったときの表示）は、`notes.md` の決まりに
@@ -83,7 +84,13 @@ NFR-001〜NFR-018 は、すべて M1 で守る（`mvp.md` の「非機能要件�
   - (h) YOH-102（G-048 準備書で未確認の 3 行の受け持ちを置く設計の文書のチケット）は done。表の行に入れず、段 1 の実装の前に要るものにも入れない。
     決めた中身は `architecture.md` の「ライセンスの表示」と `security.md` の「ストアの審査の申告」で、作るチケット（YOH-103〜YOH-105）は下の
     「準備書の審査の行を作るチケット」の表。M1 の達成の確認の前に済ませる（NFR-001）。表のどのチケットも、ほかのチケットの前に要るものに入れず、輪にならない [assumed]
-  - (i) YOH-106（`scripts/prepare.sh` が `app/.flutter-version` の版の Flutter SDK を `.flutter-sdk/` に用意する。G-044）は表の行 17 で、前に要るものは「なし」。YOH-080 は YOH-106 の done と、OQ-006 の答えが出てジョブで `sh scripts/prepare.sh` が動くことを前に要るものに持ち（「段 1 の子チケット」の表の YOH-080 の行）、OQ-006 の答えが「許さない」なら、OQ-006 の暫定に書いた変わる箇所（G-044・YOH-107・`environment.md` §2・この表）を直してから YOH-080 を出す。YOH-106 は YOH-080 を待たない（`.flutter-version` はなければ今のまま。TC-093） [assumed]
+  - (i) G-044（Flutter SDK を `.flutter-sdk/` に用意する）の前後 [assumed]:
+    - YOH-106（`scripts/prepare.sh` が `app/.flutter-version` の版の SDK を `.flutter-sdk/` に用意する）は行 17 で done
+    - YOH-107 は行 18 で、前に要るものは YOH-106 の done と OQ-006 の答え
+    - YOH-080 は、表がすべて done になることと OQ-006 の答えを前に要る（「段 1 の子チケット」の表の YOH-080 の行）
+    - YOH-106 と YOH-107 は YOH-080 を待たない。`app/.flutter-version` は YOH-107 が置き、YOH-080 はそれを前提にする
+    - `prepare.sh` は `.flutter-version` がなければ今のまま（TC-093）、あれば `.flutter-sdk/` を用意する（TC-105）
+    - OQ-006 の答えが「許さない」なら、OQ-006 の暫定に書いた変わる箇所（G-044・YOH-107・`environment.md` §2・この表）を直してから YOH-107 と YOH-080 を出す
 
 ### 受け入れ条件
 
@@ -198,7 +205,7 @@ FR-031〜FR-034）を作る。予定の表示（段 3）と定期項目の回（
 
 | 順 | チケット | 作るもの | 前に要るもの |
 |---|---|---|---|
-| 1 | YOH-080 | `app/` の骨組み・アプリのデータのディレクトリ（`NSURLIsExcludedFromBackupKey`）・G-025 の (a)〜(c)・G-024 の (a)。画面は作らない | 「着手の前に済ませるチケット」の表がすべて done（YOH-075・YOH-106 を含む）。OQ-006 の答えが出て、ジョブで `sh scripts/prepare.sh` が動く。答えが「許さない」なら、OQ-006 の暫定に書いた変わる箇所を直してから出す |
+| 1 | YOH-080 | `app/` の骨組み・アプリのデータのディレクトリ（`NSURLIsExcludedFromBackupKey`）・G-025 の (a)〜(c)・G-024 の (a)。画面は作らない | 「着手の前に済ませるチケット」の表がすべて done（YOH-107 を含む）。OQ-006 の答えが出て、ジョブで `sh scripts/prepare.sh` が動く。答えが「許さない」なら、OQ-006 の暫定に書いた変わる箇所を直してから出す |
 | 2 | YOH-081 | エントリの保存（`entries`・`EntryRepository`・入力の確かめ・状態の判定・「手入力で保存する」操作と発生元の分け方）。画面は作らない | YOH-080・YOH-092 が done |
 | 3 | YOH-082 | 月表示と月のサマリー（`index.html`。空の月の既定） | YOH-081 が done |
 | 4 | YOH-083 | 手入力の画面（`entry.html`） | YOH-082 が done |
