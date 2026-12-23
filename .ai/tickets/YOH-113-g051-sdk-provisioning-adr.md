@@ -1,5 +1,5 @@
 # YOH-113 G-051 Flutter SDK の用意の仕方を ADR に書く
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 担当: ジョブ
