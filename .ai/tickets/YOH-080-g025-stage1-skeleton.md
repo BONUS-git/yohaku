@@ -1,5 +1,5 @@
 # YOH-080 G-025 段 1 の骨組みと準備・点検を作る
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
@@ -51,3 +51,8 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
   （ADR 0007・ADR 0008）
 - `.ai/environment.md` §2 に、ジョブの中で `flutter pub get` の再実行と `flutter test --no-pub` が通ったことが、確かめた日と結果とともに書かれている（G-044）
 - `sh scripts/check.sh` が `flutter test --no-pub` を含めて通る
+
+## 取り下げ
+
+取り下げ: 秘書（やり方を変えても 1 回の変更で進まなかった）。済んではいない。同じやり方で作り直さない（AUT-106）。
+開き直すときは、この節を消す。
