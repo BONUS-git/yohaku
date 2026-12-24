@@ -62,7 +62,7 @@ NFR-001〜NFR-018 は、すべて M1 で守る（`mvp.md` の「非機能要件�
   | 15 | YOH-075（段 1 の準備。依存の置き場をワークツリーの中に。TC-093。done） | なし（done） |
   | 16 | YOH-098（R-056 ジョブの環境の道具を確かめる。done） | なし（done） |
   | 17 | YOH-106（YOH-080 の前提。prepare.sh が Flutter の SDK を決まった版で用意する。TC-105。done） | なし（done） |
-  | 18 | YOH-107（G-044 ジョブの中で .flutter-sdk/ の SDK が動くと確かめ、app/.flutter-version を置く） | YOH-106 が done（ジョブが断られたら秘書が動かす: ADR 0010） |
+  | 18 | YOH-123（G-044 OQ-008 の答えに沿って、ジョブの中で .flutter-sdk/ の SDK が動くと確かめ、app/.flutter-version を置く） | YOH-106 が done・OQ-008 の答えが出ている（要回答。ジョブが断られたら秘書が動かす: ADR 0010） |
 
   表の下の決まり:
   - (c) 設計のレビュー 0009 の中の指摘（R-031〜R-041）のチケット（YOH-059〜YOH-069）は、YOH-068 だけを表に入れない。
@@ -86,9 +86,9 @@ NFR-001〜NFR-018 は、すべて M1 で守る（`mvp.md` の「非機能要件�
     「準備書の審査の行を作るチケット」の表。M1 の達成の確認の前に済ませる（NFR-001）。表のどのチケットも、ほかのチケットの前に要るものに入れず、輪にならない [assumed]
   - (i) G-044（Flutter SDK を `.flutter-sdk/` に用意する）の前後 [assumed]:
     - YOH-106（`scripts/prepare.sh` が `app/.flutter-version` の版の SDK を `.flutter-sdk/` に用意する）は行 17 で done
-    - YOH-107 は行 18 で、前に要るものは YOH-106 の done
+    - YOH-123 は行 18 で、前に要るものは YOH-106 の done と OQ-008 の答え
     - YOH-080 は、表がすべて done になることを前に要る（「段 1 の子チケット」の表の YOH-080 の行）
-    - YOH-106 と YOH-107 は YOH-080 を待たない。`app/.flutter-version` は YOH-107 が置き、YOH-080 はそれを前提にする
+    - YOH-106 と YOH-123 は YOH-080 を待たない。`app/.flutter-version` は YOH-123 が置き、YOH-080 はそれを前提にする
     - `prepare.sh` は `.flutter-version` がなければ今のまま（TC-093）、あれば `.flutter-sdk/` を用意する（TC-105）
     - ジョブが `prepare.sh` を動かすことは許されている（OQ-006。決定・ADR 0010）。断られたら秘書が動かす
 
@@ -205,7 +205,7 @@ FR-031〜FR-034）を作る。予定の表示（段 3）と定期項目の回（
 
 | 順 | チケット | 作るもの | 前に要るもの |
 |---|---|---|---|
-| 1 | YOH-080 | `app/` の骨組み・アプリのデータのディレクトリ（`NSURLIsExcludedFromBackupKey`）・G-025 の (a)〜(c)・G-024 の (a)。画面は作らない | 「着手の前に済ませるチケット」の表がすべて done（YOH-107 を含む）。ジョブが `sh scripts/prepare.sh` を断られても止めず、秘書が動かす（ADR 0010） |
+| 1 | YOH-080 | `app/` の骨組み・アプリのデータのディレクトリ（`NSURLIsExcludedFromBackupKey`）・G-025 の (a)〜(c)・G-024 の (a)。画面は作らない | 「着手の前に済ませるチケット」の表がすべて done（YOH-123 を含む）。ジョブが `sh scripts/prepare.sh` を断られても止めず、秘書が動かす（ADR 0010） |
 | 2 | YOH-081 | エントリの保存（`entries`・`EntryRepository`・入力の確かめ・状態の判定・「手入力で保存する」操作と発生元の分け方）。画面は作らない | YOH-080・YOH-092 が done |
 | 3 | YOH-082 | 月表示と月のサマリー（`index.html`。空の月の既定） | YOH-081 が done |
 | 4 | YOH-083 | 手入力の画面（`entry.html`） | YOH-082 が done |

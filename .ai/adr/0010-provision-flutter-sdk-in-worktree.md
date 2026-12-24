@@ -19,7 +19,7 @@
 
 SDK は、`scripts/prepare.sh` がワークツリーの中の `.flutter-sdk/` に用意する。
 
-- `prepare.sh` は、`app/.flutter-version`（`X.Y.Z` の 1 行。3 系の stable。置くのは YOH-107）の版の Flutter を、次の順で使える状態にする
+- `prepare.sh` は、`app/.flutter-version`（`X.Y.Z` の 1 行。3 系の stable。置くのは YOH-123）の版の Flutter を、次の順で使える状態にする
   1. `.flutter-sdk/` に同じ版（`.flutter-sdk/VERSION` が `.flutter-version` と同じ）があれば、それを使う
   2. なければ、PATH の flutter がその版で使えるなら、それをそのまま使う。取らず、SHA-256 も照らさない
   3. 使えなければ、公式の配布の一覧から版を選んで取り、SHA-256 を照らし、`.flutter-sdk/` に展開して、版を `.flutter-sdk/VERSION` に書く
@@ -49,6 +49,6 @@ SDK は、`scripts/prepare.sh` がワークツリーの中の `.flutter-sdk/` �
 ## 影響
 
 - ジョブが `prepare.sh` を動かす。断られたときは秘書がワークツリーで動かす（DLG-22）。置き場（`.flutter-sdk/`）と台本は、どちらでも同じ
-- ジョブの中で動くことの確かめは YOH-107（G-044）
+- ジョブの中で動くことの確かめは YOH-123（G-044）
 
 `environment.md`（§2・ジョブの環境・マスターが用意するもの）・`open-questions.md` の OQ-006・`gaps.md` の G-044・G-051・G-052 が、この状態を書く。
