@@ -200,4 +200,6 @@
 - `.ai/tickets/YOH-112-r061-master-task-tickets.md` — R-061 マスターの作業を `担当: マスター` のチケットに分ける（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
 - `.ai/tickets/YOH-113-g051-sdk-provisioning-adr.md` — G-051 Flutter SDK の用意の仕方を ADR に書く（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
 - `.ai/tickets/YOH-115-r064-reopen-yoh078.md` — R-064 取り下げた YOH-078 の状態と依存を成果物に合わせる（→ `.ai/reviews/0014-phase-evaluation-2026-12-24.md`）
+- `.ai/tickets/YOH-116-g052-close-prepare-permission.md` — G-052 ジョブで prepare.sh を許すかの答えを反映して行を閉じる（done）
+- `.ai/tickets/YOH-117-g053-requirements-m1-four.md` — G-053 M1 の要件 4 件を受ける FR とテスト項目を起こす
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`
