@@ -31,6 +31,7 @@ ID_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 NOTICE_NAME = "README.md"
+MAX_BYTES = 5 * 1024 * 1024  # [assumed]
 LICENSE_MARK = "SIL Open Font License"  # render.py の NOTICE にある語
 LICENSE_URL = "https://openfontlicense.org/"
 EXPECTED = {"total": 60, "receipt": 48, "screenshot": 12, "receipt_group": 4, "screenshot_group": 6, "nulls": 6}
@@ -233,9 +234,32 @@ def validate(doc, image_dir=None, lines_path=None):
     return errors
 
 
+def _check_files(doc, image_dir):
+    """置き場のファイルの種類: 決まった名前だけ・通常のファイルだけ（シンボリックリンクなし）・1 ファイル 5 MB まで [assumed]。"""
+    errors = []
+    samples = doc.get("samples") if isinstance(doc, dict) else None
+    want = {"lines.json", NOTICE_NAME}
+    if isinstance(samples, list):
+        want |= {s["id"] + ".png" for s in samples if isinstance(s, dict) and isinstance(s.get("id"), str)}
+    try:
+        names = sorted(os.listdir(image_dir))
+    except OSError:
+        return errors
+    for name in names:
+        path = os.path.join(image_dir, name)
+        if name not in want:
+            errors.append("余計なファイル: %s" % name)
+        elif os.path.islink(path) or not os.path.isfile(path):
+            errors.append("通常のファイルでない: %s" % name)
+        elif os.path.getsize(path) > MAX_BYTES:
+            errors.append("5 MB を超える: %s" % name)
+    return errors
+
+
 def check_image_set(doc, image_dir):
     """描いた画像があるときに要るもの: lines.json・ライセンスの表示・固定したフォントの sha256。"""
     errors = []
+    errors.extend(_check_files(doc, image_dir))
     if not os.path.isfile(os.path.join(image_dir, "lines.json")):
         errors.append("lines.json がない")
     notice = os.path.join(image_dir, NOTICE_NAME)

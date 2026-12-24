@@ -1,7 +1,8 @@
-"""マスターが描いた出力を点検してから `app/test_resources/ocr/` に置き、font.sha256 を固定する。標準ライブラリだけ。
+"""マスターが秘書に渡す前に、描いた出力を手元で点検する（`--dest` の一時のディレクトリに写し、`--samples` のファイル（既定はレポジトリの samples.json）の font.sha256 を書き換える。点検には一時のコピーを指す）。標準ライブラリだけ。
+`app/test_resources/ocr/` に置くのは秘書の `copy`（YOH-124）で、このスクリプトではない。
 
 使い方:
-  python3 app/tool/ocr_samples/place.py <出力のディレクトリ> --font-sha256 <hex> [--samples P] [--dest D]
+  python3 app/tool/ocr_samples/place.py <出力のディレクトリ> --font-sha256 <hex> --dest D [--samples P]
 
 断る条件（1 で終わり、何も書かない）: sha256 の形・余計なファイル・足りないファイル・シンボリックリンクや
 通常でないもの・1 ファイル 5 MB 超 [assumed]・validate.py の点検の誤り。
@@ -20,7 +21,7 @@ sys.path.insert(0, HERE)
 import validate  # noqa: E402
 
 ROOT = validate.ROOT
-MAX_BYTES = 5 * 1024 * 1024  # [assumed]
+MAX_BYTES = validate.MAX_BYTES
 SHA_LINE_RE = re.compile(r'("sha256"\s*:\s*)(?:null|"[^"]*")')
 
 
@@ -74,7 +75,7 @@ def main(argv=None):
     ap.add_argument("src")
     ap.add_argument("--font-sha256", required=True)
     ap.add_argument("--samples", default=validate.SAMPLES_PATH)
-    ap.add_argument("--dest", default=validate.IMAGE_DIR)
+    ap.add_argument("--dest", required=True)
     args = ap.parse_args(argv)
 
     sha = args.font_sha256.strip().lower()
