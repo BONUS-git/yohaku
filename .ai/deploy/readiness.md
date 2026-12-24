@@ -25,7 +25,7 @@ ADR 0004 [assumed]）。この文書は計画で、ジョブはデプロイ・�
 | OCR のモデルを同梱し、実行時に取らない。版と SHA-256 が一致する（RK-002） | M1 の確かめ | 秘書が決めた | ADR 0004・YOH-034・YOH-080（`app/assets/ocr/models.sha256`） |
 | 使う部品のライセンスの表示（OCR のモデルは Apache-2.0）がアプリに入っている | M1 の確かめ | 秘書が決めた | `architecture.md` の「ライセンスの表示」・TC-101・YOH-103 |
 | ジョブの Xcode・CocoaPods・Android SDK・JDK 17 | ビルドの環境 | 用意済み | `environment.md` の「マスターが用意するもの」（2026-12-17 に確かめた） |
-| ジョブの Flutter SDK | ビルドの環境 | 秘書が決めた | G-044・YOH-106 |
+| ジョブの Flutter SDK | ビルドの環境 | マスターの用意が要る | G-044・YOH-106・OQ-008（ジョブの PATH から Homebrew の Flutter を外す。YOH-123 で確かめたら「用意済み」にする） |
 | CI の Flutter SDK | ビルドの環境 | マスターの用意が要る | G-046 |
 | ツールの版の固定（Flutter は `app/.flutter-version`、CocoaPods は `app/ios/Podfile.lock`） | ビルドの環境 | 秘書が決めた | `environment.md` §1 |
 | 配布用のビルドを作る macOS の開発機 | ビルドの環境 | マスターの用意が要る | `environment.md` §1・§4 |
