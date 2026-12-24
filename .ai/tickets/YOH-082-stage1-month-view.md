@@ -11,7 +11,7 @@ M: M1
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-082 の行の「前に要るもの」が done
+- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-082 の行の「前に要るもの」が done・OQ-008 の答えが出ている（`open-questions.md`。ジョブの環境で Flutter SDK が動く）
 - `roadmap.md` の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 - モック `design/mock/a-paper-gray/index.html`（月表示と月のサマリー。`.ai/features.md` の「画面との対応」）
 - `design/notes.md` の「守ること」「デザインの決まり」「配色」「文字」「余白」「レスポンシブの方針」

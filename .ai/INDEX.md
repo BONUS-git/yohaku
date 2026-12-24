@@ -206,4 +206,5 @@
 - `.ai/tickets/YOH-119-g053-req020-no-heavy-integration.md` — G-053 REQ-020 重い連携に手を広げない（done）
 - `.ai/tickets/YOH-120-g053-req022-no-extra-features.md` — G-053 REQ-022 シンプルさを損なう機能は追加しない（done）
 - `.ai/tickets/YOH-121-g053-req091-amount-required.md` — G-053 REQ-091 金額が読めない場合も保存できる（作らない）（done）
+- `.ai/tickets/YOH-122-oq-flutter-sdk-job-env.md` — 段 1 の前提: ジョブの環境で Flutter SDK が動かないことを要回答にする（→ `.ai/open-questions.md` の OQ-008）（done）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`

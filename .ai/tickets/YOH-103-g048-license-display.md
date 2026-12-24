@@ -11,7 +11,7 @@ ONNX Runtime（MIT）のライセンスの文を作る。YOH-102 が決めた中
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「準備書の審査の行を作るチケット」の表の、YOH-103 の行の「前に要るもの」が done
+- 前に要るもの: `roadmap.md` の「準備書の審査の行を作るチケット」の表の、YOH-103 の行の「前に要るもの」が done・OQ-008 の答えが出ている（`open-questions.md`。ジョブの環境で Flutter SDK が動く）
 - `roadmap.md` の「着手の前に済ませるチケット」の表の下の (a)（`design/notes.md` を読む）。「ライセンス」の行はモックにないので、
   `notes.md` の決まりに沿って実装の中で描く（`features.md` の画面の表の下の注）
 - 設計文書: `architecture.md` の「ライセンスの表示」・`security.md` の「部品を足すときの確かめ方」

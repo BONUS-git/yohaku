@@ -92,6 +92,7 @@ ADR なし（暫定のとおり）。
 | 番号 | 状態 | 問い（答えたら、状態を「決定」にして答えを書く） |
 |---|---|---|
 | OQ-007 | 要回答 | 有料にする機能と、機種変更での移し方 |
+| OQ-008 | 要回答 | ジョブの環境で Flutter SDK が動かない（G-044・ADR 0010） |
 
 ### OQ-007 — 有料にする機能と、機種変更での移し方
 
@@ -104,3 +105,34 @@ ADR なし（暫定のとおり）。
 
 - 聞く理由: お金（違ったときのやり直し: 大）
 - 止まる要件: REQ-131・REQ-148・REQ-147・REQ-150（ほかの要件は進める）
+
+### OQ-008 — ジョブの環境で Flutter SDK が動かない
+
+- 止める M: M1
+
+`app/.flutter-version` の版の Flutter を、ジョブの環境でどう使えるようにするかを決めてください。M1 の Flutter の実装のチケットは、ジョブの環境で Flutter SDK が動かず進みません。
+
+事実:
+- YOH-080 は、`scripts/prepare.sh` の Flutter の準備で失敗し、取り下げになった
+- YOH-107 は、2 回、2 つのやり方で直しても通らず、取り下げになった（1 本目は `prepare.sh` を PATH の flutter を使わない形に直し `.flutter-version` を合わせた。2 本目は台本を変えず `.flutter-version` を別のパッチの版にした）。残るブランチは `feature/yoh-107-g044-confirm-flutter-sdk-in-job` と `feature/yoh-107-g044-confirm-flutter-sdk-in-job-f…`
+- 失敗の出力には、`.flutter-sdk/` ではなく Homebrew の Flutter の道が出ていた
+- ADR 0010 の決定の 2 は、`.flutter-sdk/` に同じ版がないとき、PATH の flutter が同じ版で使えればそれを使う。`prepare.sh` の `sdk_problem` は、版を比べる前に PATH の flutter で `--version` を動かす
+- `retros.md` のとおり、ジョブの道具は生の `flutter --version` や `sh scripts/prepare.sh` を断ることがある
+
+推測（失敗の記録が手元になく、どれかは絞れない）:
+- (a) 上の `--version` の呼び出しか決定の 2 の道で Homebrew の SDK が動き、ワークツリーの外の `bin/cache/` に書こうとして落ちた
+- (b) ジョブの環境の変数や Homebrew の shim のせいで、`.flutter-sdk/` の flutter を動かしても Homebrew の SDK が使われた
+- (c) もとからあった `.flutter-sdk/` が、Homebrew の SDK を指していた
+- (d) どちらのブランチも、ジョブの道具が `prepare.sh` と点検（`flutter_sdk_in_worktree.sh`）を断り、ジョブの中で一度も確かめられなかった（両ブランチの記録）。直しが効かなかったのではなく、確かめられなかった可能性がある。2 本目のブランチは原因を ADR 0010 の決定の 2（`prepare.sh` の PATH の flutter を使う段）とみて、その段を消して `FLUTTER_ROOT` を決める直し方（ADR 0011・0013 の提案）を出していた
+
+選択肢:
+1. ジョブの環境の PATH から Homebrew の Flutter を外す。`.flutter-sdk/` がない新しいワークツリーでは、`prepare.sh` は PATH の各ディレクトリから `flutter` を探すので、Homebrew の道が見つからなくなり、台本が `.flutter-sdk/` に入れる段に進む。台本と ADR 0010 は変えずに済む見込み（推奨）。なお、PATH で `.flutter-sdk/flutter/bin` を先にするだけでは、`.flutter-sdk/` がないうちは飛ばされ、その先の Homebrew の flutter が見つかるので、推測 (a) の道は残る
+2. マスターが決まった版の Flutter をジョブの環境に入れ、ジョブがその SDK の `bin/cache/` に書けるようにする。版を上げるたびに入れ直す
+3. `prepare.sh` から PATH の flutter を使う段（決定の 2）を消し、`.flutter-sdk/` の SDK だけを使う（ADR 0010 を置き換え、TC-105 を直す）。環境は変えずに済むが、ジョブの道具が `prepare.sh` と点検を動かせることは別に要る（推測 (d)）
+4. ジョブでは Flutter を動かさない。`prepare.sh` と `check.sh` は秘書がジョブの外で動かし、結果を渡す。1 回のジョブの中では確かめが閉じない
+
+- 聞く理由: ジョブの環境の PATH と入れる道具、ジョブの道具の許可は、ジョブにも秘書の変更にも変えられない（OQ-006 と同じ種類）。選択肢 3 の台本の直しだけなら技術の判断だが、(d) の許可はマスターにしか決められないので、まとめて聞く
+- 暫定: 置かない。答えが出るまで、下のチケットは出さない
+- 答えで変わる箇所: ADR 0010（3・4 なら置き換え）・`scripts/prepare.sh` と TC-105（3 なら）・`environment.md` の §2 と「マスターが用意するもの」・G-044・`roadmap.md` の「段 1 の子チケット」の表
+- 影響の範囲（答えを待つチケット）: YOH-081・YOH-082・YOH-083・YOH-084・YOH-085・YOH-088・YOH-103（どれも `flutter test` を動かす TC を受け持つ。YOH-104・YOH-105 は flutter のコマンドを使わない）
+- 答えのあとに開き直すチケット: YOH-080・YOH-107（どちらも取り下げ）
