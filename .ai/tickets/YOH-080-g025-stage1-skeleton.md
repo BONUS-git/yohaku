@@ -22,7 +22,7 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
-- 向き: `scripts/prepare.sh` の依存の置き場（`PUB_CACHE` の `.pub-cache/`）を最初に作るのは YOH-075 で、このチケットは YOH-075 が置いた `.pub-cache/` を前提に、`prepare.sh` にモデルの照らし合わせを足し（`.flutter-version` の版の SDK を `.flutter-sdk/` に用意するのは YOH-106 で、`check.sh` はあれば `.flutter-sdk/flutter/bin` を PATH の先頭に置く。`app/.flutter-version` を置くのは YOH-107 で、このチケットはそれを前提にする）、`pub get` を初めて動かすときの Flutter・Dart の設定と利用の統計の置き場を確かめる（G-025 の (a)）ので、YOH-075 はこのチケットの前に要り、このチケットを待たない
+- 向き: `scripts/prepare.sh` の依存の置き場（`PUB_CACHE` の `.pub-cache/`）を最初に作るのは YOH-075 で、このチケットは YOH-075 が置いた `.pub-cache/` を前提に、`prepare.sh` にモデルの照らし合わせを足し（`.flutter-version` の版の SDK を `.flutter-sdk/` に用意するのは YOH-106 で、`check.sh` はあれば `.flutter-sdk/flutter/bin` を PATH の先頭に置く。`app/.flutter-version` を置くのは YOH-123 で、このチケットはそれを前提にする）、`pub get` を初めて動かすときの Flutter・Dart の設定と利用の統計の置き場を確かめる（G-025 の (a)）ので、YOH-075 はこのチケットの前に要り、このチケットを待たない
 - `app/` の骨組み（Flutter のプロジェクト・両 OS のマニフェストと Info.plist・entitlements）と、
   アプリのデータのディレクトリを作るコード（`NSURLIsExcludedFromBackupKey` を付ける。ADR 0007・ADR 0008）。画面は作らない
 - `flutter pub get` と `flutter test --no-pub` がジョブの `check.sh` の中で通ることを確かめ、`environment.md` §2 の
