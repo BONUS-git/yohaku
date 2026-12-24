@@ -1,12 +1,11 @@
 # YOH-117 G-053 M1 の要件 4 件を受ける FR とテスト項目を起こす
-状態: open
+状態: done
 M: M1
 種類: 設計の文書
 担当: ジョブ
 
 ## 目的
-REQ-003・REQ-020・REQ-022・REQ-091 は、`requirements.md` にも `test-plan.md` にも REQ の番号がなく、どの FR・TC にも受けられていない。
-仕様と受け入れ条件（`.ai/allocation.md` のその行）に合わせて、受ける FR・NFR とテスト項目を REQ の番号つきで起こし、受け持つチケットを切る。
+REQ-003・REQ-020・REQ-022・REQ-091 を、仕様と受け入れ条件（`.ai/allocation.md` のその行）に合わせて、受ける FR・NFR とテスト項目に REQ の番号つきで置き、受け持つチケットを切る。
 
 ## 依存
 - 前に要るもの: なし
@@ -17,10 +16,11 @@ REQ-003・REQ-020・REQ-022・REQ-091 は、`requirements.md` にも `test-plan.
 | 要件 | 子のチケット | 受ける FR |
 |---|---|---|
 | REQ-003 | YOH-118 | FR-011 |
-| REQ-020 | YOH-119 | FR-017・FR-021 |
+| REQ-020 | YOH-119 | FR-017・FR-021・NFR-004 |
 | REQ-022 | YOH-120 | FR-008 |
 | REQ-091 | YOH-121 | FR-002・FR-028・FR-038 |
 
+- YOH-117 は親。状態は子（YOH-118〜YOH-121）がすべて done で done
 - 新しい FR の番号は置かない。M1 は FR-001〜FR-038 だけを作る（`.ai/allocation.md` の REQ-022 の仕様）ので、既にある FR の `要件` の列で受ける
 - 変えない: `.ai/mvp.md`・`.ai/allocation.md` の中身
 
