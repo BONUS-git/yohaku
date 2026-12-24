@@ -1,5 +1,5 @@
 # YOH-107 G-044 ジョブの中で `.flutter-sdk/` の Flutter SDK が動くと確かめて行を閉じる
-状態: open
+状態: done
 M: M1
 種類: 持ち越しの整理
 担当: ジョブ
@@ -44,3 +44,8 @@ G-044 の閉じ方は「ジョブの中で `.flutter-sdk/` の SDK の `flutter 
 - `.ai/gaps.md` の G-044 の行が「決定」で、理由に `残りはない` がある
 - `app/.flutter-version` があり、版が `.flutter-sdk/VERSION` と表の主版に合う
 - `sh scripts/check.sh` が通る
+
+## 取り下げ
+
+取り下げ: 秘書（やり方を変えても 1 回の変更で進まなかった）。済んではいない。同じやり方で作り直さない（AUT-106）。
+開き直すときは、この節を消す。
