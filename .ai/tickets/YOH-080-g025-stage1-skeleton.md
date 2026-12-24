@@ -12,7 +12,7 @@ TC-042・TC-043 を受け持つ。
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-080 の行の「前に要るもの」が済んでいる。OQ-006 の答えが出る（ジョブが `sh scripts/prepare.sh` を断られても止めず、秘書が動かす: ADR 0010。`open-questions.md` の OQ-006。要回答）
+- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-080 の行の「前に要るもの」が済んでいる。ジョブが `sh scripts/prepare.sh` を断られても止めず、秘書が動かす（ADR 0010）
 - 設計文書: `architecture.md`・`security.md`（「部品を足すときの確かめ方」と「権限」を含む）・`environment.md`・
   ADR 0001・ADR 0004・ADR 0007・ADR 0008
 

@@ -3,7 +3,7 @@
 M1 を作って確かめる環境の計画。開発環境のスタック・検証環境・IaC の設計・しないこと・秘密の値と設定と、
 マスターが用意するもの（最後の節。秘書が読み取ってマスターにチケットを出す）を書く。
 前提は ADR 0004（Flutter と端末内の部品。サーバーを持たない）・ADR 0005（OCR の精度は作った画像を実機で計測する）・
-ADR 0007（端末内のデータの暗号化は OS に任せる）・ADR 0008（OS のバックアップから外す）・ADR 0010（Flutter SDK は準備の台本がワークツリーの中に用意する。提案）と、`architecture.md`・
+ADR 0007（端末内のデータの暗号化は OS に任せる）・ADR 0008（OS のバックアップから外す）・ADR 0010（Flutter SDK は準備の台本がワークツリーの中に用意する）と、`architecture.md`・
 `security.md`・`tests/test-plan.md`。この文書は計画で、ここに書いた準備の台本と点検は段 1（`app/` を作る段）で形にする
 （`gaps.md` の G-025）。
 
@@ -89,7 +89,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
   Xcode 27.3・CocoaPods 1.17.0・JDK 17.0.21.1・Android SDK のコマンドラインの道具 22.0（platform は android-36、
   build-tools は 36.0.0。`$ANDROID_HOME` は未設定）。ネットワークあり。書けるのはワークツリーの中だけ。引数なしの `prepare.sh` の再実行は
   ジョブの中で確かめられる（今は `app/pubspec.yaml` がないので `flutter` を呼ばず、0 で終わる）。ただし、ジョブの道具が
-  `sh scripts/prepare.sh` を権限で断ることがある（YOH-080 の 2 回目・YOH-107。`retros.md`）。断られてもジョブは止めず、断られた命令に頼らない部分を進めて変更の説明に書き、秘書がワークツリーで `prepare.sh` を動かす（ADR 0010。DLG-22 は秘書の運用の決まり）。ジョブの中で動くかは YOH-107 が確かめる。動くことはマスターの答え（`open-questions.md` の OQ-006。要回答）を待ち、YOH-107 と YOH-080 はそれを前に要るものに持つ（`roadmap.md` の「着手の前に済ませるチケット」の表の行 18 と、「段 1 の子チケット」の表の YOH-080 の行）。`app/.flutter-version` は YOH-107 が置き、YOH-080 はそれを前提にする。`flutter pub get` の再実行と
+  `sh scripts/prepare.sh` を権限で断ることがある（YOH-080 の 2 回目・YOH-107。`retros.md`）。断られてもジョブは止めず、断られた命令に頼らない部分を進めて変更の説明に書き、秘書がワークツリーで `prepare.sh` を動かす（ADR 0010。DLG-22 は秘書の運用の決まり）。ジョブの中で動くかは YOH-107 が確かめる。ジョブが `prepare.sh` を動かすことは許されている（`open-questions.md` の OQ-006。決定・ADR 0010）。`app/.flutter-version` は YOH-107 が置き、YOH-080 はそれを前提にする。`flutter pub get` の再実行と
   `flutter test --no-pub` は、`.flutter-sdk/` の SDK が動くと確かめられるまで（G-044）確かめられない。そのあと YOH-080 で確かめる
 - 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
   `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の

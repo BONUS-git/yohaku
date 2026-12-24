@@ -12,7 +12,7 @@ G-044 の閉じ方は「ジョブの中で `.flutter-sdk/` の SDK の `flutter 
 このチケットはそれを受け持つ。`app/.flutter-version` もこのチケットが置く。
 
 ## 依存
-- 前に要るもの: YOH-106 が done。OQ-006 の答えが出る（`open-questions.md` の OQ-006。要回答）。ジョブが `sh scripts/prepare.sh` を断られても止めず、秘書が動かす（ADR 0010）。`roadmap.md` の「着手の前に済ませるチケット」の表の行 18
+- 前に要るもの: YOH-106 が done。ジョブが `sh scripts/prepare.sh` を断られても止めず、秘書が動かす（ADR 0010）。`roadmap.md` の「着手の前に済ませるチケット」の表の行 18
 - 設計文書: `.ai/gaps.md` の G-044・`.ai/environment.md` の §2「準備と動かし方」と「マスターが用意するもの」
 
 ## 受け持つ TC
@@ -35,8 +35,7 @@ G-044 の閉じ方は「ジョブの中で `.flutter-sdk/` の SDK の `flutter 
   `prepare.sh` に頼らない部分を進め、断られた命令を変更の説明に書く。秘書がワークツリーで `prepare.sh` を動かし、
   `flutter --version` の確かめは `sh scripts/check.sh` を通して行う。確かめられなければ done にしない
 - 動かないとき（`.flutter-sdk/` の SDK が権限などで動かない）: このチケットは done にしない。分かった原因を G-044 の理由に書く。
-  マスターに聞く論点は、ジョブで `sh scripts/prepare.sh` を許すか（SDK を取るネットワークと `bin/cache/` への書き込みを含む）で、
-  `.ai/open-questions.md` の OQ-006（要回答。`- 止める M: M1`）にすでにある。新しく立てず、答えを待つ
+  ジョブで `sh scripts/prepare.sh` を動かすことは許されている（OQ-006。決定）。新しい要回答は立てない [assumed]
 - 変えないもの: `scripts/prepare.sh` の作り（YOH-106 の範囲）・`app/` の中身（`.flutter-version` のほか）・CI の Flutter SDK（別の gaps の行）・`.ai/roadmap.md`・`.ai/mvp.md`
 
 ## 受け入れ確認
