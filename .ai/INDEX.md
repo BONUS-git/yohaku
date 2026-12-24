@@ -10,6 +10,7 @@
 | 何を作るか（FR・NFR） | なし | `.ai/requirements.md` の「機能要件」「非機能要件」 |
 | 構想の見出しと FR の対応 | なし | `.ai/brief-map.md` |
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
+| 要件ごとの向かう M・仕様・受け入れ条件・前提 | なし | `.ai/allocation.md` |
 | システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/components.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
 | 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/er.md`・`.ai/diagrams/occurrence-states.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
 | 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | `.ai/diagrams/capture-sequence.md`・`.ai/diagrams/occurrence-states.md` | `.ai/async.md` |
