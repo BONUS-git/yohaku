@@ -21,7 +21,7 @@ YOH-073 の子。レシートの読み取り（FR-026）を確かめる TC-001 �
   `--check` で、ファイルがない・中身が一覧と合わない・個人の情報に見える形がある（`validate.scan_personal_info`）ときに 1 で終わる。
   一覧が `validate.validate` に通らないときは、何も書かずに 1 で終わる
 - `app/tool/ocr_samples/tests/test_tc092_layer_a.py`: TC-092。`run_tests.py` が拾い、`scripts/check.sh` から動く
-- 置き場 `app/test_resources/ocr_layer_a/` は `[assumed]`。`app/test_resources/ocr/` は YOH-078 の画像の置き場で、
+- 置き場 `app/test_resources/ocr_layer_a/` は `[assumed]`。`app/test_resources/ocr/` は YOH-124 の画像の置き場で、
   画像の点検がほかのファイルを断りうるため、別にした
 - 変えない: YOH-018 の道具・一覧・集計の仕様（`lines.py`・`normalize.py`・`validate.py`・`samples.json`）、`scripts/check.sh`
 

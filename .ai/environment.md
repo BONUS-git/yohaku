@@ -206,7 +206,7 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 - Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
 - Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
 - Android のリリース版の署名の鍵（自分で作る。置き場所は §5。公開の準備の確かめで、`deploy/readiness.md` の §1 の「署名」の行） `[assumed]`: 確かめ方は鍵が開発機のレポジトリの外にあること。待つもの: 段 5 の通しの確認
-- OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で `place.py` により `app/test_resources/ocr/` に置かれ、`sh scripts/check.sh` の TC-003 の画像の点検が通る）。待つもの: YOH-114・YOH-078
+- OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で `place.py` により `app/test_resources/ocr/` に置かれ、`sh scripts/check.sh` の TC-003 の画像の点検が通る）。待つもの: YOH-114・YOH-124
 
 - ジョブの PATH から Homebrew の Flutter を外す（OQ-008。ジョブの環境の側。ジョブが動く環境の設定で、マスターが行う） `[assumed]`: 確かめ方は `.flutter-sdk/` がないワークツリーで `command -v flutter` が何も出さないこと。待つもの: YOH-123
 - ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）
