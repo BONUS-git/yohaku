@@ -25,7 +25,7 @@ TC-032・TC-033・TC-034・TC-035・TC-036・TC-037・TC-038・TC-039・TC-040�
 
 ## 範囲
 
-- 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは `tests/test-plan.md` の「部品の受け入れ確認」の表のとおり（YOH-018・YOH-088・YOH-079・YOH-019・YOH-074。YOH-073 は YOH-077・YOH-088・YOH-078・YOH-079 の親）
+- 既存の TC-001〜TC-006 は OCR の部品の TC で、受け持ちは `tests/test-plan.md` の「部品の受け入れ確認」の表のとおり（YOH-018・YOH-088・YOH-079・YOH-019・YOH-074。YOH-073 は YOH-077・YOH-088・YOH-114・YOH-124・YOH-079 の親）
 - 撮る・写真から複数枚を選ぶ・スクリーンショットを選ぶ取り込み、`TextRecognizer` の ONNX Runtime の実装、読み取りの
   ドメインの関数、確認カード、まとめての取り込み、画像の保存と掃除と自動削除
 - OCR のモデルのファイルを `app/assets/ocr/` に置き、行を `models.sha256` に足す `[assumed]`（行のない `models.sha256` と、それを

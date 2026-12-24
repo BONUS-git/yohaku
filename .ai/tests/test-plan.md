@@ -232,7 +232,7 @@ PP-OCR のモデルを ONNX Runtime Mobile で両 OS とも同じに動かす。
   `build_lines` が作る（決まった文言はここにだけ置く）。`render.py` が `app/test_resources/ocr/` に PNG と、描いた行の
   `lines.json` を書く（描き直し方は `app/tool/ocr_samples/README.md`）。描いた PNG とフォントのライセンスの表示は
   コミットするので、計測にフォントの取得もネットワークも要らない。マスターが描いた出力は秘書に渡し、`place.py` が点検して
-`app/test_resources/ocr/` に置き `font.sha256` を固定する。置いてコミットするのは G-039（YOH-078）で、
+`app/test_resources/ocr/` に置き `font.sha256` を固定する。置いてコミットするのは G-039（YOH-124）で、
   それまで TC-003 の画像の点検は、画像がないので動かない（一覧と描く行の点検は動く）
 - 層 B のアプリは、`app/test_resources/ocr/` の画像を integration_test の資産として端末に入れる。端末の写真には入れない [assumed]
 

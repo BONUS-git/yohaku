@@ -103,11 +103,11 @@
 - `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く（→ `.ai/db.md`・`.ai/async.md`・`.ai/api.md`・ADR 0006）
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
 - `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測の道具・一覧・集計を作る（TC-002・TC-003・TC-090）
-- `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る親（子は YOH-077・YOH-088・YOH-114・YOH-078・YOH-079）
+- `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る親（子は YOH-077・YOH-088・YOH-114・YOH-124・YOH-079）
 - `.ai/tickets/YOH-077-g039-ocr-reader-layer-a-test.md` — OCR の層 A の入力と、その点検を作る（TC-092）
 - `.ai/tickets/YOH-088-g039-ocr-reader-layer-a-flutter-test.md` — OCR の読み取りの層 A の flutter test を作る（TC-001）
 - `.ai/tickets/YOH-114-g039-render-ocr-sample-images.md` — OCR の計測の画像 60 枚を開発機で描いて渡す（担当: マスター）
-- `.ai/tickets/YOH-078-g039-ocr-sample-images.md` — OCR の計測の画像 60 枚を置く
+- `.ai/tickets/YOH-078-g039-ocr-sample-images.md` — OCR の計測の画像 60 枚を置く（取り下げ。後継は YOH-124）
 - `.ai/tickets/YOH-079-g039-ocr-device-measurement.md` — OCR の精度を両 OS の実機で測る（TC-004・TC-005）
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — NFR-009 の時間のログの形・記録の形・集計を作る（TC-091）
 - `.ai/tickets/YOH-074-g040-nfr-009-device-timing.md` — G-040 撮影から確認カードまでの時間を実機で測る（TC-006・NFR-009）
@@ -208,4 +208,5 @@
 - `.ai/tickets/YOH-121-g053-req091-amount-required.md` — G-053 REQ-091 金額が読めない場合も保存できる（作らない）（done）
 - `.ai/tickets/YOH-122-oq-flutter-sdk-job-env.md` — 段 1 の前提: ジョブの環境で Flutter SDK が動かないことを要回答にする（→ `.ai/open-questions.md` の OQ-008）（done）
 - `.ai/tickets/YOH-123-g044-confirm-flutter-sdk-after-oq008.md` — G-044 OQ-008 の答えに沿って、ジョブの中で Flutter SDK が動くと確かめて行を閉じる（→ `.ai/environment.md` の §2・`.ai/open-questions.md` の OQ-008）
+- `.ai/tickets/YOH-124-g039-place-ocr-sample-images.md` — G-039 OCR の計測の画像 60 枚を、渡された出力から置く（取り下げた YOH-078 の後継）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`
