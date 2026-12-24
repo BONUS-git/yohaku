@@ -179,6 +179,25 @@ class Samples(unittest.TestCase):
             _write(tmp, validate.NOTICE_NAME, "# 画像\n")
             self.assertTrue(_has(validate.check_image_set(doc, tmp), "ライセンス"))
 
+    def test_TC_003_image_set_refuses_extra_symlink_and_oversize_files(self):
+        doc = _load()
+        doc["font"]["sha256"] = "0" * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            _write_set(tmp, doc)
+            self.assertEqual(validate.check_image_set(doc, tmp), [])
+            _write(tmp, ".DS_Store", "x")
+            self.assertTrue(_has(validate.check_image_set(doc, tmp), "余計なファイル"))
+            os.remove(os.path.join(tmp, ".DS_Store"))
+            first = os.path.join(tmp, doc["samples"][0]["id"] + ".png")
+            with open(first, "ab") as fh:
+                fh.write(b"\0" * (validate.MAX_BYTES + 1))
+            self.assertTrue(_has(validate.check_image_set(doc, tmp), "5 MB"))
+            os.remove(first)
+            target = os.path.join(tmp, "target")
+            _write(tmp, "target", "x")
+            os.symlink(target, first)
+            self.assertTrue(_has(validate.check_image_set(doc, tmp), "通常のファイルでない"))
+
     def test_TC_003_notice_is_scanned(self):
         doc = _load()
         doc["font"]["sha256"] = "0" * 64

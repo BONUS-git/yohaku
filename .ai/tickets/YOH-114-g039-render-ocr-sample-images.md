@@ -20,8 +20,11 @@ M: M1
 - マスターがするもの（`[assumed]`）:
   1. 開発機で `sh scripts/prepare.sh ocr-samples` を動かす。Pillow と Noto Sans JP を取得し、フォントの sha256 が表示される
   2. `app/tool/ocr_samples/render.py` を動かして描く（手順は `app/tool/ocr_samples/README.md`）
-  3. 出力のディレクトリ（`<id>.png` 60 枚・`lines.json`・`README.md`・フォントのライセンスの表示）と、表示された sha256 を秘書に渡す
-     （レポジトリには直接置かない。コミットは秘書が行う）
+  3. 出力のディレクトリ（レポジトリの外で、秘書が `copy` で写せる場所。`<id>.png` 60 枚・`lines.json`・`README.md`・
+     フォントのライセンスの表示）と、表示された sha256 を秘書に渡す（レポジトリには直接置かない。コミットは秘書が行う）。
+     渡す前に、`samples.json` を一時のディレクトリへ写し（`cp app/tool/ocr_samples/samples.json <一時>/samples.json`）、
+     `python3 app/tool/ocr_samples/place.py <出力> --font-sha256 <hex> --dest <一時>/ocr --samples <一時>/samples.json` で点検してよい
+     （`place.py` は `--samples` のファイルを書き換えるので、レポジトリの `samples.json` は変わらない）
   4. できた画像に、実在の店・人・団体の名と個人の情報がないことを確かめる
 - ジョブが作るもの: なし（置いて点検するのは YOH-124）
 - 変えない: YOH-018 の道具・一覧・集計の仕様
