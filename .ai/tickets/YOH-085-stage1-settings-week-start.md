@@ -11,7 +11,7 @@ M: M1
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「段 1 の子チケット」の表の、YOH-085 の行の「前に要るもの」が done
+- 前に要るもの: YOH-119・YOH-120 が done・`roadmap.md` の「段 1 の子チケット」の表の、YOH-085 の行の「前に要るもの」が done
 - `roadmap.md` の「着手の前に済ませるチケット」の表の下の (a)（画面を作る前に `design/notes.md` とモック `design/mock/a-paper-gray/` を読む）
 - モック `design/mock/a-paper-gray/settings.html`（設定。段 1 は週の始まり（FR-032）の部分）
 - `design/notes.md` の「守ること」「デザインの決まり」「配色」「文字」「余白」
@@ -19,13 +19,15 @@ M: M1
 
 ## 受け持つ TC
 
-TC-024（`.ai/tests/test-plan.md`）
+TC-024・TC-107・TC-108（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
 - `settings` の `week_start`（なければ日曜から。`monday` で月曜から）の保存と読み出し、設定の画面の選択、月表示への反映
+- 設定の画面とタブに外部のサービスとつなぐ設定や入口を置かない（REQ-020。TC-107）
+- 画面と設定の項目は FR にあるものだけにする（REQ-022。TC-108）
 
 ## 受け入れ確認
 
-- TC-024 が `sh scripts/check.sh` から自動で動いて通る
+- TC-024・TC-107・TC-108 が `sh scripts/check.sh` から自動で動いて通る
 - `sh scripts/check.sh` が通る
