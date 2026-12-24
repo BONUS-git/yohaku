@@ -12,7 +12,7 @@ YOH-073 の子。TC-001 を受け持つ。
 
 ## 依存
 
-- 前に要るもの: `roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表の、YOH-088 の行の「前に要るもの」が done
+- 前に要るもの: `roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表の、YOH-088 の行の「前に要るもの」が done・OQ-008 の答えが出ている（`open-questions.md`。ジョブの環境で Flutter SDK が動く）
 - `roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (e)（着手の前に範囲の画面と機能を数え、2 つ以上なら先に子に分ける）
 - `app/`（Flutter のプロジェクト）とレシートの読み取り（FR-026。`architecture.md`）
 - `environment.md`（`scripts/check.sh` から `flutter test` を動かす準備）
