@@ -15,7 +15,7 @@
 | 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/er.md`・`.ai/diagrams/occurrence-states.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
 | 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | `.ai/diagrams/capture-sequence.md`・`.ai/diagrams/occurrence-states.md` | `.ai/async.md` |
 | アプリの中の層の境目・差し替え口・操作の一覧 | `.ai/diagrams/capture-sequence.md` | `.ai/api.md` |
-| 守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり | なし | `.ai/security.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md` |
+| 守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり | なし | `.ai/security.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0011-require-password-for-backup.md` |
 | 利用者と外の登場人物（カメラ・端末のカレンダー）から見た M1 の使い方（ユースケース） | `.ai/diagrams/usecase.md` | `.ai/features.md`・`.ai/requirements.md` の「機能要件」 |
 | 機能の一覧と優先順位（F-NN と受け持つ FR・M1 の段ごとの機能） | `.ai/diagrams/roadmap.md` | `.ai/features.md` |
 | M1 の実装の順番（段・依存・受け入れ条件。段 1 の子 7 枚の順も） | `.ai/diagrams/roadmap.md` | `.ai/roadmap.md` の「M1 — MVP」の「実装の段」と、段 1 の「段 1 の子チケット」の表 |
@@ -27,7 +27,7 @@
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
 | 公開の準備の状態（ストアの登録・署名・識別子・掲載情報・審査・ビルドの環境。確かめた M） | なし | `.ai/deploy/readiness.md`（§1 の表と §2）・`.ai/architecture.md`（「ライセンスの表示」）・`.ai/security.md`（「ストアの審査の申告」） |
 | テスト項目（TC）と OCR の精度・NFR-009 の時間の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」、時間は「NFR-009 の時間の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
-| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0009-ocr-tools-in-python-stdlib.md`・`.ai/adr/0010-provision-flutter-sdk-in-worktree.md` |
+| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0009-ocr-tools-in-python-stdlib.md`・`.ai/adr/0010-provision-flutter-sdk-in-worktree.md`・`.ai/adr/0011-require-password-for-backup.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
 | M1 の設計の文書と図を互いに照らしたレビュー（指摘とチケット） | なし | `.ai/reviews/0009-m1-design-docs-review.md` |
@@ -74,6 +74,7 @@
 - `.ai/adr/0008-exclude-data-from-os-backup.md` — 端末のデータを OS のバックアップから外す
 - `.ai/adr/0009-ocr-tools-in-python-stdlib.md` — OCR の計測の道具と層 A を Python で書く
 - `.ai/adr/0010-provision-flutter-sdk-in-worktree.md` — Flutter SDK は準備の台本がワークツリーの中に用意する（採用）
+- `.ai/adr/0011-require-password-for-backup.md` — バックアップの書き出しはパスワードを必須にする
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
 - `.ai/design/mock/index.html` — モック: 案 A「灰の地」の入口と 4 色の役目
