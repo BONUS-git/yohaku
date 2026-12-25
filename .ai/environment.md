@@ -116,13 +116,13 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 |---|---|---|---|
 | 層 A の読み取り（自動・TC-001。G-039・YOH-088） | テストは `app/test/ocr/` | `check.sh` の `flutter test` に含める。OCR を通さず、サンプルの値から作った文字の行（`app/test_resources/ocr_layer_a/cases.json`。`layer_a.py` が作り、点検は TC-092・YOH-077）を読み取りに渡す | `check.sh` を動かすたび（CI では push のたび） |
 | 層 A の集計と一覧と走らせ方（自動・TC-002・TC-003・TC-090・TC-092） | テストは `app/tool/ocr_samples/tests/`。サンプルの一覧は `app/tool/ocr_samples/samples.json`（ADR 0009） | `check.sh` の `python3` が `run_tests.py` を動かし（`layer_a.py` の点検・TC-092 も同じ `run_tests.py`）、JUnit XML を `test-results/ocr-samples.xml` に出す | `check.sh` を動かすたび（CI では push のたび） |
-| 層 B（手・TC-004・TC-005。G-039・YOH-079） | 計測は `app/integration_test/ocr_accuracy_test.dart`。画像は `app/test_resources/ocr/`（integration_test の資産として端末に入れる） | 両 OS の実機を機内モードにして `flutter test integration_test/ocr_accuracy_test.dart` を実機に向けて動かす。結果は画面とログに JSONL で出し、`app/tool/ocr_samples/metrics.py <samples.json> <結果の JSONL> --date --os --device --model --commit`（5 つとも必須）で「記録の形」の行にして、人が `report.md` に写す | M1 の動作確認のときと、モデル・前処理・読み取りの規則・サンプルのどれかを変えた変更の中 |
+| 層 B（手・TC-004・TC-005。G-039。道具は YOH-079、実機の計測は YOH-151） | 計測は `app/integration_test/ocr_accuracy_test.dart`。画像は `app/test_resources/ocr/`（integration_test の資産として端末に入れる） | 両 OS の実機を機内モードにして `flutter test integration_test/ocr_accuracy_test.dart` を実機に向けて動かす。結果は画面とログに JSONL で出し、`app/tool/ocr_samples/metrics.py <samples.json> <結果の JSONL> --date --os --device --model --commit`（5 つとも必須）で「記録の形」の行にして、人が `report.md` に写す | M1 の動作確認のときと、モデル・前処理・読み取りの規則・サンプルのどれかを変えた変更の中 |
 | 外のサンプルの集計（自動・TC-114。M2・FR-043） | 道具は `app/tool/ocr_samples/external.py`、テストは `app/tool/ocr_samples/tests/` | `check.sh` の `python3` が `run_tests.py` で動かす。偽の一覧と画像を一時ディレクトリに作って確かめ、本物のサンプルは使わない。本物を渡す手順は G-016 のとおり後から決める（`api.md` の「外のサンプルの道具」） | `check.sh` を動かすたび（CI では push のたび） |
 
 - 画像を作る道具（`app/tool/ocr_samples/`）は開発機で動かし、描いた画像をコミットする。計測にネットワークもフォントの取得も要らない
 - NFR-009 の時間: 集計（`app/tool/ocr_samples/timing.py`・TC-091）は `check.sh` の `python3` が `run_tests.py` で動かす（YOH-019）。
   実機の計測（TC-006）は、計測用のビルド（profile ビルドに `--dart-define=YOHAKU_MEASURE_NFR009=true`）が出す JSONL を
-  `timing.py` で行にして `report.md` に写す。G-040・YOH-074 で行う
+  `timing.py` で行にして `report.md` に写す。G-040 で行う（計測のビルドは YOH-074、実機の計測は YOH-152）
 
 ## §3 IaC の設計
 
@@ -204,9 +204,9 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 
-- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
-- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
-- Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-079・YOH-074
+- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
+- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
+- Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
 - Android のリリース版の署名の鍵（自分で作る。置き場所は §5。公開の準備の確かめで、`deploy/readiness.md` の §1 の「署名」の行） `[assumed]`: 確かめ方は鍵が開発機のレポジトリの外にあること。待つもの: 段 5 の通しの確認
 - OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で 62 個のファイルが `app/test_resources/ocr/` に写され、`sh scripts/check.sh` の TC-003 の画像の点検が通る。`place.py` は渡す前の手元の点検に使う）。待つもの: YOH-114・YOH-124
 

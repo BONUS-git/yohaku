@@ -104,14 +104,16 @@
 - `.ai/tickets/YOH-016-design-docs-for-m1-frs.md` — R-011 M1 の FR を受け持つ db・async・api を書く（→ `.ai/db.md`・`.ai/async.md`・`.ai/api.md`・ADR 0006）
 - `.ai/tickets/YOH-017-reconcile-deferred-conflicts.md` — R-012 先送りした食い違いのそろえ直し
 - `.ai/tickets/YOH-018-ocr-measurement-harness.md` — OCR の精度の計測の道具・一覧・集計を作る（TC-002・TC-003・TC-090）
-- `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る親（子は YOH-077・YOH-088・YOH-114・YOH-124・YOH-079）
+- `.ai/tickets/YOH-073-g039-ocr-reader-images-device.md` — OCR の読み取りの確かめと画像と実機の計測を作る親（子は YOH-077・YOH-088・YOH-114・YOH-124・YOH-079・YOH-151）
 - `.ai/tickets/YOH-077-g039-ocr-reader-layer-a-test.md` — OCR の層 A の入力と、その点検を作る（TC-092）
 - `.ai/tickets/YOH-088-g039-ocr-reader-layer-a-flutter-test.md` — OCR の読み取りの層 A の flutter test を作る（TC-001）
 - `.ai/tickets/YOH-114-g039-render-ocr-sample-images.md` — OCR の計測の画像 60 枚を開発機で描いて渡す（担当: マスター）
 - `.ai/tickets/YOH-078-g039-ocr-sample-images.md` — OCR の計測の画像 60 枚を置く（取り下げ。後継は YOH-124）
-- `.ai/tickets/YOH-079-g039-ocr-device-measurement.md` — OCR の精度を両 OS の実機で測る（TC-004・TC-005）
+- `.ai/tickets/YOH-079-g039-ocr-device-measurement.md` — OCR の精度の計測の integration_test と手順を作る（YOH-073 の子）
+- `.ai/tickets/YOH-151-g039-ocr-accuracy-device-run.md` — OCR の精度と時間を両 OS の実機で測って記録する（担当: マスター。TC-004・TC-005）
 - `.ai/tickets/YOH-019-nfr-009-timing.md` — NFR-009 の時間のログの形・記録の形・集計を作る（TC-091）
-- `.ai/tickets/YOH-074-g040-nfr-009-device-timing.md` — G-040 撮影から確認カードまでの時間を実機で測る（TC-006・NFR-009）
+- `.ai/tickets/YOH-074-g040-nfr-009-device-timing.md` — G-040 撮影から確認カードまでの時間の計測用のビルドと手順を作る（NFR-009）
+- `.ai/tickets/YOH-152-g040-nfr-009-device-run.md` — G-040 撮影から確認カードまでの時間を両 OS の実機で測って記録する（担当: マスター。TC-006・NFR-009）
 - `.ai/tickets/YOH-020-features.md` — 機能一覧と優先順位を書く（→ `.ai/features.md`。K-003・G-014）
 - `.ai/tickets/YOH-021-security.md` — セキュリティ設計を書く（→ `.ai/security.md`・ADR 0007・ADR 0008。K-004）
 - `.ai/tickets/YOH-022-environment.md` — 開発・検証環境の構築計画を書く（→ `.ai/environment.md`。K-005・G-020）
@@ -190,7 +192,9 @@
 - `.ai/tickets/YOH-100-g047-readiness-verified-m.md` — G-047 準備書に「確かめた M」の行を足す（→ `.ai/reviews/0011-phase-evaluation-2026-12-17.md`）
 - `.ai/tickets/YOH-102-g048-store-readiness-three-items.md` — G-048 準備書で未確認の 3 行の受け持ちを置く（→ `.ai/deploy/readiness.md`）
 - `.ai/tickets/YOH-103-g048-license-display.md` — G-048 使う部品のライセンスの表示を作る（→ `.ai/architecture.md` の「ライセンスの表示」）
-- `.ai/tickets/YOH-104-g048-ios-privacy-manifest.md` — G-048 iOS のプライバシーマニフェストを置く（→ `.ai/security.md` の「ストアの審査の申告」）
+- `.ai/tickets/YOH-104-g048-ios-privacy-manifest.md` — G-048 iOS のプライバシーマニフェストを置く（→ `.ai/security.md` の「ストアの審査の申告」。TC-102）
+- `.ai/tickets/YOH-153-tc103-privacy-report-master.md` — TC-103 Xcode の Privacy Report を見て記録する（担当: マスター。YOH-104 の子）
+- `.ai/tickets/YOH-154-tc110-same-day-publication-master.md` — TC-110 両 OS を同じ日に公開して記録する（担当: マスター。YOH-128 の子）
 - `.ai/tickets/YOH-105-g048-export-compliance.md` — G-048 暗号の輸出の申告の設定を置く（→ `.ai/security.md` の「ストアの審査の申告」）
 - `.ai/tickets/YOH-106-yoh080-prepare-flutter-sdk.md` — YOH-080 の前提: prepare.sh が Flutter の SDK を決まった版で `.flutter-sdk/` に用意する（G-044・TC-105）
 - `.ai/tickets/YOH-107-g044-confirm-flutter-sdk-in-job.md` — G-044 ジョブの中で `.flutter-sdk/` の Flutter SDK が動くと確かめて行を閉じる（→ `.ai/environment.md` の §2）
@@ -198,7 +202,7 @@
 - `.ai/tickets/YOH-109-retros-failed-changes-1217.md` — 2026-12-17 に失敗した変更（YOH-078・YOH-080 の 2 回）の振り返りを retros.md に書く（→ `.ai/retros.md`）
 - `.ai/tickets/YOH-110-r059-yoh080-wait-oq006.md` — R-059 YOH-080 の前に要るものに OQ-006 を足す（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
 - `.ai/tickets/YOH-111-r060-flutter-version-order.md` — R-060 `.flutter-version` を YOH-107 に移し、YOH-080 との前後を一方にする（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
-- `.ai/tickets/YOH-112-r061-master-task-tickets.md` — R-061 マスターの作業を `担当: マスター` のチケットに分ける（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
+- `.ai/tickets/YOH-112-r061-master-task-tickets.md` — R-061 マスターの作業を `担当: マスター` のチケットに分ける（YOH-151〜YOH-154。→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
 - `.ai/tickets/YOH-113-g051-sdk-provisioning-adr.md` — G-051 Flutter SDK の用意の仕方を ADR に書く（→ `.ai/reviews/0012-phase-evaluation-2026-12-18.md`）
 - `.ai/tickets/YOH-115-r064-reopen-yoh078.md` — R-064 取り下げた YOH-078 の状態と依存を成果物に合わせる（→ `.ai/reviews/0014-phase-evaluation-2026-12-24.md`）
 - `.ai/tickets/YOH-116-g052-close-prepare-permission.md` — G-052 ジョブで prepare.sh を許すかの答えを反映して行を閉じる（done）
@@ -213,7 +217,7 @@
 - `.ai/tickets/YOH-125-r066-hold-m2-until-m1-built.md` — R-066 M1 が未実装のまま今の M が M2 に進んだ（→ `.ai/reviews/0015-phase-evaluation-2026-12-25.md`）
 - `.ai/tickets/YOH-126-r067-m2-frs-roadmap-tcs.md` — R-067 M2 の FR がなく、範囲・TC・図が空（→ `.ai/reviews/0015-phase-evaluation-2026-12-25.md`）
 - `.ai/tickets/YOH-127-m2-roadmap-fr-line.md` — M2 の FR の一覧を roadmap に固定の書き方で置く（→ `.ai/roadmap.md`・`.ai/requirements.md` の FR-039〜FR-043・`.ai/tests/test-plan.md` の TC-109〜TC-115）
-- `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC-109〜TC-115 を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表）
+- `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC-109〜TC-115 のうち TC-110 を除く 6 件を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表）
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
