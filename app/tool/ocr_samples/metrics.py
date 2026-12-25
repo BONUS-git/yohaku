@@ -201,6 +201,11 @@ def _main(argv):
         print("metrics: " + str(e), file=sys.stderr)
         return 1
     meta = {k: getattr(args, k) for k in ("date", "os", "device", "model", "commit")}
+    return write_record(agg, meta)
+
+
+def write_record(agg, meta):
+    """「記録の形」の行を標準出力に出す。結果にない id・一覧にない id があれば標準エラーに出し、1 を返す。"""
     print("| " + " | ".join(format_rows(agg, meta)) + " |")
     for name, v in agg["by_condition"].items():
         print("| " + " | ".join(format_rows(v, meta, name)) + " |")
