@@ -222,7 +222,7 @@
 - `.ai/tickets/YOH-126-r067-m2-frs-roadmap-tcs.md` — R-067 M2 の FR がなく、範囲・TC・図が空（→ `.ai/reviews/0015-phase-evaluation-2026-12-25.md`）
 - `.ai/tickets/YOH-127-m2-roadmap-fr-line.md` — M2 の FR の一覧を roadmap に固定の書き方で置く（→ `.ai/roadmap.md`・`.ai/requirements.md` の FR-039〜FR-043・`.ai/tests/test-plan.md` の TC-109〜TC-115）
 - `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC のうちアプリを使わない TC-113・TC-114 を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表・`app/tool/ocr_samples/external.py`）
-- `.ai/tickets/YOH-155-g061-m2-app-tcs.md` — G-061 M2 のアプリと公開の準備の TC（TC-109・TC-111・TC-112・TC-115）を作る（→ `.ai/roadmap.md` の受け持つ TC の表）
+- `.ai/tickets/YOH-155-g061-m2-app-tcs.md` — G-061 M2 のアプリと公開の準備の TC（TC-109・TC-111・TC-112・TC-115）の行と受け持つチケットの番号をそろえる。テストは子の YOH-160〜YOH-162（→ `.ai/roadmap.md` の受け持つ TC の表）
 - `.ai/tickets/YOH-156-g063-month-view-text-scale-test.md` — G-063 月表示の文字の大きさの widget テスト（TC-116）を作る
 - `.ai/tickets/YOH-157-fr044-backup-export.md` — FR-044 バックアップの書き出し（暗号・ファイルの形。TC-117・TC-121）を作る
 - `.ai/tickets/YOH-158-fr044-backup-import.md` — FR-044 バックアップの読み込み（断る条件・置き換え・古い版。TC-118〜TC-120）を作る
