@@ -96,6 +96,7 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 | `ImageStore` | 画像をアプリの保存領域の `images/pending/`・`images/` に置く・移す・消す（`db.md` の「画像」）。パスはアプリが作り（UUID）、`images/` の外を指すパスを断る。DB には触れない。`commit` は `images/` からの相対パスを返す。`sweep` は「エントリが指すパスの集合」を受け取り、`images/pending/` を空にし、`images/` のうちその集合にないファイルと選択の部品のキャッシュの写しを消す（`async.md` の ④） | `putPending`・`commit`・`delete`・`sweep` |
 | `Clock` | 端末のローカルの今日 | `today` |
 | `ShareTarget` | ファイルを OS の共有の画面に渡す | `shareFile` |
+| `BackupCipher`・`BackupFilePicker`・`StorageInfo`・`BackupRepository` | バックアップの暗号・ファイルの選択・空きの確かめ・4 つの表の読み出しと置き換え（FR-044。下の「バックアップの差し替え口（FR-044）」） | 下の節 |
 | `EntryRepository` | `entries`・`event_links` の読み書き | `inMonth`・`onDay`・`save`・`saveOccurrences`（INSERT OR IGNORE）・`setImagePath`・`imagePaths`・`fixLinkDate`・`delete`・`allForExport` |
 | `RecurringRepository` | `recurring_items` の読み書き | `all`・`save`・`update`・`delete` |
 | `SettingsRepository` | `settings` の読み書き | `get`・`set` |
@@ -108,6 +109,27 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 - `EntryRepository.fixLinkDate(link_id, 開始)` は、予定の開始が動いた紐づけのエントリの `date` と `instance_start` を直す（`async.md` の ⑥）
 
 偽物（テスト用の実装）を差し替え口ごとに作り、操作を端末なしで確かめる（RK-007）。
+
+### バックアップの差し替え口（FR-044）
+
+M2 で足す。ファイルの形は `db.md` の「バックアップのファイル」と ADR 0014。結果は例外にせず型で返す。
+
+| 差し替え口 | メソッド | 引数 | 結果 |
+|---|---|---|---|
+| `BackupCipher` | `randomBytes` | 長さ | OS の乱数（塩と nonce の頭に使う） |
+| | `openKey` | パスワード・塩・反復の回数 | 鍵の控え（OS の側が持つ鍵を指す不透明な番号）／失敗。パスワードを NFC に正規化し、PBKDF2-HMAC-SHA256 で 32 バイトの鍵を導く |
+| | `seal` | 鍵の控え・nonce（12 バイト）・AAD・平文 | 暗号文 ‖ タグ（16 バイト） |
+| | `open` | 鍵の控え・nonce・AAD・暗号文 ‖ タグ | 平文／開けない（タグが合わない） |
+| | `close` | 鍵の控え | 鍵を消す |
+| `BackupFilePicker` | `pick` | 写し先のディレクトリ（`restore/`） | 写したファイル（パス・大きさ）／取りやめ／使えない／書けない（空き不足を含む）。OS のファイル選択の画面で選ばせ、権限は求めない。種類を絞らず、中身の見出しで確かめる |
+| `StorageInfo` | `freeBytes` | パス | そのボリュームの空きのバイト数／読めない（読めなければ断る側に倒す） |
+| `BackupRepository` | `readAll` | なし | 1 つの読み取りのトランザクションで読んだ 4 つの表の全行 |
+| | `stage` | 一時の SQLite のパス・`schemaVersion`・表ごとの JSON の行 | 版ごとの形（`app/drift_schemas/`）の一時の SQLite に入れ、今の版へ移したあとの件数と金額の合計／行の拒否（入力の確かめか CHECK に通らない） |
+| | `replaceAll` | 一時の SQLite のパス | 1 つのトランザクションで、今の 4 つの表をすべて消し、一時の SQLite の行を入れる。失敗したら戻る。確定のあとに `wal_checkpoint(TRUNCATE)` |
+
+- `BackupCipher` の鍵は OS の側だけにあり、Dart に返さない。操作は、使い終わったら（断る・失敗・成功のどれでも）`close` を呼ぶ。パスワードは `openKey` の引数として渡すだけで、操作は保存しない
+- 実装は iOS が CryptoKit の `AES.GCM` と CommonCrypto の `CCKeyDerivationPBKDF`、Android が `javax.crypto` の `Cipher` と `Mac`（ADR 0011・ADR 0014）。`pubspec` に暗号の部品を足さない（TC-104）
+- `ImageStore` には、バックアップのために `read`（相対パスの画像をバイトの流れで読む。`images/` の外を指すパスは断る）と `replaceAll`（新しい画像のディレクトリを `images/` と入れ替え、前を消し、`images/pending/` を空にし、iOS は `NSURLIsExcludedFromBackupKey` を付け直す）を足す。`StorageInfo` は iOS の空きの API を使うので、`PrivacyInfo.xcprivacy` に理由 `E174.1` を書く（`security.md` の「ストアの審査の申告」）
 
 ### 画像の書き込みの順とトランザクション `[assumed]`
 
@@ -131,6 +153,7 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 | 月の集計 | 日ごとの支出・収入、実績と予定の分け、月のサマリーの 3 つの値。`skipped = 1` は数えない | FR-032・FR-034・FR-016 |
 | CSV の組み立て | 行から 7 列の CSV の文字列を作る | FR-036 |
 | 入力の確かめ | 保存の前に、金額（1〜9,999,999,999 円の整数）・利用先（100 字まで）・メモ（1,000 字まで）・定期項目の名前（100 字まで）を確かめ、外れた欄と理由を返す。エントリと定期項目を保存する操作（手入力・確認カード・エントリの編集・回の修正・定期項目の追加と編集・予定に金額を付ける）はどれもこれを通し、外れたら保存しない。値は `security.md` の「経路ごとの断る条件と流量の上限」と同じ。字数は書記素（見た目の 1 文字）で数える `[assumed]`。金額の範囲は `db.md` の CHECK でも守る | FR-002・FR-038（上限は FR-038） |
+| バックアップの形（M2） | `backupFileName(日付)`（`yohaku-backup-YYYYMMDD.yohaku`）・見出しの組み立てと読み取り（識別子・形式の版・反復の回数の範囲）・区切りの nonce と AAD の組み立て・「残りが 1 MiB + 16 バイト以下なら最後の区切り」の判定・ZIP の名前と形の確かめ・manifest の組み立てと照合（件数・金額の合計）・断る条件の型（形式が違う・版が新しい・パスワードが違う・壊れている・空きが足りない）とその理由の文。パスワードの確かめ（8〜256 字）も持つ。理由の文のアプリ名は `app_name.dart` の定数から引く | FR-044 |
 | 取り込みの確かめ | 受け取った画像の枚数（1 回に 30 枚まで）と形式（JPEG・PNG・HEIC）を確かめる。`pickImages` に上限 30 を渡して超える枚数を選ばせず、それでも 31 枚以上を受け取ったときは断り、取り込みを始めずに「1 回に 30 枚まで」と示す。ほかの形式は「読めない画像」の空のカードにする。「読めない画像」（ほかの形式・壊れた画像・`recognize` の失敗）のカードは、ほかの空のカードと同じく金額を入れれば保存でき、金額が空のままは保存できない（FR-028・ADR 0001）`[assumed]`。値は `security.md` と同じ | FR-025 |
 
 ## 操作の一覧
@@ -150,6 +173,9 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 | カレンダーを選ぶ | `listCalendars` の一覧から表示するものを選ぶ | FR-022 | `EventSource`・`SettingsRepository` | `settings` |
 | 予定を作る | OS 標準の作成画面を開く | FR-023 | `EventSource` | なし |
 | CSV を書き出す | 下の「CSV」 | FR-036 | `EntryRepository`・`RecurringRepository`・`Clock`・`ShareTarget` | なし |
+| バックアップを書き出す（M2） | 下の「バックアップ（FR-044）」 | FR-044 | `BackupRepository`・`ImageStore`・`BackupCipher`・`StorageInfo`・`Clock`・`ShareTarget` | なし |
+| バックアップを調べる（M2） | 選ぶ → 見出し → 空き → パスワード → 復号・展開 → 版 → 一時の SQLite → 件数を返す。何も置き換えない | FR-044 | `BackupFilePicker`・`StorageInfo`・`BackupCipher`・`BackupRepository`・`ImageStore` | なし（`restore/` だけ） |
+| バックアップで置き換える（M2） | 調べたあとの確認で「置き換える」を選んだときだけ呼ぶ。1 トランザクションで置き換え、画像を入れ替える | FR-044 | `BackupRepository`・`ImageStore` | 4 つの表すべて |
 
 ### CSV（FR-036）
 
@@ -176,9 +202,22 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
   書き出しの始めに `exports/` を空にし、`ShareTarget` から戻ったら一時ファイルを消す（`async.md` の ⑧） `[assumed]`。
   どこに送るかはユーザーが選び、アプリは送らない（NFR-004）
 
+### バックアップ（FR-044）
+
+ファイルの形・経路・断る条件・既にあるデータの扱いは `db.md` の「バックアップのファイル」、暗号は ADR 0014、パスワードは ADR 0011。
+
+- **書き出す**: パスワードの確かめ（8〜256 字・2 回が同じ）→ `exports/` を空にする → `StorageInfo`（ファイルの大きさの 2 倍 + 64 MiB を見積もり、足りなければ断る）→
+  `BackupRepository.readAll` と `ImageStore.read` から平文の ZIP を `exports/` に作る → 1 MiB ごとに `BackupCipher.seal` で封じて `backupFileName(今日)` のファイルにする（平文の ZIP はすぐ消す）→
+  `ShareTarget.shareFile` → 戻ったら消す。パスワードは画面の状態にだけ持ち、操作が終わったら捨てる
+- **調べる**: `BackupFilePicker.pick` → 見出し（形式が違う・版が新しいをここで返す）→ `StorageInfo`（空きが足りない）→ パスワード → `openKey`・鍵の確かめの印（パスワードが違う。`close` して入れ直せる）→
+  区切りごとの `open` で平文の ZIP → ZIP の展開（壊れている）→ `schemaVersion` の確かめ（版が新しい）→ `BackupRepository.stage`（壊れている）→ 件数と書き出した日時を返す。
+  どの断る条件も `restore/` を消して終わり、今のデータは変わらない
+- **置き換える**: `BackupRepository.replaceAll` → `ImageStore.replaceAll` → `.bak` を消す → `restore/` を消す。`replaceAll` が失敗したら、画像には触れず、今のまま
+- 画面は「パスワード」「件数の確認」「理由」の 3 種類を出すだけで、確認の画面は「置き換える」と「やめる」の 2 つだけを持つ
+
 ## M2 の FR
 
-M2 の FR（FR-039〜FR-043）の層と決まり。どれも `[assumed]` の既定で、ADR 0004・0005・0009 の範囲に収まる（実際のレシートは使わないとした ADR 0005 は変えない。FR-043 の道具は外のディレクトリを渡されたときの集計だけで、本物を渡すかはマスターの任意。G-016）。
+M2 の FR（FR-039〜FR-044）の層と決まり。どれも `[assumed]` の既定で、ADR 0004・0005・0009 の範囲に収まる（FR-044 は ADR 0011・0014。実際のレシートは使わないとした ADR 0005 は変えない。FR-043 の道具は外のディレクトリを渡されたときの集計だけで、本物を渡すかはマスターの任意。G-016）。
 
 | FR | 要件 | 層 | 操作／関数／道具・決まり | TC |
 |---|---|---|---|---|
@@ -187,11 +226,12 @@ M2 の FR（FR-039〜FR-043）の層と決まり。どれも `[assumed]` の既�
 | FR-041 | REQ-146 | ドメインの関数・各 OS の設定 | 下の「名前（FR-041）」 | TC-112 |
 | FR-042 | REQ-151 | 点検 | アプリの操作はない。`scripts/check_roadmap.sh` が確かめる | TC-113 |
 | FR-043 | REQ-156 | アプリの外の道具 | 下の「外のサンプルの道具（FR-043）」 | TC-114 |
+| FR-044 | REQ-150 | 差し替え口・ドメインの関数・操作 | 上の「バックアップの差し替え口（FR-044）」・ドメインの関数「バックアップの形」・操作の一覧の 3 つ・上の「バックアップ（FR-044）」 | TC-117〜TC-122 |
 
 ### 名前（FR-041）
 
 - 名前は `app/lib/domain/app_name.dart` の 1 か所に置く。表示名は `appDisplayName = '余白'`、ファイル名の頭は `appFileStem = 'yohaku'`
-- 純粋な関数 `csvFileName(日付)` が `yohaku-YYYYMMDD.csv` を返す
+- 純粋な関数 `csvFileName(日付)` が `yohaku-YYYYMMDD.csv` を、`backupFileName(日付)` が `yohaku-backup-YYYYMMDD.yohaku` を返す（どちらも `appFileStem` から作る。FR-044）
 - 各 OS の表示名を書くのは、iOS の `Info.plist` の `CFBundleDisplayName` と、Android の `strings.xml` の `app_name` だけ
 - TC-112 で探す文字列は「余白」と `yohaku-`。識別子（`pubspec` の `name`・bundle ID・applicationId・`--dart-define` のキー）は数えない
 
@@ -214,5 +254,7 @@ M2 の FR（FR-039〜FR-043）の層と決まり。どれも `[assumed]` の既�
 ## テスト
 
 - ドメインの関数と操作は、差し替え口の偽物を使って `flutter test` で端末なしに確かめ、`scripts/check.sh` から動かす（RK-007）
-- `EventSource`・`TextRecognizer`・`ImagePicker`・`ShareTarget` の OS の実装は、両 OS の実機で手で確かめる
+- `BackupCipher` の framing（見出し・区切り・nonce・AAD・最後の区切り）は、偽物の `BackupCipher`（鍵つきの印を付ける代わりの実装）で端末なしに確かめる（TC-117〜TC-120）。
+  本物の AES-GCM と PBKDF2 は、両 OS の実機で既知の値と、OS をまたいだ読み込みで確かめる（TC-122）
+- `EventSource`・`TextRecognizer`・`ImagePicker`・`ShareTarget`・`BackupFilePicker` の OS の実装は、両 OS の実機で手で確かめる
   （`tests/test-plan.md`）

@@ -64,7 +64,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 | 確かめ方 | 対象 | 動かし方 | `tests/test-plan.md` の種類 |
 |---|---|---|---|
-| 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ・DB を開くときの設定と削除のあとの片付け（TC-094・TC-095。テストの一時領域のファイルの SQLite を使う）） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない | 自動 |
+| 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ・バックアップの形（見出し・区切り・ZIP・断る条件。偽物の `BackupCipher` を使う。TC-117〜TC-121）・DB を開くときの設定と削除のあとの片付け（TC-094・TC-095。テストの一時領域のファイルの SQLite を使う）） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない | 自動 |
 | 結合 | 部品をつないだ操作（保存と移す処理・テンプレートを変える前の保存・取り込みの操作）。DB は開発機の SQLite のメモリ上の DB、`EventSource` と `TextRecognizer` はテスト用の偽物に替える | `app/test/` の `flutter test` `[assumed]` | 自動 |
 | 端末 | OS に触れる部分（カメラ・写真の選択・カレンダー・ONNX Runtime Mobile）と、時間（NFR-009・NFR-010）と、最初の流れ | 両 OS の実機を機内モードにして、`app/integration_test/` を `flutter test integration_test` で実機に向けて動かすか、人が手で操作する | 手 |
 
@@ -124,6 +124,16 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
   実機の計測（TC-006）は、計測用のビルド（profile ビルドに `--dart-define=YOHAKU_MEASURE_NFR009=true`）が出す JSONL を
   `timing.py` で行にして `report.md` に写す。G-040 で行う（計測のビルドは YOH-074、実機の計測は YOH-152）
 
+### バックアップの確かめの置き場所と回し方（M2・FR-044）`[assumed]`
+
+| 層 | 置き場所 | 回し方 | いつ |
+|---|---|---|---|
+| 形・断る条件・置き換え・古い版（自動・TC-117〜TC-121） | テストは `app/test/backup/`。偽の値の入力は `app/test_resources/backup/`（版ごとの偽のバックアップ） | `check.sh` の `flutter test` に含める。偽物の `BackupCipher`・`BackupFilePicker`・`StorageInfo` と、テストの一時領域のファイルの SQLite・ディレクトリを使う。ネットワークなし。本物の暗号の API も端末も要らない | `check.sh` を動かすたび（CI では push のたび） |
+| 本物の暗号と OS をまたぐ読み込み（手・TC-122） | `app/integration_test/backup_cipher_test.dart`（既知の値の確かめ。RFC 7914 などの PBKDF2-HMAC-SHA256 と、NIST の AES-GCM の試験用の値）と、人が行う手順 | 両 OS の実機を機内モードにして `flutter test integration_test/backup_cipher_test.dart` を動かし、iOS で書き出したファイルを Android で、Android で書き出したファイルを iOS で読み込む。結果は `report.md` の「動作確認」に書く | バックアップの暗号・ファイルの形・ファイルの選択を変えた変更の中と、M2 の動作確認のとき |
+
+- 実際のパスワード・個人のデータは使わない。パスワードは偽の値（`yohaku-test-pw-1` など。NFC と NFD で字が変わる文字を含むものを 1 つ）、データはテスト用の偽の値にする
+- `app/test_resources/backup/` の偽のバックアップは、確かめのたびに偽物の `BackupCipher` で作るか、偽の鍵で封じて置く。本物のパスワードで封じたファイルをコミットしない
+
 ## §3 IaC の設計
 
 **M1 では IaC の対象なし。**
@@ -164,7 +174,7 @@ M2 以降でクラウドの資源が要りうるのは、Google Calendar API と
 - アプリの実行時の秘密の値はない。通信しないので API の鍵もトークンも持たない（NFR-004・NFR-007）。`.env` の類も使わない
 - 端末内のデータの暗号化の鍵をアプリは持たない。暗号化は OS に任せる（ADR 0007）。データは OS のバックアップから
   外す（ADR 0008）ので、OS のバックアップには鍵がない。書き出したバックアップの鍵は、毎回入れるパスワードから
-  その場で作り、DB・設定・Keychain・Keystore のどこにも保存しない（ADR 0011）
+  その場で作り、DB・設定・Keychain・Keystore のどこにも保存しない（ADR 0011・ADR 0014）。パスワードと鍵は `.env`・秘密の値の置き場にも、`app/test_resources/backup/` にも置かない
 - アプリの設定（表示するカレンダー・OCR 後に画像を消すか）は秘密ではなく、端末内の SQLite の `settings` に置く（`db.md`）
 
 開発と配布の秘密の値 `[assumed]`:
@@ -204,8 +214,8 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 
-- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
-- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
+- iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152・YOH-159（バックアップを両 OS の間で読み込む。Android の実機も要る）
+- Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152・YOH-159（同上。iOS の実機も要る）
 - Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
 - Android のリリース版の署名の鍵（自分で作る。置き場所は §5。公開の準備の確かめで、`deploy/readiness.md` の §1 の「署名」の行） `[assumed]`: 確かめ方は鍵が開発機のレポジトリの外にあること。待つもの: 段 5 の通しの確認
 - OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で 62 個のファイルが `app/test_resources/ocr/` に写され、`sh scripts/check.sh` の TC-003 の画像の点検が通る。`place.py` は渡す前の手元の点検に使う）。待つもの: YOH-114・YOH-124

@@ -1,6 +1,6 @@
 # 機能一覧と優先順位
 
-`requirements.md` の FR-001〜FR-043 を機能（F-NN）にまとめ、動かす順に並べる。M ごとの FR は `roadmap.md` の
+`requirements.md` の FR-001〜FR-044 を機能（F-NN）にまとめ、動かす順に並べる。M ごとの FR は `roadmap.md` の
 「M ごとの FR」の行と同じで、ここで M を決め直さない。M1 の範囲は `mvp.md`、M1 の中の順番は `roadmap.md` の
 「M1 — MVP」の「実装の段」。流れの図は `diagrams/roadmap.md`。`scripts/check_features.sh` が表の形と FR の受け持ちを確かめる。
 
@@ -30,6 +30,7 @@
 | F-12 | アプリ名を 1 か所の定数から引く | FR-041 | M2 | — | 公開の前に名前を差し替えられるようにする [assumed] |
 | F-13 | 開発の段階 | FR-042 | M2 | — | 段階と M ごとの FR は `roadmap.md` が正本 [assumed] |
 | F-14 | レポジトリの外のサンプルでの OCR の計測 | FR-043 | M2 | — | 実際のレシートの画像を公開レポジトリに入れずに、精度を測れるようにする [assumed] |
+| F-15 | 機種変更のバックアップの書き出しと読み込み | FR-044 | M2 | — | 長く使われる前提で、機種変更でデータを失わないようにする。M1 の記録（F-01〜F-09）が貯まってから要る [assumed] |
 
 ## 画面との対応
 
@@ -89,6 +90,6 @@ M1 は構想の MVP 全体で、`roadmap.md` の「- M1:」の行の FR-001〜FR
 
 ### M2・M3 — その後
 
-`roadmap.md` の「- M2:」の行の FR-039〜FR-043 を、F-10〜F-14 が受け持つ（段は付けない。M2 の中の順は `roadmap.md` の
+`roadmap.md` の「- M2:」の行の FR-039〜FR-044 を、F-10〜F-15 が受け持つ（段は付けない。M2 の中の順は `roadmap.md` の
 M2 の節）。「- M3:」の行は「なし」で、M3 に入る機能はまだない。M3 の検討（`gaps.md` の G-007〜G-011）で
-`requirements.md` に FR を足したら、F-15 から順に番号を付けてこの表に足す [assumed]。
+`requirements.md` に FR を足したら、F-16 から順に番号を付けてこの表に足す [assumed]。
