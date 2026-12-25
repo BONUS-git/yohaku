@@ -214,4 +214,23 @@
 - `.ai/tickets/YOH-126-r067-m2-frs-roadmap-tcs.md` — R-067 M2 の FR がなく、範囲・TC・図が空（→ `.ai/reviews/0015-phase-evaluation-2026-12-25.md`）
 - `.ai/tickets/YOH-127-m2-roadmap-fr-line.md` — M2 の FR の一覧を roadmap に固定の書き方で置く（→ `.ai/roadmap.md`・`.ai/requirements.md` の FR-039〜FR-043・`.ai/tests/test-plan.md` の TC-109〜TC-115）
 - `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC-109〜TC-115 を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表）
+- `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
+- `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
+- `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
+- `.ai/tickets/YOH-132-g015-status-mvp-copy-close.md` — G-015 status.md の MVP の確認の写しを確かめて行を閉じる
+- `.ai/tickets/YOH-133-g016-real-receipt-samples-close.md` — G-016 実際のレシートでの計測の扱いを閉じる
+- `.ai/tickets/YOH-134-g017-os-store-stats.md` — G-017 OS とストアが集める統計を見るかを決める
+- `.ai/tickets/YOH-135-g018-store-developer-registration.md` — G-018 ストアの開発者の登録をマスターに聞いて決める
+- `.ai/tickets/YOH-136-g021-app-lock.md` — G-021 アプリのロックと切り替え画面の覆いを決める
+- `.ai/tickets/YOH-137-g022-os-backup-exclusion-review.md` — G-022 OS のバックアップから外す決定を見直す
+- `.ai/tickets/YOH-138-g034-dark-mode-text-size.md` — G-034 ダークモードと文字の大きさの扱いを決める
+- `.ai/tickets/YOH-139-g042-camera-rationale-tc.md` — G-042 カメラの権限の理由をその場で示す TC を足す
+- `.ai/tickets/YOH-140-g043-db-amount-upper-check-tc.md` — G-043 DB の金額の上限の CHECK を確かめる TC を足す
+- `.ai/tickets/YOH-141-g049-export-compliance-reading.md` — G-049 暗号の輸出の申告の読みをマスターに確かめる
+- `.ai/tickets/YOH-142-g054-device-migration-file-import.md` — G-054 機種変更のファイルの読み込みを設計する
+- `.ai/tickets/YOH-143-g056-roadmap-req151-close.md` — G-056 開発のロードマップの要件の行を閉じる
+- `.ai/tickets/YOH-144-g057-req150-spec-alignment-close.md` — G-057 REQ-150 の仕様のそろえを確かめて行を閉じる
+- `.ai/tickets/YOH-145-g003-app-name-after-answer.md` — G-003 アプリ名の答えに沿って行を閉じる
+- `.ai/tickets/YOH-146-g018-store-registration-after-answer.md` — G-018 ストアの開発者の登録の答えに沿って行を閉じる
+- `.ai/tickets/YOH-147-g049-export-compliance-after-answer.md` — G-049 暗号の輸出の申告の答えに沿って行を閉じる
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`・`.ai/reviews/0015-phase-evaluation-2026-12-25.md`
