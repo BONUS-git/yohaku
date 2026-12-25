@@ -219,6 +219,7 @@
 - `.ai/tickets/YOH-127-m2-roadmap-fr-line.md` — M2 の FR の一覧を roadmap に固定の書き方で置く（→ `.ai/roadmap.md`・`.ai/requirements.md` の FR-039〜FR-043・`.ai/tests/test-plan.md` の TC-109〜TC-115）
 - `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC のうちアプリを使わない TC-113・TC-114 を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表・`app/tool/ocr_samples/external.py`）
 - `.ai/tickets/YOH-155-g061-m2-app-tcs.md` — G-061 M2 のアプリと公開の準備の TC（TC-109・TC-111・TC-112・TC-115）を作る（→ `.ai/roadmap.md` の受け持つ TC の表）
+- `.ai/tickets/YOH-156-g063-month-view-text-scale-test.md` — G-063 月表示の文字の大きさの widget テスト（TC-116）を作る
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
