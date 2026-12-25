@@ -75,6 +75,7 @@
 - `.ai/adr/0009-ocr-tools-in-python-stdlib.md` — OCR の計測の道具と層 A を Python で書く
 - `.ai/adr/0010-provision-flutter-sdk-in-worktree.md` — Flutter SDK は準備の台本がワークツリーの中に用意する（採用）
 - `.ai/adr/0011-require-password-for-backup.md` — バックアップの書き出しはパスワードを必須にする
+- `.ai/adr/0012-view-os-and-store-stats.md` — OS とストアが集める統計を見る
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
 - `.ai/design/mock/index.html` — モック: 案 A「灰の地」の入口と 4 色の役目
