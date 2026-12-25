@@ -63,6 +63,7 @@
 - `.ai/diagrams/capture-sequence.md` — 図: 撮影から確認カード・保存・月表示までの順（シーケンス。`.ai/async.md` の ③・④・⑦・`.ai/api.md` の操作）
 - `.ai/diagrams/er.md` — 図: 表（ER。`.ai/db.md` の 4 つの表）
 - `.ai/diagrams/occurrence-states.md` — 図: エントリと定期項目の回の状態（状態遷移。`.ai/async.md` の「状態の切り替え」・①・②・ADR 0003）
+- `.ai/diagrams/backup-sequence.md` — 図: バックアップの書き出しと読み込みの順（シーケンス。`.ai/async.md` の ⑨・⑩・`.ai/db.md` の「バックアップのファイル」・ADR 0014）
 - `.ai/adr/README.md` — ADR の書き方
 - `.ai/adr/0001-no-save-without-amount.md` — 金額のないエントリを保存しない
 - `.ai/adr/0002-materialize-past-occurrences.md` — 定期項目の過去の回を変更・削除の前に保存する（状態は置き換え（→ 0003））
@@ -77,6 +78,7 @@
 - `.ai/adr/0011-require-password-for-backup.md` — バックアップの書き出しはパスワードを必須にする
 - `.ai/adr/0012-view-os-and-store-stats.md` — OS とストアが集める統計を見る
 - `.ai/adr/0013-no-app-lock-or-switcher-cover.md` — アプリのロックと切り替え画面の覆いを入れない
+- `.ai/adr/0014-chunked-aes-gcm-zip-backup.md` — バックアップは区切りごとに AES-GCM で封じた ZIP にする
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
 - `.ai/design/mock/index.html` — モック: 案 A「灰の地」の入口と 4 色の役目
@@ -222,6 +224,9 @@
 - `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC のうちアプリを使わない TC-113・TC-114 を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表・`app/tool/ocr_samples/external.py`）
 - `.ai/tickets/YOH-155-g061-m2-app-tcs.md` — G-061 M2 のアプリと公開の準備の TC（TC-109・TC-111・TC-112・TC-115）を作る（→ `.ai/roadmap.md` の受け持つ TC の表）
 - `.ai/tickets/YOH-156-g063-month-view-text-scale-test.md` — G-063 月表示の文字の大きさの widget テスト（TC-116）を作る
+- `.ai/tickets/YOH-157-fr044-backup-export.md` — FR-044 バックアップの書き出し（暗号・ファイルの形。TC-117・TC-121）を作る
+- `.ai/tickets/YOH-158-fr044-backup-import.md` — FR-044 バックアップの読み込み（断る条件・置き換え・古い版。TC-118〜TC-120）を作る
+- `.ai/tickets/YOH-159-tc122-backup-cross-os-master.md` — TC-122 バックアップを両 OS の実機で書き出して読み込み、記録する（担当: マスター）
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
