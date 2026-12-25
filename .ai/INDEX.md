@@ -194,7 +194,7 @@
 - `.ai/tickets/YOH-103-g048-license-display.md` — G-048 使う部品のライセンスの表示を作る（→ `.ai/architecture.md` の「ライセンスの表示」）
 - `.ai/tickets/YOH-104-g048-ios-privacy-manifest.md` — G-048 iOS のプライバシーマニフェストを置く（→ `.ai/security.md` の「ストアの審査の申告」。TC-102）
 - `.ai/tickets/YOH-153-tc103-privacy-report-master.md` — TC-103 Xcode の Privacy Report を見て記録する（担当: マスター。YOH-104 の子）
-- `.ai/tickets/YOH-154-tc110-same-day-publication-master.md` — TC-110 両 OS を同じ日に公開して記録する（担当: マスター。YOH-128 の子）
+- `.ai/tickets/YOH-154-tc110-same-day-publication-master.md` — TC-110 両 OS を同じ日に公開して記録する（担当: マスター。YOH-155 の子）
 - `.ai/tickets/YOH-105-g048-export-compliance.md` — G-048 暗号の輸出の申告の設定を置く（→ `.ai/security.md` の「ストアの審査の申告」）
 - `.ai/tickets/YOH-106-yoh080-prepare-flutter-sdk.md` — YOH-080 の前提: prepare.sh が Flutter の SDK を決まった版で `.flutter-sdk/` に用意する（G-044・TC-105）
 - `.ai/tickets/YOH-107-g044-confirm-flutter-sdk-in-job.md` — G-044 ジョブの中で `.flutter-sdk/` の Flutter SDK が動くと確かめて行を閉じる（→ `.ai/environment.md` の §2）
@@ -217,7 +217,8 @@
 - `.ai/tickets/YOH-125-r066-hold-m2-until-m1-built.md` — R-066 M1 が未実装のまま今の M が M2 に進んだ（→ `.ai/reviews/0015-phase-evaluation-2026-12-25.md`）
 - `.ai/tickets/YOH-126-r067-m2-frs-roadmap-tcs.md` — R-067 M2 の FR がなく、範囲・TC・図が空（→ `.ai/reviews/0015-phase-evaluation-2026-12-25.md`）
 - `.ai/tickets/YOH-127-m2-roadmap-fr-line.md` — M2 の FR の一覧を roadmap に固定の書き方で置く（→ `.ai/roadmap.md`・`.ai/requirements.md` の FR-039〜FR-043・`.ai/tests/test-plan.md` の TC-109〜TC-115）
-- `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC-109〜TC-115 のうち TC-110 を除く 6 件を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表）
+- `.ai/tickets/YOH-128-m2-tc-109-115-implementation.md` — M2 の TC のうちアプリを使わない TC-113・TC-114 を受け持つ実装のチケット（→ `.ai/roadmap.md` の受け持つ TC の表・`app/tool/ocr_samples/external.py`）
+- `.ai/tickets/YOH-155-g061-m2-app-tcs.md` — G-061 M2 のアプリと公開の準備の TC（TC-109・TC-111・TC-112・TC-115）を作る（→ `.ai/roadmap.md` の受け持つ TC の表）
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する

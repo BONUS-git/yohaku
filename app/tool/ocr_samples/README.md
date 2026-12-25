@@ -10,6 +10,13 @@ OCR の精度の計測の道具（YOH-018、ADR 0005・0009）。集計と点検
   `python3 app/tool/ocr_samples/metrics.py app/tool/ocr_samples/samples.json <results.jsonl> --date D --os OS --device 機種 --model モデル --commit C`
   （5 つの引数は必須）。結果にない id は誤りに数え、一覧にない id は数えない。どちらかがあれば行を出したうえで
   id を標準エラーに出し、1 で終わる。`ms` は 0 以上の数か null
+- `external.py`: レポジトリの外のサンプルでの計測（FR-043・TC-114）。外のディレクトリの `samples.json`（`samples.json` と同じ形。要る鍵は
+  `id`・`condition`・`total`・`date`・`store`）と id ごとの画像（`<id>.png|jpg|jpeg|heic` を 1 つ。中身は開かない）、
+  結果の JSONL を `metrics.py` の集計に渡し、同じ 11 列の行を標準出力にだけ出す（OCR は動かさない）:
+  `python3 app/tool/ocr_samples/external.py <外のディレクトリ> <results.jsonl> --date D --os OS --device 機種 --model モデル --commit C`
+  （5 つの引数は必須）。何かを開く前に、ディレクトリ・一覧・結果のファイルを `realpath` で解き、レポジトリの中なら何も読まずに 1 で終わる。
+  一覧の形の誤り（鍵がない・id が `/` や `..` を含む・`total` が 0 以上の整数か null でない・空・id の重なり）、画像がない・2 つある・
+  レポジトリの中を指すリンクのときも 1 で終わる。結果にない id・一覧にない id は `metrics.py` と同じく、行を出したうえで 1
 - `timing.py`: NFR-009 の時間（撮影または画像の選択から確認カードまで）の集計（TC-091）。
   計測用のビルドのログの JSONL（`{"source": "camera"|"picker", "ms": 0 以上の数}` を 1 回ごとに 1 行）から「記録の形」の 9 列の行
   （全体と取り込み方ごと）を作る:
