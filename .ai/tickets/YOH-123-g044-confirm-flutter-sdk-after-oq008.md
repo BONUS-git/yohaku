@@ -4,7 +4,7 @@ M: M1
 種類: 持ち越しの整理
 担当: ジョブ
 親: なし
-依存: YOH-106
+依存: YOH-106・YOH-164
 
 ## 目的
 YOH-107（取り下げ）に代わって、`.ai/gaps.md` の G-044（暫定・M1）を閉じる。
@@ -12,7 +12,7 @@ YOH-107（取り下げ）に代わって、`.ai/gaps.md` の G-044（暫定・M1
 `app/.flutter-version` もこのチケットが置く。
 
 ## 依存
-- 前に要るもの: `roadmap.md` の「着手の前に済ませるチケット」の表の、この行の「前に要るもの」が done（YOH-106 の done と、マスターの用意が済んでいること: ジョブの PATH から Homebrew の Flutter を外す。OQ-008。`.ai/environment.md` の「マスターが用意するもの」の箇条書き）
+- 前に要るもの: `roadmap.md` の「着手の前に済ませるチケット」の表の、この行の「前に要るもの」が done（YOH-106 の done と、YOH-164 の done（マスターの用意: ジョブの PATH から Homebrew の Flutter を外す。OQ-008。`.ai/environment.md` の「マスターが用意するもの」の箇条書き））
 - 設計文書: `.ai/gaps.md` の G-044・`.ai/open-questions.md` の OQ-008・`.ai/environment.md` の §2「準備と動かし方」と「マスターが用意するもの」・`.ai/adr/0010-provision-flutter-sdk-in-worktree.md`
 
 ## 受け持つ TC
@@ -21,7 +21,7 @@ YOH-107（取り下げ）に代わって、`.ai/gaps.md` の G-044（暫定・M1
 ## 範囲
 - OQ-008 の決定（ジョブの PATH から Homebrew の Flutter を外す。`prepare.sh` と ADR 0010 は変えない）のもとで確かめ、閉じる書き換えだけを受け持つ
 - YOH-107 とのやり方の違い。`YOH-122-oq-flutter-sdk-job-env.md` の推測 (a)〜(d) を一つずつ確かめる形にする `[assumed]`
-  - 始めに、`.flutter-sdk/` を置く前の PATH で `command -v flutter` が何も出さないことを確かめる。出たら done にせず、出た道を変更の説明に書く（PATH の用意はマスターの側）`[assumed]`
+  - 始めに、`.flutter-sdk/` を置く前の PATH で `command -v flutter` が何も出さないことを確かめる。出たら done にせず、出た道を変更の説明に書く（PATH の用意はマスターの側。YOH-164）`[assumed]`
   - `.flutter-sdk/` がもとからないワークツリーで始める（推測 (c)）
   - `sh scripts/check.sh` の出力で、使われた flutter の道がワークツリーの中の `.flutter-sdk/flutter/bin` であり、Homebrew の道でないことを確かめる（推測 (a)(b)）
   - ジョブの道具が `prepare.sh` か点検を断ったら done にしない。断られた命令を変更の説明に書く（推測 (d)）

@@ -64,13 +64,13 @@ NFR-001〜NFR-018 は、すべて M1 で守る（`mvp.md` の「非機能要件�
   | 15 | YOH-075（段 1 の準備。依存の置き場をワークツリーの中に。TC-093。done） | なし（done） |
   | 16 | YOH-098（R-056 ジョブの環境の道具を確かめる。done） | なし（done） |
   | 17 | YOH-106（YOH-080 の前提。prepare.sh が Flutter の SDK を決まった版で用意する。TC-105。done） | なし（done） |
-  | 18 | YOH-123（G-044 OQ-008 の答えに沿って、ジョブの中で .flutter-sdk/ の SDK が動くと確かめ、app/.flutter-version を置く） | YOH-106 が done。マスターの用意が済んでいること（ジョブの PATH から Homebrew の Flutter を外す。OQ-008。`environment.md` の「マスターが用意するもの」の箇条書き）。ジョブが断られたら秘書が動かす: ADR 0010 |
+  | 18 | YOH-123（G-044 OQ-008 の答えに沿って、ジョブの中で .flutter-sdk/ の SDK が動くと確かめ、app/.flutter-version を置く） | YOH-106 が done。YOH-164 が done（マスターの用意: ジョブの PATH から Homebrew の Flutter を外す。OQ-008。`environment.md` の「マスターが用意するもの」の箇条書き）。ジョブが断られたら秘書が動かす: ADR 0010 |
 
   表の下の決まり:
   - (c) 設計のレビュー 0009 の中の指摘（R-031〜R-041）のチケット（YOH-059〜YOH-069）は、YOH-068 だけを表に入れない。
     ほかは段の実装が読む設計文書・TC を直すので表に入れる（段の実装のチケットは、表の行がすべて done であることを前に要る
     とする）。YOH-068（R-040 `deploy/readiness.md`）は段 5 の通しの確認で要るので、前に要るものに入れない（上の
-    `deploy/readiness.md` の項）。表の行の前に要るものは、行 18 のほかは「なし」。行 18 は表の前の行（行 17）の done だけを前に要り、表の後に出す段 1 の子を待たないので、輪にならない `[assumed]`
+    `deploy/readiness.md` の項）。表の行の前に要るものは、行 18 のほかは「なし」。行 18 は表の前の行（行 17）の done と、表の外の YOH-164 の done だけを前に要る。YOH-164 は前に要るものがなく、表の後に出す段 1 の子を待たないので、輪にならない `[assumed]`
   - (a) 段の実装のチケット（YOH-033〜YOH-037・YOH-039）は、画面を作る前に `design/notes.md` とモック
     （`design/mock/a-paper-gray/`）を読む `[assumed]`。YOH-033 の画面は、子の YOH-082〜YOH-085 が作る。それぞれ自分の「依存」でこの (a) を指し、受け持つ画面のモックと
     `notes.md` の行を持つ（YOH-045。G-033）。モックが見せない画面（空の月・許可を断ったときの表示）は、`notes.md` の決まりに
@@ -88,7 +88,8 @@ NFR-001〜NFR-018 は、すべて M1 で守る（`mvp.md` の「非機能要件�
     「準備書の審査の行を作るチケット」の表。M1 の達成の確認の前に済ませる（NFR-001）。表のどのチケットも、ほかのチケットの前に要るものに入れず、輪にならない [assumed]
   - (i) G-044（Flutter SDK を `.flutter-sdk/` に用意する）の前後 [assumed]:
     - YOH-106（`scripts/prepare.sh` が `app/.flutter-version` の版の SDK を `.flutter-sdk/` に用意する）は行 17 で done
-    - YOH-123 は行 18 で、前に要るものは YOH-106 の done と、マスターの用意（ジョブの PATH に Homebrew の Flutter を置かない。OQ-008。決定。`environment.md` の「マスターが用意するもの」）。`prepare.sh` と ADR 0010 は変えない
+    - YOH-123 は行 18 で、前に要るものは YOH-106 の done と、YOH-164 の done（マスターの用意: ジョブの PATH に Homebrew の Flutter を置かない。OQ-008。決定。`environment.md` の「マスターが用意するもの」）。`prepare.sh` と ADR 0010 は変えない
+    - YOH-164（担当: マスター）は表の行にせず、行 18 の前に要るものにだけ入れる。前に要るものはなく、輪にならない
     - YOH-080 は、表がすべて done になることを前に要る（「段 1 の子チケット」の表の YOH-080 の行）
     - YOH-106 と YOH-123 は YOH-080 を待たない。`app/.flutter-version` は YOH-123 が置き、YOH-080 はそれを前提にする
     - `prepare.sh` は `.flutter-version` がなければ今のまま（TC-093）、あれば `.flutter-sdk/` を用意する（TC-105）

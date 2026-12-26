@@ -104,7 +104,7 @@ ADR なし（暫定のとおり）。
 
 ### OQ-008 — ジョブの環境で Flutter SDK が動かない
 
-**決定**（2026-12-24）: ジョブの環境の PATH から Homebrew の Flutter を外す（マスターの側の環境の用意）。`scripts/prepare.sh` と ADR 0010 は変えない。`.flutter-sdk/` がない新しいワークツリーでは、`prepare.sh` が PATH に flutter を見つけず、ADR 0010 の決定の 3（公式の配布から取って `.flutter-sdk/` に入れる）に進む。ジョブの中で動くことは YOH-123 が確かめ、G-044 を閉じる。ADR 0010。ADR は足さない。
+**決定**（2026-12-24）: ジョブの環境の PATH から Homebrew の Flutter を外す（マスターの側の環境の用意）。`scripts/prepare.sh` と ADR 0010 は変えない。`.flutter-sdk/` がない新しいワークツリーでは、`prepare.sh` が PATH に flutter を見つけず、ADR 0010 の決定の 3（公式の配布から取って `.flutter-sdk/` に入れる）に進む。外すのはマスターの用意で、YOH-164（担当: マスター）が受け持つ。ジョブの中で動くことは YOH-123 が確かめ、G-044 を閉じる。ADR 0010。ADR は足さない。
 
 ### OQ-009 — バックアップにパスワードを付けるか
 
