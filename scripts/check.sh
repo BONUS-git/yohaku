@@ -44,4 +44,9 @@ sh scripts/test_prepare_pub_cache.sh
 sh scripts/test_prepare_flutter_sdk.sh
 command -v python3 >/dev/null 2>&1 || { echo "python3 がない（OCR の計測のテストに要る）" >&2; exit 1; }
 python3 -B app/tool/ocr_samples/run_tests.py
+# scripts/checks/ の確かめをすべて動かす（1 ファイル 1 確かめ。CLAUDE.md）
+for f in scripts/checks/*; do
+    [ -f "$f" ] || continue
+    case "$f" in *.py) python3 -B "$f" ;; *.sh) sh "$f" ;; esac
+done
 echo "check: ok"
