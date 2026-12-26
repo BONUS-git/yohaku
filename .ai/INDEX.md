@@ -230,6 +230,7 @@
 - `.ai/tickets/YOH-160-tc109-readiness-publication-check.md` — TC-109 公開の準備の点検を作る（YOH-155 の子）
 - `.ai/tickets/YOH-161-tc111-tc115-no-holiday-shift.md` — TC-111・TC-115 土日祝で支払い日をずらさないテストを作る（YOH-155 の子）
 - `.ai/tickets/YOH-162-tc112-app-name-constant.md` — TC-112 アプリ名の定数を作る（YOH-155 の子）
+- `.ai/tickets/YOH-163-r071-master-flutter-path-ticket.md` — R-071 の指摘の対応（→ `.ai/reviews/0016-phase-evaluation-2026-12-26.md`）
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
@@ -252,4 +253,4 @@
 - `.ai/tickets/YOH-148-g059-req055-holiday-alignment-check.md` — G-059 REQ-055 の土日祝の扱いのそろえを確かめる
 - `.ai/tickets/YOH-149-g060-pre065-reference-fix.md` — G-060 なくなった PRE-065 を指す確かめと ADR の参照を直す
 - `.ai/tickets/YOH-150-g058-retros-yoh078-second-occurrence.md` — G-058 retros に YOH-078 の 2 回目を足す
-- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`・`.ai/reviews/0015-phase-evaluation-2026-12-25.md`
+- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`・`.ai/reviews/0015-phase-evaluation-2026-12-25.md`・`.ai/reviews/0016-phase-evaluation-2026-12-26.md`
