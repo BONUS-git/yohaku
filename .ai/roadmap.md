@@ -211,7 +211,7 @@ M1 の中を、中心の体験の一続きから順に 5 つの段に分ける�
 | 段 5 | YOH-104 | TC-102 |
 | 段 5 | YOH-153 | TC-103 |
 | 段 5 | YOH-105 | TC-104 |
-| 段 5 | YOH-165 | TC-104（YOH-105 が作った点検を、`app/` ができたあとも通す） |
+| 段 5 | YOH-165 | TC-104・TC-102（YOH-105・YOH-104 が作った点検を、`app/` ができたあとも通す） |
 
 #### 段 1 の子チケット
 
@@ -273,10 +273,10 @@ YOH-155 は TC の行と受け持つチケットの番号をそろえるチケ�
 | 段 | チケット | 作るもの | 前に要るもの |
 |---|---|---|---|
 | 段 5 | YOH-105 | iOS の `Info.plist` の `ITSAppUsesNonExemptEncryption` と、暗号の部品がない点検（TC-104） | 段 1 の子の YOH-080 が done（`app/` と `scripts/check.sh` の点検の置き場がある） |
-| 段 5 | YOH-165 | `app/` を作る変更のあとも `Info.plist` の `ITSAppUsesNonExemptEncryption` = false が残ること（G-066。TC-104） | YOH-164 が done・YOH-123 が done・YOH-080 が `app/pubspec.yaml` のある実態で done（G-064 の作り直し） |
+| 段 5 | YOH-165 | `app/` を作る変更のあとも `Info.plist` の `ITSAppUsesNonExemptEncryption` = false と `PrivacyInfo.xcprivacy` が残り、後者が Runner の資源に入っていること（`project.pbxproj` の Runner の資源への組み込みもここで入れる。G-066。TC-104・TC-102） | YOH-164 が done・YOH-123 が done。YOH-080 の作り直し（`app/` を作る変更）と同じ変更で入れる（`app/` を作る変更が `PrivacyInfo.xcprivacy` を Runner の資源に入れ、TC-102 を通す。G-064・G-066） |
 | 段 5 | YOH-103 | 設定の「ライセンス」の行・同梱のモデルとライブラリのライセンスの文（TC-101） | 段 2 の YOH-034（モデルを置く）と段 1 の子の YOH-085（設定の画面）が done |
-| 段 5 | YOH-104 | iOS の `PrivacyInfo.xcprivacy` とその点検（TC-102） | 段 1〜段 4 の実装のチケット（YOH-033・YOH-034・YOH-035・YOH-036・YOH-037）がすべて done（アプリのコードが使う API が決まっている） |
-| 段 5 | YOH-153 | マスターが見る Privacy Report と記録（`担当: マスター`。TC-103。ジョブはアーカイブを作らない） | 上の YOH-104 が done・Mac の Xcode と Apple ID |
+| 段 5 | YOH-104 | iOS の `PrivacyInfo.xcprivacy` とその点検（TC-102） | 段 1 の子の YOH-080 が done（`app/` と `scripts/check.sh` の点検の置き場がある）。段 1〜段 4 の実装のチケットの done は待たない `[assumed]`: 今は `lib/` がなく理由の要る API は 0 件なので空で置き、アプリのコードが API を使い始める変更が同じ変更で理由を足す（`security.md`）。理由の漏れは見直しで確かめ、点検は形だけ（TC-102 の行） |
+| 段 5 | YOH-153 | マスターが見る Privacy Report と記録（`担当: マスター`。TC-103。ジョブはアーカイブを作らない） | 上の YOH-104 が done・上の YOH-165 が done（`PrivacyInfo.xcprivacy` が Runner の資源に入っている）・Mac の Xcode と Apple ID |
 
 ## M2 — MVP の後の検討
 

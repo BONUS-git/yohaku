@@ -18,7 +18,7 @@ M: M1
 
 - マスターがするもの `[assumed]`: Xcode でアーカイブを作り、Privacy Report を出して、集めるデータも追跡もないことを見る。
   日・Xcode の版・見た結果を `report.md` の「動作確認」の節に書く（`tests/test-plan.md` の TC-103）
-- ジョブが作るもの: なし（`PrivacyInfo.xcprivacy` とその点検は YOH-104。ジョブはアーカイブを作らず、署名もしない）
+- ジョブが作るもの: なし（`PrivacyInfo.xcprivacy` とその点検は YOH-104、Runner の資源への組み込みは YOH-165 が入れる。ジョブはアーカイブを作らず、署名もしない）
 
 ## 受け入れ確認
 
