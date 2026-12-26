@@ -5,7 +5,7 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 0
-- チケット 91/115
+- チケット 92/115
 - TC 0/84
 - FR の TC 38/38
 - gaps のチケットなし 0
@@ -110,6 +110,7 @@
 - YOH-100 G-047 準備書に「確かめた M」の行を足す
 - YOH-101 G-045 open のチケットの依存の節を書き分けて点検を足す
 - YOH-102 G-048 準備書で未確認の 3 行（ライセンスの表示・プライバシーマニフェスト・暗号の輸出の申告）の受け持ちを置く
+- YOH-104 G-048 iOS のプライバシーマニフェストを置く
 - YOH-105 G-048 暗号の輸出の申告の設定を置く
 - YOH-106 YOH-080 の前提: prepare.sh が Flutter の SDK を決まった版で用意する
 - YOH-108 G-050 open のチケットの `担当:` の行の抜けを直す
@@ -140,7 +141,6 @@
 - YOH-086 段 1 を両 OS の実機で確かめる（open）
 - YOH-088 G-039 OCR の読み取りの層 A の flutter test を作る（open）
 - YOH-103 G-048 使う部品のライセンスの表示を作る（open）
-- YOH-104 G-048 iOS のプライバシーマニフェストを置く（open）
 - YOH-114 G-039 OCR の計測の画像 60 枚を開発機で描いて渡す（open）
 - YOH-123 G-044 OQ-008 の答えに沿って、ジョブの中で Flutter SDK が動くと確かめて行を閉じる（open）
 - YOH-151 G-039 OCR の精度と時間を両 OS の実機で測って記録する（open）
@@ -169,4 +169,4 @@
 - G-063（M2）端末の文字の大きさの扱い: アプリは OS の倍率に従い、月表示のマスの中の字（日付の数字と 10px の金額）だけ倍率の上限を 1.0 にする `[assumed]`（`design/notes.md` の「文字」）。残り: widget テスト（TC-116）は、`app/` の月表示（YOH-082）と `flutter test --no-pub` を動かす行（YOH-080）を待つ。受け持つチケットは YOH-156
 - G-064（M1）[外待ち] YOH-080 と YOH-081 は `状態: done` だが、どちらも取り下げの節に「済んではいない」とあり、YOH-081 のコードは develop になくブランチ `feature/yoh-081-stage1-entry-repository` にだけある。`check.sh` に `flutter test` の行がない。`roadmap.md` の段 1 の子チケットの表では YOH-081 の前に要るもの（YOH-080 が done）、YOH-082 の前に要るもの（YOH-081 が done）が満たされて見えるが、実際には YOH-164 → YOH-123 → YOH-080 → YOH-081 の作り直しを待つ。残り: 秘書が YOH-080・YOH-081 の状態を実態に直す（これは秘書の作業として残る）。それまで YOH-082〜YOH-086 は、前に要るチケットの取り下げの節と develop のコードを照らしてから出す
 - G-065（M1）[外待ち] YOH-083（手入力の画面）の受け入れ確認が満たせない。TC-011・TC-019・TC-020 を `check.sh` から動かす flutter test の行がなく、`app/` に Flutter のプロジェクト（`pubspec.yaml`・`lib/`・`test/`）がない。保存の前の入力の確かめと `EntryRepository`（YOH-081）は develop にない。前に要る YOH-082 は open。原因と照らし方は G-064。残り: G-064 の作り直し（YOH-164 → YOH-123 → YOH-080 → YOH-081 → YOH-082）が済んで、`check.sh` が `flutter test --no-pub` を動かすようになってから、YOH-083 で画面と TC-011・TC-019・TC-020 のテスト（`entry.html` を基準にする。金額のない保存を断る: ADR 0001）を作る。作るのは YOH-083（open のまま）
-- G-066（M1）YOH-105 が `app/ios/Runner/Info.plist` を Flutter のプロジェクトより前に手で置いた（`ITSAppUsesNonExemptEncryption` = false）。YOH-080 は `状態: done` だが `app/pubspec.yaml` がない（G-064）。残り: `app/` を作る変更が `Info.plist` を上書きせず値を残す（TC-104）。TC-043 の使う理由の文は YOH-080 の作り直しが足す。受け持つチケットは YOH-165（YOH-080 の作り直しのあと）
+- G-066（M1）YOH-105 が `app/ios/Runner/Info.plist` を Flutter のプロジェクトより前に手で置いた（`ITSAppUsesNonExemptEncryption` = false）。YOH-080 は `状態: done` だが `app/pubspec.yaml` がない（G-064）。YOH-104 も `app/ios/Runner/PrivacyInfo.xcprivacy` を先に置いた。残り: `app/` を作る変更が `Info.plist` と `PrivacyInfo.xcprivacy` を上書きせず残し、`PrivacyInfo.xcprivacy` を Runner の資源に入れる（TC-104・TC-102）。YOH-165 は YOH-080 の作り直しと同じ変更で入れる（`app/` を作る変更が入れ、TC-102 を通す。`project.pbxproj` ができる変更に組み込みがないと `check.sh` が落ちるため）。TC-043 の使う理由の文は YOH-080 の作り直しが足す。受け持つチケットは YOH-165
