@@ -1,5 +1,5 @@
 # YOH-164 G-044 ジョブの PATH から Homebrew の Flutter を外す（OQ-008。マスターの用意）
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: マスター
@@ -40,3 +40,7 @@ M: M1
 
 ## 確かめた結果
 
+- 確かめた日: 2026-12-27
+- 秘書の設定で、このプロジェクトのジョブの PATH から `flutter` と `dart` を外した。機械に入っている Flutter はそのまま
+- `.flutter-sdk/` がないワークツリーの PATH で、`command -v flutter` と `command -v dart` の出力は空だった（準備・確かめと、実装の担当の道具の両方）
+- 同じ PATH で、`app/.flutter-version` を仮に置いて `sh scripts/prepare.sh` を動かすと、公式の配布から `.flutter-sdk/` に入り、確かめの環境（通信なし）で `flutter --version` が動いた。YOH-123 の確かめはジョブが改めてする

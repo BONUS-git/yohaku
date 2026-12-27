@@ -238,7 +238,8 @@ class External(unittest.TestCase):
             os.path.join(ROOT, "app", "android", "app", "src", "main", "res") + os.sep,
             os.path.join(ROOT, ".ai", "design") + os.sep,  # [assumed] 画面のモックの画像
         )
-        skip = {".git", "test-results", ".venv", "node_modules", ".secretary-build"}
+        # .flutter-sdk と .pub-cache は prepare.sh が入れるもの（git の外）
+        skip = {".git", "test-results", ".venv", "node_modules", ".secretary-build", ".flutter-sdk", ".pub-cache"}
         exts = (".png", ".jpg", ".jpeg", ".heic", ".webp", ".gif", ".tif", ".tiff", ".bmp")
         stray, lists = [], []
         for dirpath, dirnames, filenames in os.walk(ROOT):
