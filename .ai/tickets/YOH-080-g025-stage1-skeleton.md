@@ -1,8 +1,10 @@
 # YOH-080 G-025 段 1 の骨組みと準備・点検を作る
-状態: done
+状態: open
 M: M1
 種類: 実装
 担当: ジョブ
+親: なし
+依存: YOH-123
 
 ## 目的
 
@@ -36,6 +38,9 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
   アプリのデータのディレクトリに `NSURLIsExcludedFromBackupKey` を付けることの結合テストを足す。点検が崩れた入力で失敗することも
   テストで確かめる（TC-042・TC-043）。G-024 の (b) の両 OS の手の確かめは、カメラの取り込み（段 2）のあとで YOH-035 が受け持つ
 - 依存を足すときは `scripts/prepare.sh` とマニフェストを更新する（ロックファイルは秘書が作る）
+- `app/` を作る変更は、既にある `app/ios/Runner/Info.plist` の申告と `PrivacyInfo.xcprivacy` を残し、後者を `project.pbxproj` の Runner の資源に入れる。
+  分けると TC-102 で `check.sh` が落ちるので、YOH-165 の範囲も同じ変更で入れて、YOH-165 も done にする
+- `flutter test` は 127.0.0.1 のサーバーを立てる。秘書の確かめは、このレポジトリでは localhost だけを許してある（外への通信は止まったまま）
 
 ## 受け入れ確認
 
@@ -51,8 +56,3 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
   （ADR 0007・ADR 0008）
 - `.ai/environment.md` §2 に、ジョブの中で `flutter pub get` の再実行と `flutter test --no-pub` が通ったことが、確かめた日と結果とともに書かれている（G-044）
 - `sh scripts/check.sh` が `flutter test --no-pub` を含めて通る
-
-## 取り下げ
-
-取り下げ: 秘書（やり方を変えても 1 回の変更で進まなかった）。済んではいない。同じやり方で作り直さない（AUT-106）。
-開き直すときは、この節を消す。
