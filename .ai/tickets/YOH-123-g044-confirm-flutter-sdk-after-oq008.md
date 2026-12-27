@@ -12,7 +12,7 @@ YOH-107（取り下げ）に代わって、`.ai/gaps.md` の G-044（暫定・M1
 `app/.flutter-version` もこのチケットが置く。
 
 ## 依存
-- 前に要るもの: `roadmap.md` の「着手の前に済ませるチケット」の表の、この行の「前に要るもの」が done（YOH-106 の done と、YOH-164 の done（マスターの用意: ジョブの PATH から Homebrew の Flutter を外す。OQ-008。`.ai/environment.md` の「マスターが用意するもの」の箇条書き））
+- 前に要るもの: `roadmap.md` の「着手の前に済ませるチケット」の表の、この行の「前に要るもの」が done（YOH-106 の done と、YOH-164 の done（マスターの用意: ジョブの PATH から Homebrew の Flutter を外す。OQ-008。`.ai/environment.md` の「マスターが用意するもの」の箇条書き）。2026-12-27 のジョブは Bash が `sh scripts/check.sh` だけに絞られ確かめられなかった。道具に断られたときは、秘書がこのワークツリーで `prepare.sh` を動かして確かめる。ADR 0010・OQ-006）
 - 設計文書: `.ai/gaps.md` の G-044・`.ai/open-questions.md` の OQ-008・`.ai/environment.md` の §2「準備と動かし方」と「マスターが用意するもの」・`.ai/adr/0010-provision-flutter-sdk-in-worktree.md`
 
 ## 受け持つ TC
