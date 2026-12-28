@@ -1,9 +1,10 @@
 # 進捗（秘書が書く写し）
 
-秘書の固定コードがマージのたびに書く（2026-12-27）。ジョブは変えない。コンソールは表示のたびに計算し直すので、この数と同じとは限らない（CI はあとで変わりうる）。
+秘書の固定コードがマージのたびに書く（2026-12-29）。ジョブは変えない。コンソールは表示のたびに計算し直すので、この数と同じとは限らない（CI はあとで変わりうる）。
 
 - 段階: 実装
 - 今の M: M1
+- MVP: 確認待ち
 - 点検 1 件
 - チケット 93/118
 - TC 0/84
@@ -14,7 +15,7 @@
 - 今決める 0
 
 ## 達成の事実
-- [x] MVP（`.ai/mvp.md`）をマスターが確かめている
+- [ ] MVP（`.ai/mvp.md`）をマスターが確かめている
 - [x] デザインのモック（`.ai/design/mock/`）をマスターが確かめている
 - [x] `.ai/roadmap.md` に今の M（M1）の FR の一覧があり、読めない範囲がない
 - [ ] M1 のチケット（`M: M1`。実機の確認は動作確認の段階で）があり、すべて done
@@ -157,7 +158,6 @@
 - G-005（M2）無料 / 有料の境界と料金。課金と広告は中心の体験（撮る → 予定とお金を月表示で見る）に要らないので M1 の外。M1 はすべて無料で、課金も広告も入れない。構想の方針は、日常の基本機能と CSV の書き出し（FR-036）は無料（`brief.md` 7）。M2 での検討項目: (a) 有料にする候補（クラウドバックアップ・端末間の同期・追加の便利機能。`brief.md` 7）の線引き（G-009 にかかわる）、(b) ストアの課金への対応（購入の復元、ネットワークなしでの購入の確認。NFR-002・NFR-004・NFR-007・NFR-016）、(c) 広告を入れるか（FR-008・NFR-007。広告の部品が通信することと NFR-004 が両立するか）、(d) 料金の額と公開の範囲、M1 の機能のうちどれを無料のままにするか（お金の判断なので M2 に入るときにマスターに聞く。課金の形は買い切り・機種変更の移行は無料: G-054）。影響の範囲: `requirements.md`（「未決定事項」の料金の行・FR-008・FR-036・NFR-002・NFR-004・NFR-007・NFR-016）・`security.md`・`roadmap.md` の M2・G-009。残りはない（YOH-006 が done。秘書が閉じた）
 - G-013（M2）YOH-006 には `M:`・`種類:` の行と題の G-NNN（G-005）がある。残るのは check.sh でチケットの 3・4 行目まで確かめること。YOH-007 には `種類:` の行がない（3 行目が `M: M1`。レビュー 0004）。3・4 行目を確かめる点検を入れる同じ変更で、YOH-007 に `種類:` の行を足す。`scripts/` は `.ai/` の外なので、次に触る M2 で入れる
 - G-018（M2）ストアの開発者の登録（App Store と Google Play。費用がかかる）とアカウント。M1 に要るアカウントは 2 つに分ける（`architecture.md` の「費用とアカウント」）。実機で確かめる分は費用がかからない（iOS は Xcode と Apple ID の開発用の署名で自分の端末に入れる。Android は開発者モードと USB デバッグで入れ、署名の鍵は自分で作る）。公開できる形に署名する分（iOS の App Store・TestFlight 向けの署名、Google Play への提出）は登録が要る。M1 は登録せず、「最初の流れが両 OS の実機で通る」は登録なしで確かめ、「両 OS で公開できる状態」は登録のあとに残る手順が配布用の署名・提出・審査の申請だけの状態と読む [assumed]。その手順と登録の有無で変わる箇所は `deploy/readiness.md` に書く。この読み方なら M1 の完了は止めない（M1 は要回答にしない）。登録するか・時期・名義・テスターの集め方はお金と公開の範囲にかかるので OQ-011（要回答・M2 を止める）で聞いている。答えまで登録しない（PRE-093）。答えのあとのそろえは YOH-146。Apple ID の用意と実機での確かめはマスターが行う。実際の ID などはレポジトリに書かない
-- G-019（M2）`mvp.md` の範囲を変えない参照の直し 2 つは YOH-031 で行う（`mvp.md` の直しは確認が外れるので、それだけの変更で出す）。(a) 「未確定」の表から技術スタックを外す（ADR 0004・G-001 で決定。CF-007）。(b) 「M1 の完了の目安」の「両 OS で公開できる状態」の項に NFR-001 の番号を添える（CF-005）。どちらも範囲（M1 に入れる FR・入れない FR・最初に通す一連の流れ・非機能要件）を変えない。それまでは ADR 0004 と `requirements.md` の「未決定事項」が正本
 - G-020（M1）ONNX Runtime を Dart から呼ぶ方法と、PP-OCR の検出・認識の前処理と後処理は `environment.md` の §1 の「OCR の呼び方」に仮の既定として書いてある `[assumed]`。形にするのは段 2（OCR）の実装の YOH-034（題に G-020。受け持つ TC は `tests/test-plan.md` の TC-032〜TC-041 で、YOH-029 が書いた）。作ってから見直す。公式の ONNX Runtime Mobile の C API を `dart:ffi` で直に呼び（第三者の包みを使わない）、前処理と後処理は Dart で書いて端末なしで単体テストする。ADR 0004 は置き換えない（呼び方は差し替え口 `TextRecognizer` の内側に閉じ、あとで変えても安い）。危うさ（ffi の結び付けを保つ手間・Dart の処理が NFR-009 の時間を食うこと）の扱いは `open-questions.md` の RK-001
 - G-024（M1）`security.md` の守りの確かめを、M1 の段に乗せる。`app/` がまだないので、今は点検できない。(a) 段 1（`app/` を作る）で `scripts/check.sh` に自動の点検を足す: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の子の YOH-080（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]`
 - G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 の最初の子（YOH-080）で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` の引数なしの準備に足す（`prepare.sh` は今、`PUB_CACHE` を `.pub-cache/` に向け、`app/pubspec.yaml` があれば `pub get` を動かす。SDK がなければ文を出して飛ばす（YOH-075）。OCR の画像の道具の `ocr-samples` の準備もある。以下は YOH-080 が足す残り）: `.flutter-version` の Flutter SDK を確かめ、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。あわせて、`app/pubspec.yaml` ができて `pub get` を初めて動かすときに、Flutter や Dart がホームの下に書く設定・利用の統計（`.flutter`・`.dart-tool` など）の置き場を確かめ、止まるものは環境変数でレポジトリの中に向けて `.gitignore` と `environment.md` の §2 に書く `[assumed]`（YOH-075 は `app/pubspec.yaml` がなく Flutter を呼ばないので向けていない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。受け持つチケットは YOH-080（題に G-025。段 1 の YOH-033 の最初の子）で、その受け入れ確認に (a)〜(c) がある。YOH-080 の前に要るものは `roadmap.md` の「着手の前に済ませるチケット」の表がすべて done。モデルのファイルは YOH-034（FR-026）が置き、YOH-080 は行のない `models.sha256` とそれを照らす点検を作る `[assumed]`。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029）で、受け持つ子は `roadmap.md` の「段 1 の子チケット」の表 `[assumed]`
