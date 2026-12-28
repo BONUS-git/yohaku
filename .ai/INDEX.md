@@ -129,7 +129,7 @@
 - `.ai/tickets/YOH-028-align-g014-provisional-refs.md` — G-014 を決定として指す CF-004・CF-006・CF-008 を暫定にそろえる（→ `.ai/open-questions.md`・`.ai/gaps.md` の G-014。YOH-025 の題に G-014 の子）
 - `.ai/tickets/YOH-029-stage2-and-g024-test-cases.md` — G-029 段 2 の FR とカメラの権限の守りの TC-032〜TC-045 を書く（K-008。YOH-025 の子）
 - `.ai/tickets/YOH-030-stage3-4-fr-test-cases.md` — 段 3・段 4 の FR の TC を書く（TC-046〜TC-079。YOH-025 の子）
-- `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `.ai/mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子。M2。M1 の達成の確認のあと、次にマスターが `.ai/mvp.md` を確かめ直す変更とまとめて出す）
+- `.ai/tickets/YOH-031-mvp-reference-fixes.md` — G-019 `.ai/mvp.md` の範囲を変えない参照の直し 2 つ（K-006。YOH-025 の子。M2。`.ai/mvp.md` の直しだけの変更で出した。done）
 - `.ai/tickets/YOH-032-g012-tc-owner-check.md` — G-012 境目の TC と受け持つ実装のチケットのそろいの点検（K-007。YOH-025 の子）
 - `.ai/tickets/YOH-033-stage1-implementation.md` — G-025 段 1 エントリ・月表示・手入力の実装の親（YOH-025 の子。子は YOH-080〜YOH-086。K-011・G-041）
 - `.ai/tickets/YOH-034-stage2-implementation.md` — G-020 段 2 画像取り込みの実装（YOH-025 の子）
