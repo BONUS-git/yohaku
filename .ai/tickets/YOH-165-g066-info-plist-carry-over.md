@@ -23,7 +23,7 @@ TC-104（申告。YOH-105 が作った点検をそのまま通す）・TC-102（
   （TC-102 が pbxproj のあるときに求める）
 - 組み込みは、`project.pbxproj` ができる同じ変更（YOH-080 の作り直し）で入れる。`flutter create` の pbxproj には組み込みが
   入らず、別の変更に分けると `sh scripts/check.sh` が落ちるため
-- 変えないもの: `scripts/checks/tc104_export_compliance.py`・`scripts/checks/tc102_privacy_manifest.py`・OQ-012（YOH-147）の答えで変わる値
+- 変えないもの: `scripts/checks/tc104_export_compliance.py`・`scripts/checks/tc102_privacy_manifest.py`・OQ-012 で決まった false
 
 ## 受け入れ確認
 
