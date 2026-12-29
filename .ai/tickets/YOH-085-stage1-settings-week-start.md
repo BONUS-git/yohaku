@@ -26,6 +26,7 @@ TC-024・TC-107・TC-108（`.ai/tests/test-plan.md`）
 ## 範囲
 
 - `settings` の `week_start`（なければ日曜から。`monday` で月曜から）の保存と読み出し、設定の画面の選択、月表示への反映
+- 月表示（YOH-082）と設定をつなぐ下の操作の帯（G-074）。目印 `tab-month`・`tab-settings` を付ける（`tab-recurring` は YOH-037）
 - 設定の画面とタブに外部のサービスとつなぐ設定や入口を置かない（REQ-020。TC-107）
 - 画面と設定の項目は FR にあるものだけにする（REQ-022。TC-108）
 

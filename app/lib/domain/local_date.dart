@@ -44,6 +44,18 @@ class LocalDate implements Comparable<LocalDate> {
   final int month;
   final int day;
 
+  /// 曜日（`DateTime.monday`=1 … `DateTime.sunday`=7）。
+  int get weekday => DateTime.utc(year, month, day).weekday;
+
+  /// [days] 日あとの日（負なら前）。
+  LocalDate addDays(int days) {
+    final d = DateTime.utc(year, month, day + days);
+    return LocalDate(d.year, d.month, d.day);
+  }
+
+  /// その月の日数。
+  static int daysInMonth(int year, int month) => DateTime.utc(year, month + 1, 0).day;
+
   @override
   int compareTo(LocalDate other) {
     if (year != other.year) return year.compareTo(other.year);

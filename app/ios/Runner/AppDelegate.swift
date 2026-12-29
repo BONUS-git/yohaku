@@ -21,6 +21,15 @@ import UIKit
     guard let registrar = registry.registrar(forPlugin: "yohaku/app_data") else { return }
     let channel = FlutterMethodChannel(name: "yohaku/app_data", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { call, result in
+      if call.method == "dataDirectory" {
+        // データの置き場所は Application Support（Dart の AppDataDirectory.locate）
+        if let url = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+          result(url.path)
+        } else {
+          result(FlutterError(code: "no_data_dir", message: "data directory unavailable", details: nil))
+        }
+        return
+      }
       guard call.method == "excludeFromBackup", let path = call.arguments as? String else {
         result(FlutterMethodNotImplemented)
         return

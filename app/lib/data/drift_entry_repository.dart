@@ -46,6 +46,17 @@ class DriftEntryRepository implements EntryRepository {
   }
 
   @override
+  Future<List<Entry>> inMonth(int year, int month) async {
+    final first = LocalDate(year, month, 1);
+    final last = LocalDate(year, month, LocalDate.daysInMonth(year, month));
+    final rows = await _db.customSelect(
+      'SELECT ${entriesColumns.join(', ')} FROM entries WHERE date >= ? AND date <= ? ORDER BY date, id',
+      variables: [Variable<String>(first.toString()), Variable<String>(last.toString())],
+    ).get();
+    return rows.map((r) => _toEntry(r.data)).toList();
+  }
+
+  @override
   Future<void> delete(int id) async {
     await _db.customUpdate(
       'DELETE FROM entries WHERE id = ?',

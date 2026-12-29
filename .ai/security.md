@@ -120,7 +120,7 @@ NFR-004/007（集めない）から出る設定で、比べる案がない `[ass
 ### OS のバックアップから外す（ADR 0008）
 
 - Android は `android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）
-- iOS は `NSURLIsExcludedFromBackupKey` を、アプリのデータのディレクトリを作るときに付ける（`app/lib/app_data_directory.dart` の `AppDataDirectory.ensure` が、作ったあとに MethodChannel `yohaku/app_data` で `AppDelegate.swift` を呼び、印を付ける。付けられなければ失敗を返す。Dart の側の呼び出しは TC-043 の単体テスト、Swift の側の文字列は TC-043 の点検が確かめ、実機で OS のバックアップと端末間の移行にデータが入らないことは TC-099 の手の確認（YOH-086）が確かめる）。DB ファイルは、この `AppDataDirectory.ensure` が返したディレクトリの下に置く（YOH-081。TC-133）
+- iOS は `NSURLIsExcludedFromBackupKey` を、アプリのデータのディレクトリを作るときに付ける（`app/lib/app_data_directory.dart` の `AppDataDirectory.ensure` が、作ったあとに MethodChannel `yohaku/app_data` で `AppDelegate.swift` を呼び、印を付ける。付けられなければ失敗を返す。Dart の側の呼び出しは TC-043 の単体テスト、Swift の側の文字列は TC-043 の点検が確かめ、実機で OS のバックアップと端末間の移行にデータが入らないことは TC-099 の手の確認（YOH-086）が確かめる）。DB ファイルは、この `AppDataDirectory.ensure` が返したディレクトリの下に置く（YOH-081。TC-133）。そのディレクトリは `AppDataDirectory.locate` が同じチャンネルのメソッド `dataDirectory` で OS に聞いて決める（iOS は Application Support、Android は `filesDir`。YOH-082。TC-138）
 - 機種変更のとき、M1 で持ち出せるのは CSV（FR-036）だけ。M2 は暗号化したバックアップのファイル（FR-044・REQ-150・ADR 0011）だけで移す。OS のバックアップと端末間の移行は外したまま（G-022）
 - バックアップを読み込んで `images/` を入れ替えたあとは、新しい `images/` にも `NSURLIsExcludedFromBackupKey` を付け直す（iOS）。Android は `allowBackup="false"` と `dataExtractionRules` がアプリ全体に効くので、付け直しは要らない。
   読み込みの一時の領域 `restore/` と書き出しの一時の領域 `exports/` は、OS のバックアップに入らない一時領域に置く。
