@@ -4,12 +4,12 @@
 
 - 段階: 実装
 - 今の M: M1
-- 点検 0
-- チケット 99/128
+- 点検 1 件
+- チケット 101/128
 - TC 0/75
 - 仮想端末 0/4
 - FR の TC 38/38
-- gaps のチケットなし 0
+- gaps のチケットなし 1
 - gaps の外待ち 2
 - CI はコンソールで
 - 今決める 0
@@ -23,7 +23,7 @@
 - [x] M1 の FR にすべてテスト項目（`.ai/tests/test-plan.md` の TC）がある
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
-- [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
+- [ ] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [x] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
@@ -98,6 +98,7 @@
 - YOH-075 段 1 の準備: prepare.sh で Flutter の依存の置き場をワークツリーの中にする
 - YOH-076 M1 の実装で失敗した変更の振り返りを retros.md に書く
 - YOH-077 G-039 OCR の層 A の入力と、その点検を作る
+- YOH-080 G-025 段 1 の骨組みと準備・点検を作る
 - YOH-087 YOH-075 の前提: YOH-075 と YOH-033 の依存の輪を解く
 - YOH-089 G-041 段 1 の子への分けと TC の付け直しの帳簿をそろえる
 - YOH-090 M1 のセキュリティの見直し
@@ -128,6 +129,7 @@
 - YOH-122 段 1 の前提: ジョブの環境で Flutter SDK が動かないことを要回答にする
 - YOH-123 G-044 OQ-008 の答えに沿って、ジョブの中で Flutter SDK が動くと確かめて行を閉じる
 - YOH-164 G-044 ジョブの PATH から Homebrew の Flutter を外す（OQ-008。マスターの用意）
+- YOH-165 G-066 Flutter のプロジェクトを作るとき Info.plist の申告を残す
 - YOH-167 G-064 取り下げた段 1 のチケットを開き直して、作り直しの順を依存に書く
 - YOH-168 G-069 アプリ名の要件と前提のそろえを確かめて行を閉じる
 - YOH-170 R-076 手の TC が実機の確認のマスターのチケットにない
@@ -144,7 +146,6 @@
 - YOH-073 G-039 OCR の読み取りの確かめと画像と実機の計測を作る（open）
 - YOH-074 G-040 撮影から確認カードまでの時間の計測用のビルドと手順を作る（open）
 - YOH-079 G-039 OCR の精度の計測の integration_test と手順を作る（open）
-- YOH-080 G-025 段 1 の骨組みと準備・点検を作る（open）
 - YOH-081 段 1 エントリの保存を作る（open）
 - YOH-082 段 1 月表示と月のサマリーを作る（open）
 - YOH-083 段 1 手入力の画面を作る（open）
@@ -158,7 +159,6 @@
 - YOH-151 G-039 OCR の精度と時間を両 OS の実機で測って記録する（open）
 - YOH-152 G-040 撮影から確認カードまでの時間を両 OS の実機で測って記録する（open）
 - YOH-153 TC-103 Xcode の Privacy Report を見て記録する（open）
-- YOH-165 G-066 Flutter のプロジェクトを作るとき Info.plist の申告を残す（open）
 - YOH-172 段 3 カレンダーを実機と仮想端末で確かめて記録する（open）
 - YOH-173 段 4 定期項目と予定の流れを実機と仮想端末で確かめて記録する（open）
 - YOH-174 段 5 流れの通しと CSV を実機と仮想端末で確かめて記録する（open）
@@ -170,17 +170,17 @@
 - G-013（M2）YOH-006 には `M:`・`種類:` の行と題の G-NNN（G-005）がある。残るのは check.sh でチケットの 3・4 行目まで確かめること。YOH-007 には `種類:` の行がない（3 行目が `M: M1`。レビュー 0004）。3・4 行目を確かめる点検を入れる同じ変更で、YOH-007 に `種類:` の行を足す。`scripts/` は `.ai/` の外なので、次に触る M2 で入れる
 - G-018（M2）ストアの開発者の登録（App Store と Google Play。費用がかかる）とアカウント。M1 に要るアカウントは 2 つに分ける（`architecture.md` の「費用とアカウント」）。実機で確かめる分は費用がかからない（iOS は Xcode と Apple ID の開発用の署名で自分の端末に入れる。Android は開発者モードと USB デバッグで入れ、署名の鍵は自分で作る）。公開できる形に署名する分（iOS の App Store・TestFlight 向けの署名、Google Play への提出）は登録が要る。M1 は登録せず、「最初の流れが両 OS の実機で通る」は登録なしで確かめ、「両 OS で公開できる状態」は登録のあとに残る手順が配布用の署名・提出・審査の申請だけの状態と読む [assumed]。その手順と登録の有無で変わる箇所は `deploy/readiness.md` に書く。この読み方なら M1 の完了は止めない（M1 は要回答にしない）。OQ-011 で、名義と公開の時期が決まるまで登録しないと決めた（PRE-093）。残るのは、名義・時期・テスターの集め方の答えを得て、`deploy/readiness.md` と `architecture.md` をそろえ、行を閉じること（YOH-146）。Apple ID の用意と実機での確かめはマスターが行う。実際の ID などはレポジトリに書かない
 - G-020（M1）ONNX Runtime を Dart から呼ぶ方法と、PP-OCR の検出・認識の前処理と後処理は `environment.md` の §1 の「OCR の呼び方」に仮の既定として書いてある `[assumed]`。形にするのは段 2（OCR）の実装の YOH-034（題に G-020。受け持つ TC は `tests/test-plan.md` の TC-032〜TC-041 で、YOH-029 が書いた）。作ってから見直す。公式の ONNX Runtime Mobile の C API を `dart:ffi` で直に呼び（第三者の包みを使わない）、前処理と後処理は Dart で書いて端末なしで単体テストする。ADR 0004 は置き換えない（呼び方は差し替え口 `TextRecognizer` の内側に閉じ、あとで変えても安い）。危うさ（ffi の結び付けを保つ手間・Dart の処理が NFR-009 の時間を食うこと）の扱いは `open-questions.md` の RK-001
-- G-024（M1）`security.md` の守りの確かめを、M1 の段に乗せる。`app/` がまだないので、今は点検できない。(a) 段 1（`app/` を作る）で `scripts/check.sh` に自動の点検を足す: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の子の YOH-080（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]`
-- G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 の最初の子（YOH-080）で形にする。`app/` がまだないので今は作れない。(a) `scripts/prepare.sh` の引数なしの準備に足す（`prepare.sh` は今、`PUB_CACHE` を `.pub-cache/` に向け、`app/pubspec.yaml` があれば `pub get` を動かす。SDK がなければ文を出して飛ばす（YOH-075）。OCR の画像の道具の `ocr-samples` の準備もある。以下は YOH-080 が足す残り）: `.flutter-version` の Flutter SDK を確かめ、コミットした OCR のモデル（`app/assets/ocr/`）を `app/assets/ocr/models.sha256` と照らす（モデルは取らない）。あわせて、`app/pubspec.yaml` ができて `pub get` を初めて動かすときに、Flutter や Dart がホームの下に書く設定・利用の統計（`.flutter`・`.dart-tool` など）の置き場を確かめ、止まるものは環境変数でレポジトリの中に向けて `.gitignore` と `environment.md` の §2 に書く `[assumed]`（YOH-075 は `app/pubspec.yaml` がなく Flutter を呼ばないので向けていない）。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・ビルドの出力を足す。(c) `scripts/check.sh` に足す: `app/` で `flutter test --no-pub` を動かす（Flutter SDK がなければ黙って飛ばさず失敗する）、コミットしたモデルの SHA-256 を照らす（ファイルがないか値が合わなければ失敗する）、署名の鍵と `key.properties` がレポジトリに入っていないことを確かめる。(d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。受け持つチケットは YOH-080（題に G-025。段 1 の YOH-033 の最初の子）で、その受け入れ確認に (a)〜(c) がある。YOH-080 の前に要るものは `roadmap.md` の「着手の前に済ませるチケット」の表がすべて done。モデルのファイルは YOH-034（FR-026）が置き、YOH-080 は行のない `models.sha256` とそれを照らす点検を作る `[assumed]`。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029）で、受け持つ子は `roadmap.md` の「段 1 の子チケット」の表 `[assumed]`
+- G-024（M1）`security.md` の守りの確かめを、M1 の段に乗せる。(a) は段 1 の YOH-080 が `scripts/checks/tc042_android_manifest.py`・`scripts/checks/tc043_ios_plist.py`・`app/test/app_data_directory_test.dart` として足し、`scripts/check.sh` から動く（Android のマージ済みのマニフェストは Gradle なしの近似 `[assumed]`。今の骨組みでも androidx.core のマニフェストが自分のアプリの署名の権限 `<applicationId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` を足すとみられ、点検はこの名前で終わる権限だけを `READ_CALENDAR` のほかに許す（外への通信をしない。Gradle を動かして確かめてはいない）。段 2 で最初の部品（カメラ・写真の選択・OCR）を足す YOH-034（M1）が、TC-042 を本物のマージ済みのマニフェストの点検に替えるか、部品ごとのマニフェストの権限を点検に足す。YOH-034 の受け入れ確認に入れた）。(a) の中身: Android のリリース版のマージ済みのマニフェストに `INTERNET`・`ACCESS_NETWORK_STATE`・`CAMERA`・`READ_MEDIA_IMAGES`・`READ_EXTERNAL_STORAGE`・`WRITE_CALENDAR`・`POST_NOTIFICATIONS` がなく、権限は `READ_CALENDAR` と署名の権限（上）だけであること。`android:allowBackup="false"` と `dataExtractionRules`（cloud-backup と device-transfer をどちらも外す）があること。iOS の Info.plist に ATS の例外（`NSAppTransportSecurity`）と通信の entitlement がなく、使う理由の文は `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけであること。アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けること（Dart の側は MethodChannel の呼び出しの単体テストと Swift の側の文字列の点検、Swift の側の実機の動きは TC-099 の手の確認・YOH-086 `[assumed]`。ADR 0007・ADR 0008・NFR-004・NFR-005・NFR-008）。(b) 段 2（カメラ）で、カメラの権限を断ったときと OS の設定で取り消したときに、写真からの選択と手入力が使えることを両 OS の実機で手で確かめ、`report.md` の「動作確認」に記録する（NFR-006）。(a) は段 1 のうちに通すため段 1 の子の YOH-080（題に G-025）が受け持ち、その受け入れ確認と依存（ADR 0007・ADR 0008）に (a) の自動の点検（`tests/test-plan.md` の TC-042・TC-043）がある。(b) は YOH-035（題に G-024）が受け持ち、その受け入れ確認に両 OS の手の確かめ（TC-044・TC-045）がある。TC は YOH-029 が書いた `[assumed]`
+- G-025（M1）`environment.md` の §1・§2・§5 の準備と点検を、`app/` を作る段 1 の最初の子（YOH-080）で形にした。(a) `scripts/prepare.sh` の引数なしの準備は、`PUB_CACHE` を `.pub-cache/` に、`HOME` と `XDG_CONFIG_HOME` を `.flutter-home/` に向け（統計の送信も止める。ADR 0016・TC-131）、`app/assets/ocr/models.sha256` に行があればコミットした OCR のモデルを照らし（モデルは取らない。TC-129）、`pub get` のあとに `flutter precache --universal` を動かす。(b) `.gitignore` に `key.properties`・keystore・ローカルの xcconfig・`.dart_tool/`・`.flutter-home/` を足した。(c) `scripts/checks/` の確かめを `scripts/check.sh` がすべて動かす: `flutter_test.sh`（`flutter test --no-pub`。Flutter SDK がなければ黙って飛ばさず失敗する。結果は `test-results/flutter-test.xml`。TC-128）、`tc129_ocr_models.py`（ファイルがないか値が合わなければ失敗する）、`tc130_no_signing_secrets.py`（署名の鍵と `key.properties` がレポジトリにない）。行のない `models.sha256` は置いてあり、モデルとその行は YOH-034（FR-026）が足す。残り: (d) 秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす（秘書の CI の側の作業で、ジョブは `.github/` を変えない）。受け持つチケットは YOH-080（題に G-025。段 1 の YOH-033 の最初の子）で、その受け入れ確認に (a)〜(c) がある。YOH-080 の前に要るものは `roadmap.md` の「着手の前に済ませるチケット」の表がすべて done。モデルのファイルは YOH-034（FR-026）が置き、YOH-080 は行のない `models.sha256` とそれを照らす点検を作る `[assumed]`。段 1 の TC は `tests/test-plan.md` の TC-007〜TC-014・TC-016〜TC-024・TC-027・TC-030（YOH-027）と、G-024 の (a) の TC-042・TC-043（YOH-029）と、YOH-080 の部品の TC-128〜TC-132 で、受け持つ子は `roadmap.md` の「段 1 の子チケット」の表 `[assumed]`
 - G-039（M1）YOH-018 が作らないで残る OCR の計測の 3 つ。(a) 層 A は 2 つ。入力（`app/test_resources/ocr_layer_a/cases.json`）を作る道具 `layer_a.py` とその点検 TC-092 は YOH-077 で済んだ。TC-001（レシートの読み取りの層 A のテスト。`app/test/ocr/` の `flutter test`）は、`app/` と読み取り（FR-026）ができてから（YOH-088）。(b) 60 枚の画像・`lines.json`・フォントのライセンスの表示・`font.sha256` の固定は、Pillow と Noto Sans JP の取得にネットワークが要り、ジョブの中で作れない（描く道具と一覧と点検は YOH-018 で済んだ。描いて渡すのは YOH-114 で、open のまま出力と sha256 はまだ渡されていない。置く YOH-124 は open のまま YOH-114 を待つ）。(c) は 2 つ。層 B の integration_test・動かす手順・`report.md` の「動作確認」の「OCR の精度」の小節の枠は、`app/` が要る（ジョブが作る。YOH-079）。TC-004・TC-005（両 OS の実機の計測と記録）は、実機が要るのでマスターの作業（YOH-151。`担当: マスター`）。親は YOH-073（題に G-039）で、(a) は YOH-077 と YOH-088、(b) は YOH-114 と YOH-124、(c) は YOH-079 と YOH-151 で作る。M1 の FR（FR-026・FR-028）と NFR-014・NFR-015 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）
 - G-040（M1）YOH-019 が作らないで残る NFR-009 の計測。YOH-019 は、時間のログの形・記録の形・集計の道具（`app/tool/ocr_samples/timing.py`）と TC-091 を作った。残りは (a) 計測用のビルド（profile ビルドに `--dart-define=YOHAKU_MEASURE_NFR009=true`）のタイマーとログ（`{"source", "ms"}` を 1 回ごとに 1 行。`app/` と写真の記録の流れ（FR-025・FR-029）ができてから）、動かす手順と `report.md` の「NFR-009 の時間」の小節の枠も、ジョブが作る（YOH-074。題に G-040）。(b) 両 OS の実機で、OS ごとにアプリを 1 回起動し、撮影 10 回・画像の選択 10 回を続けて測って 1 つの JSONL にし（起動をまたぐときは起動ごとに `timing.py` を動かす）、`timing.py` で行にして `report.md` の「動作確認」の「NFR-009 の時間」の小節に書く（TC-006）。実機が要るのでマスターの作業（YOH-152。題に G-040。`担当: マスター`）、(c) 3 秒を超えた OS があれば RK-001 の扱いを検討するチケットを秘書に頼んで切り、番号を記録の行に書く（YOH-152）。M1 の FR（FR-025・FR-029）と NFR-009 を指すので向かう M は M1。あとで変えても安いものではなく、段 2 の受け入れ条件の前に要る（`roadmap.md` の「段の受け入れ条件の計測を作るチケット」の表）
-- G-046（M1）`[外待ち]` 待つ相手: 秘書。レビュー 0011 の R-057（中）。秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす作業（G-025 の (d)）は、秘書の CI の側で、ジョブは `.github/` を変えない。今の CI に Flutter SDK がなく、YOH-080 が `check.sh` に `flutter test --no-pub` を足すと、CI は赤になる（Flutter がなければ黙って飛ばさず失敗する）。ジョブが作るものはなく、チケットは切らない。秘書が用意するもの（秘書の CI の側）: (a) CI のランナーに `.flutter-version` の版の Flutter SDK を入れる、(b) CI の手順で `check.sh` の前に `sh scripts/prepare.sh` を動かす。閉じ方: YOH-080 のあとの CI で `check.sh` が通ったら、`environment.md` の表の CI の行を確かめた値に直し、この行を「決定」にする。G-025 の行は変えない（既にある行の直しは承認を待つ）。M1 の達成の「CI が緑」はこの行が済むまで満たせない
+- G-046（M1）`[外待ち]` 待つ相手: 秘書。レビュー 0011 の R-057（中）。秘書の CI に `.flutter-version` の Flutter SDK を用意し、`check.sh` の前に `prepare.sh` を動かす作業（G-025 の (d)）は、秘書の CI の側で、ジョブは `.github/` を変えない。`check.sh` は `scripts/checks/flutter_test.sh` で `flutter test --no-pub` を動かす（YOH-080。Flutter がなければ黙って飛ばさず失敗する）。CI に Flutter SDK が入るまで、CI の `check.sh` は赤になる。ジョブが作るものはなく、チケットは切らない。秘書が用意するもの（秘書の CI の側）: (a) CI のランナーに `.flutter-version` の版の Flutter SDK を入れる、(b) CI の手順で `check.sh` の前に `sh scripts/prepare.sh` を動かす。閉じ方: YOH-080 のあとの CI で `check.sh` が通ったら、`environment.md` の表の CI の行を確かめた値に直し、この行を「決定」にする。G-025 の行は変えない（既にある行の直しは承認を待つ）。M1 の達成の「CI が緑」はこの行が済むまで満たせない
 - G-058（M2）R-065: YOH-078 の 2 回目（前に要る YOH-114 が open のまま出て取り下げ）の事実・原因・再発防止を `retros.md` の「YOH-078 の 2 回目」の節に書いた。再発防止は、秘書がジョブを出す前に roadmap の表の行の前に要るものがすべて done かを照らすこと。どの FR も M も指さないので、向かう M は MVP のあと（M2）。ジョブが作るものがあるので `[外待ち]` にしない。受け持つチケットは YOH-150
 - G-060（M2）R-069 の残り: なくなった PRE-065 を指していた参照を、REQ-150 の前提の中身で指す形に直した。YOH-144 の受け入れ確認は「REQ-150 の前提に、書き出すたびのパスワード必須（OQ-009・ADR 0011）がある」を確かめ、ADR 0011 の背景は「`allocation.md` の REQ-150 の前提」を指す（YOH-149）。残りはない（YOH-149 が done。秘書が閉じた）
 - G-061（M2）TC-109・TC-111・TC-112・TC-115 は `tests/test-plan.md` に行があり、受け持つチケットは YOH-155 の子の YOH-160（TC-109）・YOH-161（TC-111・TC-115）・YOH-162（TC-112）（YOH-155 で済んだ）。手の TC-110 は YOH-154、TC-113・TC-114 は YOH-128 が作った。残り: TC-111・TC-112・TC-115 のテストはアプリのコード（`app/` の Flutter のプロジェクト。段 1〜段 4 の実装のチケット）を待ち、TC-109 の点検は `deploy/readiness.md` の行がそろう M1 の達成を待つ。要件の漏れ: REQ-023。`allocation.md` の REQ-023 の受け入れ条件「`アカウント` でない項目がすべて済み」には、`公開` の行（TC-110 の結果。YOH-154 は TC-109 が通ることを前に要るので輪になる）と、マスターの作業の `署名`・`審査` の行も入り、仕様の「署名・提出・審査の申請だけが残る状態」と合わない。秘書が REQ-023 の受け入れ条件を、点検の対象にする種類（`アカウント`・`公開`・`署名`・`審査` を除く）にそろえる（これは秘書の作業として残る）。YOH-160 はその見直しが済んでから着手する
-- G-063（M2）端末の文字の大きさの扱い: アプリは OS の倍率に従い、月表示のマスの中の字（日付の数字と 10px の金額）だけ倍率の上限を 1.0 にする `[assumed]`（`design/notes.md` の「文字」）。残り: widget テスト（TC-116）は、`app/` の月表示（YOH-082）と `flutter test --no-pub` を動かす行（YOH-080）を待つ。受け持つチケットは YOH-156
+- G-063（M2）端末の文字の大きさの扱い: アプリは OS の倍率に従い、月表示のマスの中の字（日付の数字と 10px の金額）だけ倍率の上限を 1.0 にする `[assumed]`（`design/notes.md` の「文字」）。残り: widget テスト（TC-116）は、`app/` の月表示（YOH-082）を待つ（`check.sh` の `flutter test --no-pub` の行は YOH-080 で済み）。受け持つチケットは YOH-156
 - G-064（M1）残りはない（2026-12-27）。YOH-080・YOH-081・YOH-124 を `状態: open` に戻し、取り下げの節を消した。段 1 の子と、土台の前に出ていた残りのチケットには `依存:` の行を足し、YOH-164（done）→ YOH-123 → YOH-080 → YOH-081 → YOH-082 の順を待つ。作り直しは各チケットが受け持つ
-- G-065（M1）[外待ち] 待つ相手: YOH-082。YOH-083（手入力の画面）の受け入れ確認が満たせない。TC-011・TC-019・TC-020 を `check.sh` から動かす flutter test の行がなく、`app/` に Flutter のプロジェクト（`pubspec.yaml`・`lib/`・`test/`）がない。保存の前の入力の確かめと `EntryRepository`（YOH-081）は develop にない。前に要る YOH-082 は open。原因と照らし方は G-064。残り: G-064 の作り直し（YOH-164 → YOH-123 → YOH-080 → YOH-081 → YOH-082）が済んで、`check.sh` が `flutter test --no-pub` を動かすようになってから、YOH-083 で画面と TC-011・TC-019・TC-020 のテスト（`entry.html` を基準にする。金額のない保存を断る: ADR 0001）を作る。作るのは YOH-083（open のまま）
-- G-066（M1）YOH-105 が `app/ios/Runner/Info.plist` を Flutter のプロジェクトより前に手で置いた（`ITSAppUsesNonExemptEncryption` = false）。YOH-080 は `状態: done` だが `app/pubspec.yaml` がない（G-064）。YOH-104 も `app/ios/Runner/PrivacyInfo.xcprivacy` を先に置いた。残り: `app/` を作る変更が `Info.plist` と `PrivacyInfo.xcprivacy` を上書きせず残し、`PrivacyInfo.xcprivacy` を Runner の資源に入れる（TC-104・TC-102）。YOH-165 は YOH-080 の作り直しと同じ変更で入れる（`app/` を作る変更が入れ、TC-102 を通す。`project.pbxproj` ができる変更に組み込みがないと `check.sh` が落ちるため）。TC-043 の使う理由の文は YOH-080 の作り直しが足す。受け持つチケットは YOH-165
-- G-068（M2）アイコンの方向と絵: 方向は `[assumed]`（`design/notes.md` の白 #ffffff の地に #7f031a の簡素な形で、文字を入れない）。残り: 絵を M2 の公開の準備で作り、マスターが確かめる（`deploy/readiness.md` の §1 のアイコンの行）
+- G-065（M1）[外待ち] 待つ相手: YOH-082。YOH-083（手入力の画面）の受け入れ確認が満たせない。TC-011・TC-019・TC-020 を動かす `app/` の Flutter のプロジェクトと `check.sh` の `flutter test --no-pub` の行は YOH-080 で済んだ。保存の前の入力の確かめと `EntryRepository`（YOH-081）は develop にない。前に要る YOH-082 は open。原因と照らし方は G-064。残り: G-064 の作り直しのうち YOH-081 → YOH-082 が済んでから、YOH-083 で画面と TC-011・TC-019・TC-020 のテスト（`entry.html` を基準にする。金額のない保存を断る: ADR 0001）を作る。作るのは YOH-083（open のまま）
+- G-066（M1）YOH-105 が `app/ios/Runner/Info.plist` を Flutter のプロジェクトより前に手で置いた（`ITSAppUsesNonExemptEncryption` = false）。YOH-104 も `app/ios/Runner/PrivacyInfo.xcprivacy` を先に置いた。`app/` を作る YOH-080 の変更が、`Info.plist` と `PrivacyInfo.xcprivacy` を上書きせず残し、`PrivacyInfo.xcprivacy` を `project.pbxproj` の Runner の資源に入れた（TC-104・TC-102 が `check.sh` で通る。`project.pbxproj` ができる変更に組み込みがないと `check.sh` が落ちるため、YOH-165 の範囲を同じ変更で入れた）。TC-043 の使う理由の文（`NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription`）も同じ変更で足した。受け持つチケットは YOH-165
+- G-068（M2）アイコンの方向と絵: 方向は `[assumed]`（`design/notes.md` の白 #ffffff の地に #7f031a の簡素な形で、文字を入れない）。今の骨組み（`app/`）には既定のアイコンの絵がなく（Android は `android:icon` なし、iOS の `AppIcon` は絵なし）、ファイル名に `@2x` を使うと公開の点検が当たる（`retros.md` の YOH-080）。残り: 絵を M2 の公開の準備で作り（名前は `icon-NNN.png` の形）、マスターが確かめる（`deploy/readiness.md` の §1 のアイコンの行）
 - G-070（M1）YOH-172 の目的の要約（21 行目）は、TC-127 が受け持つようになった REQ-155 の Android の実機の確かめ（起動で権限を求めないこと・カレンダーを断ったあとの扱い）を含まない。YOH-172 は前に要る YOH-036 が済むまで触れないので、YOH-036 が done になってから要約を TC-127 の行にそろえる
