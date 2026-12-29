@@ -287,6 +287,9 @@
 - `app/lib/data/`（`schema.dart`・`app_database.dart`・`drift_entry_repository.dart`）— 版 1 の DDL・DB を開く関数（WAL・`secure_delete`）・`EntryRepository` の drift の実装（ADR 0017・YOH-081）
 - `app/lib/usecase/save_manual_entry.dart`・`app/lib/platform/system_clock.dart` — 「手入力で保存する」操作と端末の今日（YOH-081）
 - `app/test/domain/entry_state_test.dart`・`app/test/domain/entry_validation_test.dart`・`app/test/data/entry_repository_test.dart`・`app/test/data/db_open_test.dart`・`app/test/db_location_test.dart`・`app/test/support/fake_clock.dart` — エントリの保存のテスト（TC-007〜TC-010・TC-012・TC-013・TC-016〜TC-018・TC-021・TC-022・TC-094・TC-133〜TC-135）
+- `app/lib/domain/manual_entry_form.dart` — 手入力の欄の確かめ（既定の日付・曜日・日付の確かめ・欄ごとの理由。純粋な Dart。YOH-083・TC-139）
+- `app/lib/ui/entry_screen.dart` — 手入力の画面（`entry.html`。`EditableText` で描く。保存は「手入力で保存する」操作だけ。YOH-083）。実装との違いは `design/notes.md` の「実装との違い（YOH-083）」
+- `app/test/domain/manual_entry_form_test.dart`・`app/test/ui/entry_screen_test.dart`・`app/test/usecase/manual_entry_flow_test.dart` — 手入力の画面と確かめのテスト（TC-011・TC-019・TC-020・TC-139）
 - `app/android/app/src/main/AndroidManifest.xml`・`app/android/app/src/main/res/xml/data_extraction_rules.xml` — Android の権限（`READ_CALENDAR` だけ）とバックアップ・端末間の移行の除外（ADR 0008・TC-042）
 - `app/ios/Runner/Runner.entitlements`・`app/ios/Runner/AppDelegate.swift` — iOS の空の entitlements と、バックアップから外す印を付ける Swift（ADR 0008・TC-043）
 - `app/assets/ocr/models.sha256` — OCR のモデルの SHA-256 の一覧（今は行なし。YOH-034 が足す。TC-129）

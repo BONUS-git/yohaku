@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yohaku/domain/entry.dart';
 import 'package:yohaku/domain/local_date.dart';
 import 'package:yohaku/main.dart';
+import 'package:yohaku/usecase/save_manual_entry.dart';
 import 'package:yohaku/usecase/show_month.dart';
 
 import '../support/fake_clock.dart';
@@ -24,7 +25,10 @@ void main() {
     tester.view.physicalSize = const Size(480, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(YohakuApp(showMonth: ShowMonth(repo, clock)));
+    await tester.pumpWidget(YohakuApp(
+      showMonth: ShowMonth(repo, clock),
+      saveManualEntry: SaveManualEntry(repo, clock),
+    ));
     await tester.pump();
   }
 
@@ -63,7 +67,8 @@ void main() {
     expect(tester.widget<Text>(find.text(_hint)).style!.color, const Color(0xFF5E5A53));
 
     expect(find.byType(Image), findsNothing);
-    expect(find.byType(ModalBarrier), findsNothing);
+    // 重なった画面（ダイアログなど）がない。Navigator の画面は透明の ModalBarrier を持つので、barrier ではなく経路で見る
+    expect(tester.state<NavigatorState>(find.byType(Navigator)).canPop(), isFalse);
     expect(channels.where((c) => !c.startsWith('flutter/')), isEmpty); // 権限などの呼び出しがない
   });
 
@@ -84,6 +89,7 @@ void main() {
       'month-summary-actual-expense',
       'month-summary-planned-expense',
       'month-summary-planned-income',
+      'month-manual-entry',
       'day-2026-12-01',
       'day-2026-12-31',
     ]) {
@@ -146,6 +152,34 @@ void main() {
     expect(label('month-summary-actual-expense'), '1月の支出（実績） 0円');
     expect(label('month-summary-planned-expense'), '1月の予定支出 7,000円');
     expect(label('month-summary-planned-income'), '1月の予定収入 +30,000円');
+    handle.dispose();
+  });
+
+  testWidgets('TC-011 月表示の「手で入れる」から開くと日付が今日で、保存すると月表示に出る', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpApp(tester);
+    expect(find.bySemanticsIdentifier('day-2026-12-15'), findsOneWidget);
+    String label(String id) => tester.getSemantics(find.bySemanticsIdentifier(id)).label;
+    expect(label('day-2026-12-15'), isNot(contains('円')));
+
+    await tester.tap(find.bySemanticsIdentifier('month-manual-entry'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.bySemanticsIdentifier('entry-screen'), findsOneWidget);
+    Finder input(String id) =>
+        find.descendant(of: find.bySemanticsIdentifier(id), matching: find.byType(EditableText));
+    expect(tester.widget<EditableText>(input('date-input')).controller.text, '2026-12-15');
+
+    await tester.enterText(input('amount-input'), '1280');
+    await tester.pump();
+    await tester.tap(find.bySemanticsIdentifier('save-entry'));
+    await tester.pump();
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.bySemanticsIdentifier('entry-screen'), findsNothing);
+    expect(repo.rows.single.date, testToday);
+    expect(label('day-2026-12-15'), contains('1,280円'));
     handle.dispose();
   });
 
