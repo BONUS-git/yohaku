@@ -238,6 +238,7 @@
 - `.ai/tickets/YOH-168-g069-app-name-allocation-alignment-check.md` — G-069 アプリ名の要件と前提のそろえを確かめて行を閉じる
 - `.ai/tickets/YOH-169-r075-yoh123-job-bash-scope.md` — R-075 ジョブの Bash の絞りで YOH-123 を満たせない（→ `.ai/reviews/0017-phase-evaluation-2026-12-29.md`）
 - `.ai/tickets/YOH-170-r076-manual-tc-emulator-and-master-device.md` — R-076 手の TC を仮想端末とマスターの実機の確認のチケットに分ける（→ `.ai/reviews/0017-phase-evaluation-2026-12-29.md`）
+- `.ai/tickets/YOH-171-readme-upkeep.md` — README を今に合わせる（M1）
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
