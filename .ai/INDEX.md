@@ -254,6 +254,7 @@
 - `.ai/tickets/YOH-179-g072-sqlite3-ios-privacy-manifest.md` — G-072 同梱の SQLite の iOS の申告を見直す
 - `.ai/tickets/YOH-180-g073-entries-recurring-id-foreign-key.md` — G-073 entries.recurring_id に外部キーを付ける
 - `.ai/tickets/YOH-181-ios-archive-privacy-warning-check-master.md` — iOS のアーカイブの審査の警告を見て記録する
+- `.ai/tickets/YOH-182-g074-month-view-entry-points.md` — G-074 月表示の入口がそろったことを確かめる
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
