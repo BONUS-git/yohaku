@@ -4,12 +4,12 @@
 
 - 段階: 実装
 - 今の M: M1
-- 点検 0
-- チケット 102/132
-- TC 12/75
+- 点検 1 件
+- チケット 103/132
+- TC 16/76
 - 仮想端末 0/4
 - FR の TC 38/38
-- gaps のチケットなし 0
+- gaps のチケットなし 1
 - gaps の外待ち 2
 - CI はコンソールで
 - 今決める 0
@@ -23,7 +23,7 @@
 - [x] M1 の FR にすべてテスト項目（`.ai/tests/test-plan.md` の TC）がある
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
-- [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
+- [ ] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [x] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
@@ -100,6 +100,7 @@
 - YOH-077 G-039 OCR の層 A の入力と、その点検を作る
 - YOH-080 G-025 段 1 の骨組みと準備・点検を作る
 - YOH-081 段 1 エントリの保存を作る
+- YOH-082 段 1 月表示と月のサマリーを作る
 - YOH-087 YOH-075 の前提: YOH-075 と YOH-033 の依存の輪を解く
 - YOH-089 G-041 段 1 の子への分けと TC の付け直しの帳簿をそろえる
 - YOH-090 M1 のセキュリティの見直し
@@ -147,7 +148,6 @@
 - YOH-073 G-039 OCR の読み取りの確かめと画像と実機の計測を作る（open）
 - YOH-074 G-040 撮影から確認カードまでの時間の計測用のビルドと手順を作る（open）
 - YOH-079 G-039 OCR の精度の計測の integration_test と手順を作る（open）
-- YOH-082 段 1 月表示と月のサマリーを作る（open）
 - YOH-083 段 1 手入力の画面を作る（open）
 - YOH-084 段 1 日の詳細の一覧と編集・削除・追加を作る（open）
 - YOH-085 段 1 設定の週の始まりを作る（open）
@@ -191,3 +191,4 @@
 - G-071（M1）保存の形式を移す処理のテストの土台がない。`entries` だけの今は移す版がなく（版 1 のまま表を足す `[assumed]`。ADR 0017）、drift の `SchemaVerifier` も使わない。残り: M1 の表（`recurring_items`・`event_links`・`settings`）がそろったら、版 1 の DDL の写しを `app/drift_schemas/` に置き、各版の DDL から最新へ移して `sqlite_master` とデータを比べるテストの土台を作る（`db.md` の「保存の形式の版と移す処理」）
 - G-072（M1）`sqlite3` の部品（`pubspec.yaml` に足した版 3.9.4）の中に、iOS のプライバシーマニフェスト（`PrivacyInfo.xcprivacy`）がない。同梱の SQLite のライブラリがアプリに入るときの申告の要否は、`app/ios/Runner/PrivacyInfo.xcprivacy` の TC-102 の点検と照らして見直す。残り: iOS のビルドを動かす段（YOH-086 の実機の確かめの前）で、アーカイブの審査の警告の有無を見て、要るなら `PrivacyInfo.xcprivacy` の申告と TC-102 を直す
 - G-073（M1）`entries.recurring_id` の外部キー（REFERENCES recurring_items(id) ON DELETE SET NULL）が、実装（`app/lib/data/schema.dart`）にまだない。親の表 `recurring_items` が YOH-037 まで無いため。残り: YOH-037 が `recurring_items` を足すとき、`recurring_id` の外部キーも付ける。公開の前は保存の形式の版が 1 のままなので（ADR 0017）、ALTER は使えない。すでにある版 1 の DB は、`entries` を作り直して（新しい表を作り・行を写し・古い表を捨てて名前を変える）外部キーを付ける。公開の前の DB は捨ててよいので、作り直しの手順は版 1 の `onCreate` の DDL を直すだけでもよい `[assumed]`。外部キーが付いたら TC-015 の流れで `ON DELETE SET NULL` を確かめる
+- G-074（M1）月表示（YOH-082）の入口が、どの子チケットの範囲にもない: 手で入れる・日のマスのタップ・撮って記録・下の操作の帯・今日の一覧（モック `index.html` にある。月表示の実装は月の切り替えと月のサマリーまで。`design/notes.md` の「実装との違い（YOH-082）」）。受け持ち（各チケットの範囲に書いた）: 手で入れる（`entry.html` への入口）は YOH-083、日のマスのタップと今日の一覧は YOH-084、撮って記録は YOH-034、下の操作の帯（`tab-month`・`tab-settings`）は YOH-085。残り: それぞれのチケットが作る
