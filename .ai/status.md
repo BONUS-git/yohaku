@@ -1,15 +1,15 @@
 # 進捗（秘書が書く写し）
 
-秘書の固定コードがマージのたびに書く（2026-12-29）。ジョブは変えない。コンソールは表示のたびに計算し直すので、この数と同じとは限らない（CI はあとで変わりうる）。
+秘書の固定コードがマージのたびに書く（2026-12-30）。ジョブは変えない。コンソールは表示のたびに計算し直すので、この数と同じとは限らない（CI はあとで変わりうる）。
 
 - 段階: 実装
 - 今の M: M1
-- 点検 1 件
-- チケット 102/128
+- 点検 0
+- チケット 102/132
 - TC 12/75
 - 仮想端末 0/4
 - FR の TC 38/38
-- gaps のチケットなし 4
+- gaps のチケットなし 0
 - gaps の外待ち 2
 - CI はコンソールで
 - 今決める 0
@@ -23,7 +23,7 @@
 - [x] M1 の FR にすべてテスト項目（`.ai/tests/test-plan.md` の TC）がある
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
-- [ ] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
+- [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [x] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
@@ -164,6 +164,10 @@
 - YOH-174 段 5 流れの通しと CSV を実機と仮想端末で確かめて記録する（open）
 - YOH-175 仮想端末の流れの準備の台本（scripts/e2e-build.sh）を置く（open）
 - YOH-177 G-070 YOH-172 の範囲を TC-127 の行にそろえる（open）
+- YOH-178 G-071 保存の形式を移すテストの土台を作る（open）
+- YOH-179 G-072 同梱の SQLite の iOS の申告を見直す（open）
+- YOH-180 G-073 entries.recurring_id に外部キーを付ける（open）
+- YOH-181 iOS のアーカイブの審査の警告を見て記録する（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-005（M2）無料 / 有料の境界と料金。課金と広告は中心の体験（撮る → 予定とお金を月表示で見る）に要らないので M1 の外。M1 はすべて無料で、課金も広告も入れない。構想の方針は、日常の基本機能と CSV の書き出し（FR-036）は無料（`brief.md` 7）。M2 での検討項目: (a) 有料にする候補（クラウドバックアップ・端末間の同期・追加の便利機能。`brief.md` 7）の線引き（G-009 にかかわる）、(b) ストアの課金への対応（購入の復元、ネットワークなしでの購入の確認。NFR-002・NFR-004・NFR-007・NFR-016）、(c) 広告を入れるか（FR-008・NFR-007。広告の部品が通信することと NFR-004 が両立するか）、(d) 料金の額と公開の範囲、M1 の機能のうちどれを無料のままにするか（お金の判断なので M2 に入るときにマスターに聞く。課金の形は買い切り・機種変更の移行は無料: G-054）。影響の範囲: `requirements.md`（「未決定事項」の料金の行・FR-008・FR-036・NFR-002・NFR-004・NFR-007・NFR-016）・`security.md`・`roadmap.md` の M2・G-009。残りはない（YOH-006 が done。秘書が閉じた）
@@ -181,7 +185,7 @@
 - G-063（M2）端末の文字の大きさの扱い: アプリは OS の倍率に従い、月表示のマスの中の字（日付の数字と 10px の金額）だけ倍率の上限を 1.0 にする `[assumed]`（`design/notes.md` の「文字」）。残り: widget テスト（TC-116）は、`app/` の月表示（YOH-082）を待つ（`check.sh` の `flutter test --no-pub` の行は YOH-080 で済み）。受け持つチケットは YOH-156
 - G-064（M1）残りはない（2026-12-27）。YOH-080・YOH-081・YOH-124 を `状態: open` に戻し、取り下げの節を消した。段 1 の子と、土台の前に出ていた残りのチケットには `依存:` の行を足し、YOH-164（done）→ YOH-123 → YOH-080 → YOH-081 → YOH-082 の順を待つ。作り直しは各チケットが受け持つ
 - G-065（M1）[外待ち] 待つ相手: YOH-082。YOH-083（手入力の画面）の受け入れ確認が満たせない。TC-011・TC-019・TC-020 を動かす `app/` の Flutter のプロジェクトと `check.sh` の `flutter test --no-pub` の行は YOH-080 で済んだ。保存の前の入力の確かめと `EntryRepository`・「手入力で保存する」操作（`SaveManualEntry`）は YOH-081 で済んだ。前に要る YOH-082 は open。原因と照らし方は G-064。残り: G-064 の作り直しのうち YOH-082 が済んでから、YOH-083 で画面と TC-011・TC-019・TC-020 のテスト（`entry.html` を基準にする。金額のない保存を断る: ADR 0001）を作る。作るのは YOH-083（open のまま）
-- G-066（M1）YOH-105 が `app/ios/Runner/Info.plist` を Flutter のプロジェクトより前に手で置いた（`ITSAppUsesNonExemptEncryption` = false）。YOH-104 も `app/ios/Runner/PrivacyInfo.xcprivacy` を先に置いた。`app/` を作る YOH-080 の変更が、`Info.plist` と `PrivacyInfo.xcprivacy` を上書きせず残し、`PrivacyInfo.xcprivacy` を `project.pbxproj` の Runner の資源に入れた（TC-104・TC-102 が `check.sh` で通る。`project.pbxproj` ができる変更に組み込みがないと `check.sh` が落ちるため、YOH-165 の範囲を同じ変更で入れた）。TC-043 の使う理由の文（`NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription`）も同じ変更で足した。受け持つチケットは YOH-165
+- G-066（M1）YOH-105 が `app/ios/Runner/Info.plist` を Flutter のプロジェクトより前に手で置いた（`ITSAppUsesNonExemptEncryption` = false）。YOH-104 も `app/ios/Runner/PrivacyInfo.xcprivacy` を先に置いた。`app/` を作る YOH-080 の変更が、`Info.plist` と `PrivacyInfo.xcprivacy` を上書きせず残し、`PrivacyInfo.xcprivacy` を `project.pbxproj` の Runner の資源に入れた（TC-104・TC-102 が `check.sh` で通る。`project.pbxproj` ができる変更に組み込みがないと `check.sh` が落ちるため、YOH-165 の範囲を同じ変更で入れた）。TC-043 の使う理由の文（`NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription`）も同じ変更で足した。受け持つチケットは YOH-165。残りはない（YOH-165 が done。秘書が閉じた）
 - G-068（M2）アイコンの方向と絵: 方向は `[assumed]`（`design/notes.md` の白 #ffffff の地に #7f031a の簡素な形で、文字を入れない）。今の骨組み（`app/`）には既定のアイコンの絵がなく（Android は `android:icon` なし、iOS の `AppIcon` は絵なし）、ファイル名に `@2x` を使うと公開の点検が当たる（`retros.md` の YOH-080）。残り: 絵を M2 の公開の準備で作り（名前は `icon-NNN.png` の形）、マスターが確かめる（`deploy/readiness.md` の §1 のアイコンの行）
 - G-070（M1）YOH-172 の目的の要約（21 行目）は、TC-127 が受け持つようになった REQ-155 の Android の実機の確かめ（起動で権限を求めないこと・カレンダーを断ったあとの扱い）を含まない。YOH-172 は前に要る YOH-036 が済むまで触れないので、YOH-036 が done になってから要約を TC-127 の行にそろえる
 - G-071（M1）保存の形式を移す処理のテストの土台がない。`entries` だけの今は移す版がなく（版 1 のまま表を足す `[assumed]`。ADR 0017）、drift の `SchemaVerifier` も使わない。残り: M1 の表（`recurring_items`・`event_links`・`settings`）がそろったら、版 1 の DDL の写しを `app/drift_schemas/` に置き、各版の DDL から最新へ移して `sqlite_master` とデータを比べるテストの土台を作る（`db.md` の「保存の形式の版と移す処理」）
