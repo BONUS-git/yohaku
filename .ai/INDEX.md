@@ -236,6 +236,8 @@
 - `.ai/tickets/YOH-166-g067-mvp-app-name-row.md` — G-067 mvp.md の未確定の表をアプリ名の決定にそろえる
 - `.ai/tickets/YOH-167-g064-stage1-reopen-tickets.md` — G-064 取り下げた段 1 のチケットを開き直して、作り直しの順を依存に書く（YOH-164 で済んだ）
 - `.ai/tickets/YOH-168-g069-app-name-allocation-alignment-check.md` — G-069 アプリ名の要件と前提のそろえを確かめて行を閉じる
+- `.ai/tickets/YOH-169-r075-yoh123-job-bash-scope.md` — R-075 ジョブの Bash の絞りで YOH-123 を満たせない（→ `.ai/reviews/0017-phase-evaluation-2026-12-29.md`）
+- `.ai/tickets/YOH-170-r076-manual-tc-emulator-and-master-device.md` — R-076 手の TC を仮想端末とマスターの実機の確認のチケットに分ける（→ `.ai/reviews/0017-phase-evaluation-2026-12-29.md`）
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
@@ -262,4 +264,4 @@
 - `scripts/checks/tc104_export_compliance.py` — TC-104 暗号の輸出の申告の点検（`scripts/check.sh` が動かす）
 - `app/ios/Runner/PrivacyInfo.xcprivacy` — iOS のプライバシーマニフェスト（追跡なし・集めるデータなし。YOH-104・TC-102）
 - `scripts/checks/tc102_privacy_manifest.py` — TC-102 プライバシーマニフェストの点検（`scripts/check.sh` が動かす）
-- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`・`.ai/reviews/0015-phase-evaluation-2026-12-25.md`・`.ai/reviews/0016-phase-evaluation-2026-12-26.md`
+- `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`・`.ai/reviews/0015-phase-evaluation-2026-12-25.md`・`.ai/reviews/0016-phase-evaluation-2026-12-26.md`・`.ai/reviews/0017-phase-evaluation-2026-12-29.md`
