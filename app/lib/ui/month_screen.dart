@@ -1,11 +1,17 @@
 import 'package:flutter/widgets.dart';
 
-import '../domain/entry.dart' show EntryState;
+import '../domain/entry.dart' show Entry, EntryState;
 import '../domain/local_date.dart';
+import '../domain/manual_entry_form.dart' show weekdayLabel;
 import '../domain/month_totals.dart';
+import '../usecase/delete_entry.dart';
+import '../usecase/edit_entry.dart';
 import '../usecase/save_manual_entry.dart';
+import '../usecase/show_day.dart';
 import '../usecase/show_month.dart';
 import 'dashed_border.dart';
+import 'day_screen.dart';
+import 'entry_row.dart';
 import 'entry_screen.dart';
 import 'palette.dart';
 import 'yen_format.dart';
@@ -14,17 +20,24 @@ const double _wideBreakpoint = 900;
 const List<String> _weekdayLabels = ['月', '火', '水', '木', '金', '土', '日']; // DateTime.monday = 1 から
 
 /// 月表示と月のサマリー（モック `index.html`・`design/notes.md`）。
-/// 週の始まりは既定の日曜（設定は YOH-085 が渡す）。下の帯・撮って記録・手で入れる・日のタップは別チケット。
+/// 週の始まりは既定の日曜（設定は YOH-085 が渡す）。日のマスを押すと日の詳細を開く。
+/// 凡例の下に、今日の分の一覧と「手で入れる」を置く。下の帯・撮って記録は別チケット。
 class MonthScreen extends StatefulWidget {
   const MonthScreen({
     super.key,
     required this.showMonth,
+    required this.showDay,
     required this.saveManualEntry,
+    required this.editEntry,
+    required this.deleteEntry,
     this.weekStart = DateTime.sunday,
   });
 
   final ShowMonth showMonth;
+  final ShowDay showDay;
   final SaveManualEntry saveManualEntry;
+  final EditEntry editEntry;
+  final DeleteEntry deleteEntry;
   final int weekStart;
 
   @override
@@ -35,6 +48,7 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
   late int _year;
   late int _month;
   MonthView? _view;
+  DayView? _todayView; // 表示中の月によらず、いつも今日の分
   bool _failed = false;
   int _seq = 0;
 
@@ -64,9 +78,11 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
     final seq = ++_seq;
     try {
       final v = await widget.showMonth(_year, _month, weekStart: widget.weekStart);
+      final t = await widget.showDay(v.today);
       if (!mounted || seq != _seq) return;
       setState(() {
         _view = v;
+        _todayView = t;
         _failed = false;
       });
     } catch (_) {
@@ -79,6 +95,25 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
   Future<void> _openEntry() async {
     final saved = await openManualEntry(context, widget.saveManualEntry);
     if (saved && mounted) _load();
+  }
+
+  /// 日の詳細を開く。戻ったら出し直す。
+  Future<void> _openDay(LocalDate date) async {
+    await openDayDetail(
+      context,
+      showDay: widget.showDay,
+      saveManualEntry: widget.saveManualEntry,
+      editEntry: widget.editEntry,
+      deleteEntry: widget.deleteEntry,
+      date: date,
+    );
+    if (mounted) _load();
+  }
+
+  /// 今日の一覧の行から編集の画面を開く。保存・削除して戻ったら出し直す。
+  Future<void> _editEntry(Entry e) async {
+    final changed = await openEntryEdit(context, widget.editEntry, widget.deleteEntry, e);
+    if (changed && mounted) _load();
   }
 
   void _move(int delta) {
@@ -146,13 +181,14 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
         view: view,
         weekStart: widget.weekStart,
         wide: wide,
+        onOpenDay: _openDay,
         onSwipe: (v) {
           if (v < -200) _move(1);
           if (v > 200) _move(-1);
         },
       ),
       const _Legend(),
-      _EntryButton(onTap: _openEntry), // 仮の位置 [assumed]（モックの位置へは YOH-084・G-074）
+      _TodayList(view: _todayView, onEdit: _editEntry, onAdd: _openEntry),
       if (view.totals.days.isEmpty) const _EmptyHint(),
     ]);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -311,12 +347,19 @@ class _Summary extends StatelessWidget {
 }
 
 class _Calendar extends StatelessWidget {
-  const _Calendar({required this.view, required this.weekStart, required this.wide, required this.onSwipe});
+  const _Calendar({
+    required this.view,
+    required this.weekStart,
+    required this.wide,
+    required this.onSwipe,
+    required this.onOpenDay,
+  });
 
   final MonthView view;
   final int weekStart;
   final bool wide;
   final void Function(double velocity) onSwipe;
+  final void Function(LocalDate date) onOpenDay;
 
   @override
   Widget build(BuildContext context) {
@@ -341,7 +384,8 @@ class _Calendar extends StatelessWidget {
           ]),
           for (final week in view.weeks)
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              for (final date in week) Expanded(child: _DayCell(view: view, date: date, wide: wide)),
+              for (final date in week)
+                Expanded(child: _DayCell(view: view, date: date, wide: wide, onTap: () => onOpenDay(date))),
             ]),
         ]),
       ),
@@ -350,11 +394,12 @@ class _Calendar extends StatelessWidget {
 }
 
 class _DayCell extends StatelessWidget {
-  const _DayCell({required this.view, required this.date, required this.wide});
+  const _DayCell({required this.view, required this.date, required this.wide, required this.onTap});
 
   final MonthView view;
   final LocalDate date;
   final bool wide;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -401,8 +446,10 @@ class _DayCell extends StatelessWidget {
       identifier: 'day-$date',
       container: true,
       excludeSemantics: true,
+      button: true,
       label: _label(isToday, total),
-      child: cell,
+      onTap: onTap,
+      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: cell),
     );
   }
 
@@ -475,6 +522,53 @@ class _Legend extends StatelessWidget {
         ]),
       ),
     );
+  }
+}
+
+/// 今日の一覧（モック `index.html`）。今日の分があるときだけ、見出しと行を出す。
+/// 入口「手で入れる」は今日の一覧の下に置く（今日の分がなくても出す）。
+class _TodayList extends StatelessWidget {
+  const _TodayList({required this.view, required this.onEdit, required this.onAdd});
+
+  final DayView? view;
+  final void Function(Entry entry) onEdit;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = view;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (v != null && v.rows.isNotEmpty)
+        Semantics(
+          identifier: 'month-today-list',
+          container: true,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  '今日 ${v.date.month}月${v.date.day}日（${weekdayLabel(v.date)}）',
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, height: 1.4),
+                ),
+              ),
+              DecoratedBox(
+                decoration: const BoxDecoration(border: Border(top: BorderSide(color: Palette.rule))),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  for (final r in v.rows)
+                    EntryRow(
+                      identifier: 'today-entry-${r.entry.id}',
+                      entry: r.entry,
+                      planned: r.state == EntryState.planned,
+                      onTap: () => onEdit(r.entry),
+                    ),
+                ]),
+              ),
+            ]),
+          ),
+        ),
+      _EntryButton(onTap: onAdd),
+    ]);
   }
 }
 

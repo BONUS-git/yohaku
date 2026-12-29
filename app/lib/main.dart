@@ -6,7 +6,10 @@ import 'data/drift_entry_repository.dart';
 import 'platform/system_clock.dart';
 import 'ui/month_screen.dart';
 import 'ui/palette.dart';
+import 'usecase/delete_entry.dart';
+import 'usecase/edit_entry.dart';
 import 'usecase/save_manual_entry.dart';
+import 'usecase/show_day.dart';
 import 'usecase/show_month.dart';
 
 /// 起動: データの置き場所 → DB を開く → 月表示。開けなかったら短い 1 行だけ出す（ログは出さない）。
@@ -18,7 +21,13 @@ Future<void> main() async {
     final db = await openAppDatabase(appData, dir);
     final repo = DriftEntryRepository(db);
     const clock = SystemClock();
-    runApp(YohakuApp(showMonth: ShowMonth(repo, clock), saveManualEntry: SaveManualEntry(repo, clock)));
+    runApp(YohakuApp(
+      showMonth: ShowMonth(repo, clock),
+      showDay: ShowDay(repo, clock),
+      saveManualEntry: SaveManualEntry(repo, clock),
+      editEntry: EditEntry(repo),
+      deleteEntry: DeleteEntry(repo),
+    ));
   } catch (_) {
     runApp(const _StartupFailure());
   }
@@ -26,10 +35,20 @@ Future<void> main() async {
 
 /// ルートの部品。画面の部品には作るときから Semantics の identifier を付ける（仮想端末の流れが押す目印）。
 class YohakuApp extends StatelessWidget {
-  const YohakuApp({super.key, required this.showMonth, required this.saveManualEntry});
+  const YohakuApp({
+    super.key,
+    required this.showMonth,
+    required this.showDay,
+    required this.saveManualEntry,
+    required this.editEntry,
+    required this.deleteEntry,
+  });
 
   final ShowMonth showMonth;
+  final ShowDay showDay;
   final SaveManualEntry saveManualEntry;
+  final EditEntry editEntry;
+  final DeleteEntry deleteEntry;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +62,13 @@ class YohakuApp extends StatelessWidget {
         reverseTransitionDuration: Duration.zero,
         pageBuilder: (context, animation, secondary) => builder(context),
       ),
-      home: MonthScreen(showMonth: showMonth, saveManualEntry: saveManualEntry),
+      home: MonthScreen(
+        showMonth: showMonth,
+        showDay: showDay,
+        saveManualEntry: saveManualEntry,
+        editEntry: editEntry,
+        deleteEntry: deleteEntry,
+      ),
       builder: (context, child) => Semantics(
         identifier: 'app-root',
         container: true,

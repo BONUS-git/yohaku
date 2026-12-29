@@ -2,10 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yohaku/domain/entry.dart';
 import 'package:yohaku/domain/local_date.dart';
-import 'package:yohaku/main.dart';
-import 'package:yohaku/usecase/save_manual_entry.dart';
-import 'package:yohaku/usecase/show_month.dart';
-
+import '../support/app_harness.dart';
 import '../support/fake_clock.dart';
 import '../support/memory_entry_repository.dart';
 
@@ -25,10 +22,7 @@ void main() {
     tester.view.physicalSize = const Size(480, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(YohakuApp(
-      showMonth: ShowMonth(repo, clock),
-      saveManualEntry: SaveManualEntry(repo, clock),
-    ));
+    await tester.pumpWidget(buildApp(repo, clock));
     await tester.pump();
   }
 

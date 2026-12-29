@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 
-import '../domain/entry.dart' show EntryKind;
+import '../domain/entry.dart' show Entry, EntryKind;
 import '../domain/local_date.dart';
 import '../domain/manual_entry_form.dart';
+import '../usecase/delete_entry.dart';
+import '../usecase/edit_entry.dart';
 import '../usecase/save_manual_entry.dart';
 import 'palette.dart';
 
@@ -23,33 +25,63 @@ Future<bool> openManualEntry(BuildContext context, SaveManualEntry save, {LocalD
   return saved ?? false;
 }
 
-/// 手入力の画面（モック `entry.html`・FR-004・FR-031）。
-/// 保存は操作「手入力で保存する」だけを呼ぶ。保存の前に欄の確かめ（`manual_entry_form.dart`）を必ず通す。
-class EntryScreen extends StatefulWidget {
-  const EntryScreen({super.key, required this.save, required this.initialDate});
+/// 保存したエントリの編集の画面を開く（日の詳細・今日の一覧の行から）。
+/// 保存・削除したら `true`、閉じただけなら `false` を返す。
+Future<bool> openEntryEdit(BuildContext context, EditEntry edit, DeleteEntry delete, Entry entry) async {
+  final changed = await Navigator.of(context).push<bool>(
+    PageRouteBuilder<bool>(
+      opaque: true,
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+      pageBuilder: (context, animation, secondary) => EntryScreen.edit(edit: edit, delete: delete, entry: entry),
+    ),
+  );
+  return changed ?? false;
+}
 
-  final SaveManualEntry save;
-  final LocalDate initialDate;
+/// 手入力の画面（モック `entry.html`・FR-004・FR-031）。直す形（[EntryScreen.edit]）もある（FR-033）。
+/// 保存は操作「手入力で保存する」「エントリを直す」だけを呼ぶ。保存の前に欄の確かめ（`manual_entry_form.dart`）を必ず通す。
+class EntryScreen extends StatefulWidget {
+  const EntryScreen({super.key, required SaveManualEntry this.save, required LocalDate this.initialDate})
+      : edit = null,
+        delete = null,
+        entry = null;
+
+  /// 保存したエントリを直す形。今の値を入れて開く。削除は定期の回でないときだけ出す。
+  const EntryScreen.edit({super.key, required EditEntry this.edit, required DeleteEntry this.delete, required Entry this.entry})
+      : save = null,
+        initialDate = null;
+
+  final SaveManualEntry? save;
+  final LocalDate? initialDate;
+  final EditEntry? edit;
+  final DeleteEntry? delete;
+  final Entry? entry;
 
   @override
   State<EntryScreen> createState() => _EntryScreenState();
 }
 
 class _EntryScreenState extends State<EntryScreen> {
-  late final TextEditingController _amount = TextEditingController()..addListener(_changed);
-  late final TextEditingController _date = TextEditingController(text: widget.initialDate.toString())
-    ..addListener(_changed);
-  late final TextEditingController _payee = TextEditingController()..addListener(_changed);
-  late final TextEditingController _memo = TextEditingController()..addListener(_changed);
+  Entry? get _entry => widget.entry;
+
+  late final TextEditingController _amount =
+      TextEditingController(text: _entry?.amountYen.toString() ?? '')..addListener(_changed);
+  late final TextEditingController _date =
+      TextEditingController(text: (_entry?.date ?? widget.initialDate!).toString())..addListener(_changed);
+  late final TextEditingController _payee = TextEditingController(text: _entry?.payee ?? '')..addListener(_changed);
+  late final TextEditingController _memo = TextEditingController(text: _entry?.memo ?? '')..addListener(_changed);
   final _amountFocus = FocusNode();
   final _dateFocus = FocusNode();
   final _payeeFocus = FocusNode();
   final _memoFocus = FocusNode();
 
-  EntryKind _kind = EntryKind.expense;
+  late EntryKind _kind = _entry?.kind ?? EntryKind.expense;
   Map<ManualEntryFormField, String> _errors = const {};
   bool _saving = false;
   bool _failed = false;
+  bool _confirmingDelete = false;
+  bool _deleteFailed = false;
 
   void _changed() => setState(() {});
 
@@ -85,7 +117,29 @@ class _EntryScreenState extends State<EntryScreen> {
       _failed = false;
     });
     try {
-      final result = await widget.save(
+      final entry = _entry;
+      if (entry != null) {
+        final result = await widget.edit!(
+          entry.id,
+          amount: _amount.text,
+          date: check.date!,
+          kind: _kind,
+          payee: _payee.text,
+          memo: _memo.text,
+        );
+        if (!mounted) return;
+        switch (result) {
+          case EntryEdited() || EntryEditNotFound():
+            Navigator.of(context).pop(true); // 見つからないときも、戻って読み直す
+          case EntryEditRejected(:final errors):
+            setState(() {
+              _errors = formErrorsOf(errors);
+              _saving = false;
+            });
+        }
+        return;
+      }
+      final result = await widget.save!(
         amount: _amount.text,
         date: check.date!,
         kind: _kind,
@@ -112,6 +166,34 @@ class _EntryScreenState extends State<EntryScreen> {
   }
 
   void _close() => Navigator.of(context).pop(false);
+
+  Future<void> _delete() async {
+    final entry = _entry;
+    if (entry == null || _saving) return;
+    setState(() {
+      _saving = true;
+      _deleteFailed = false;
+    });
+    try {
+      final result = await widget.delete!(entry);
+      if (!mounted) return;
+      switch (result) {
+        case DeleteEntryResult.deleted:
+          Navigator.of(context).pop(true);
+        case DeleteEntryResult.refusedRecurring:
+          setState(() {
+            _saving = false;
+            _confirmingDelete = false;
+          });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _deleteFailed = true; // ログに出さない（security.md）
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -152,6 +234,7 @@ class _EntryScreenState extends State<EntryScreen> {
 
   Widget _body(LocalDate? parsed) {
     const caption = TextStyle(fontSize: 13, color: Palette.muted, height: 1.6);
+    final editing = _entry != null;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(0, 20, 0, 12),
@@ -167,9 +250,9 @@ class _EntryScreenState extends State<EntryScreen> {
           ),
           Semantics(
             header: true,
-            child: const Text(
-              '手で入れる',
-              style: TextStyle(
+            child: Text(
+              editing ? '記録を直す' : '手で入れる',
+              style: const TextStyle(
                 fontFamily: Palette.serif,
                 fontFamilyFallback: ['Yu Mincho', 'Noto Serif JP', 'serif'],
                 fontSize: 22,
@@ -180,9 +263,12 @@ class _EntryScreenState extends State<EntryScreen> {
           ),
         ]),
       ),
-      const Padding(
-        padding: EdgeInsets.only(bottom: 8),
-        child: Text('入れるのは金額だけで足ります。ほかは空のままで保存できます。', style: caption),
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(
+          editing ? '直せるのは金額・種別・日付・利用先・メモです。' : '入れるのは金額だけで足ります。ほかは空のままで保存できます。',
+          style: caption,
+        ),
       ),
       DecoratedBox(
         decoration: BoxDecoration(
@@ -295,10 +381,59 @@ class _EntryScreenState extends State<EntryScreen> {
                 child: const Text('保存', style: TextStyle(color: Palette.onAccent, fontWeight: FontWeight.w600)),
               ),
             ),
+            if (editing && _entry!.recurringId == null) _deleteSection(),
           ]),
         ),
       ),
     ]);
+  }
+
+  /// 削除。その場で確かめてから消す（ダイアログは使わない）。保存した定期の回には出さない。
+  Widget _deleteSection() {
+    const small = TextStyle(fontSize: 13, color: Palette.muted, height: 1.6);
+    Widget button(String id, String text, VoidCallback onTap, {bool strong = false}) => Expanded(
+          child: _Tap(
+            identifier: id,
+            label: text,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: strong ? Palette.ink : null,
+                border: Border.all(color: Palette.ink),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(text, style: TextStyle(color: strong ? Palette.onAccent : Palette.ink, fontSize: 14)),
+            ),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (_deleteFailed)
+          Semantics(
+            identifier: 'entry-delete-failed',
+            container: true,
+            child: const Padding(
+              padding: EdgeInsets.only(bottom: 8),
+              child: Text('！ 消せませんでした。', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+            ),
+          ),
+        if (!_confirmingDelete)
+          Row(children: [
+            button('delete-entry', 'この記録を消す', () => setState(() => _confirmingDelete = true)),
+          ])
+        else ...[
+          const Padding(padding: EdgeInsets.only(bottom: 8), child: Text('この記録を消します。元には戻せません。', style: small)),
+          Row(children: [
+            button('delete-entry-confirm', '消す', _delete, strong: true),
+            const SizedBox(width: 8),
+            button('delete-entry-cancel', 'やめる', () => setState(() => _confirmingDelete = false)),
+          ]),
+        ],
+      ]),
+    );
   }
 }
 
