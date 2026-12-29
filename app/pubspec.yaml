@@ -1,0 +1,20 @@
+name: yohaku
+description: "余白（yohaku）。予定とお金を一緒に見られる生活カレンダー。"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+# [assumed] 骨組みの段階の依存は SDK の flutter と flutter_test だけ（ネットワークなしで pub get が通る）。
+# 部品を足すチケットが prepare.sh とあわせて足す。
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: false

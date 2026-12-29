@@ -1,5 +1,5 @@
 # YOH-080 G-025 段 1 の骨組みと準備・点検を作る
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
@@ -10,7 +10,7 @@ M: M1
 
 `app/`（Flutter のプロジェクト）の骨組みを作り、`.ai/gaps.md` の G-025 の (a)〜(c)（`environment.md` の §1・§2・§5 の準備と点検）と、
 G-024 の (a)（`security.md` の守りの自動の点検。ADR 0007・ADR 0008）を形にする。画面は作らない。YOH-033 の子。
-TC-042・TC-043 を受け持つ。
+TC-042・TC-043・TC-128・TC-129・TC-130・TC-131・TC-132 を受け持つ。
 
 ## 依存
 
@@ -20,7 +20,7 @@ TC-042・TC-043 を受け持つ。
 
 ## 受け持つ TC
 
-TC-042・TC-043（`.ai/tests/test-plan.md`）
+TC-042・TC-043・TC-128・TC-129・TC-130・TC-131・TC-132（`.ai/tests/test-plan.md`。TC-128〜TC-132 は部品の受け入れ確認の表）
 
 ## 範囲
 
@@ -35,7 +35,8 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
 - モデルの扱い `[assumed]`: 行のない `app/assets/ocr/models.sha256` と、それを照らす点検（崩れた値・ファイルがない場合に失敗する
   テスト付き）を作る。OCR のモデルのファイルとその行は、FR-026 を作る YOH-034 が置く
 - G-024 の (a): `scripts/check.sh` に、Android のリリース版のマージ済みのマニフェストと iOS の Info.plist・entitlements の点検と、
-  アプリのデータのディレクトリに `NSURLIsExcludedFromBackupKey` を付けることの結合テストを足す。点検が崩れた入力で失敗することも
+  アプリのデータのディレクトリに `NSURLIsExcludedFromBackupKey` を付ける MethodChannel の呼び出しの単体テストと、Swift の側の印の文字列の点検を足す
+  （Swift の側の実機の動きは端末なしでは結合テストにできないので、TC-099 の手の確認・YOH-086 が確かめる `[assumed]`）。点検が崩れた入力で失敗することも
   テストで確かめる（TC-042・TC-043）。G-024 の (b) の両 OS の手の確かめは、カメラの取り込み（段 2）のあとで YOH-035 が受け持つ
 - 依存を足すときは `scripts/prepare.sh` とマニフェストを更新する（ロックファイルは秘書が作る）
 - `app/` を作る変更は、既にある `app/ios/Runner/Info.plist` の申告と `PrivacyInfo.xcprivacy` を残し、後者を `project.pbxproj` の Runner の資源に入れる。
@@ -52,7 +53,8 @@ TC-042・TC-043（`.ai/tests/test-plan.md`）
   cloud-backup と device-transfer をどちらも外す `dataExtractionRules` がある。iOS の Info.plist に `NSAppTransportSecurity` がなく、
   使う理由の文が `NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription` だけで、entitlements に通信の項目がない。
   崩した偽のマニフェストと Info.plist では点検が失敗する
-- アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付けることが、TC-043 の結合テストで確かめられている
+- アプリのデータのディレクトリを作るコードが `NSURLIsExcludedFromBackupKey` を付ける MethodChannel の呼び出しをすることが、TC-043 の単体テストで、
+  Swift の側が印を付けるコードを持つことが TC-043 の点検で確かめられている。Swift の側の実機の動きは TC-099 の手の確認（YOH-086）が確かめる
   （ADR 0007・ADR 0008）
 - `.ai/environment.md` §2 に、ジョブの中で `flutter pub get` の再実行と `flutter test --no-pub` が通ったことが、確かめた日と結果とともに書かれている（G-044）
 - `sh scripts/check.sh` が `flutter test --no-pub` を含めて通る

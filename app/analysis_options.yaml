@@ -1,0 +1,9 @@
+# [assumed] 骨組みの段階では SDK だけで動く最小の設定（flutter_lints はネットワークが要るので足さない）
+analyzer:
+  errors:
+    missing_required_param: error
+    missing_return: error
+  exclude:
+    - build/**
+    - android/**
+    - ios/**

@@ -10,6 +10,8 @@
 #                                       分かる文を出して 0 で終わる（YOH-075）
 #   sh scripts/prepare.sh ocr-samples   OCR の計測の画像を描き直す道具（render.py）の準備
 #
+# 引数なしの準備は、Flutter と Dart の設定と統計の置き場（HOME・XDG_CONFIG_HOME）も .flutter-home/ に向ける
+# （ホームの下に書かない。ADR 0016）。models.sha256 に行があれば OCR のモデルの SHA-256 を照らす。
 # どの対象でも最初に PUB_CACHE をレポジトリの中の .pub-cache/ に向ける（ホームの下に書かない）。
 #
 # ocr-samples: python3 の確認、.venv に Pillow、Noto Sans JP（noto-cjk の Sans2.004 の日本語）を
@@ -182,6 +184,14 @@ sys.exit(1)
 target="${1:-}"
 case "$target" in
 "")
+    # Flutter と Dart は初めて動くとき、設定と利用の統計の印を利用者のホームの下へ書く。
+    # 置き場をレポジトリの中の .flutter-home/ に向け、統計の送信も止める（G-025 の (a)・ADR 0016）。
+    # check.sh の flutter test を動かす scripts/checks/flutter_test.sh も同じ置き場を使う
+    HOME="$(pwd)/.flutter-home"
+    XDG_CONFIG_HOME="$(pwd)/.flutter-home/.config"
+    FLUTTER_SUPPRESS_ANALYTICS=true
+    export HOME XDG_CONFIG_HOME FLUTTER_SUPPRESS_ANALYTICS
+    mkdir -p "$XDG_CONFIG_HOME"
     if [ -f app/.flutter-version ]; then
         ensure_flutter_sdk
     fi
@@ -189,8 +199,15 @@ case "$target" in
         echo "prepare: app/pubspec.yaml がまだないので Flutter の依存は入れない（置き場 .pub-cache/ は用意した。OCR の画像の道具は: sh scripts/prepare.sh ocr-samples）"
         exit 0
     fi
+    # OCR のモデルの SHA-256 を照らす（行がなければ何もしない。YOH-034 がモデルと行を置く）
+    if [ -f app/assets/ocr/models.sha256 ] && grep -Eqv '^[[:space:]]*(#|$)' app/assets/ocr/models.sha256; then
+        command -v python3 >/dev/null 2>&1 || fail "python3 がない（OCR のモデルの照らし合わせに要る）"
+        python3 -B scripts/checks/tc129_ocr_models.py >/dev/null || fail "OCR のモデルの SHA-256 が app/assets/ocr/models.sha256 と合わない"
+    fi
     if command -v flutter >/dev/null 2>&1; then
         (cd app && flutter pub get)
+        # flutter test がネットワークなしで動くよう、エンジンの部品を先に取る
+        flutter precache --universal || echo "prepare: flutter precache に失敗した（flutter test がネットワークなしで動かないかもしれない）" >&2
     else
         echo "prepare: Flutter SDK がない（flutter が見つからない）。app/ の依存は入れていない。用意するものは .ai/environment.md の「マスターが用意するもの」" >&2
         exit 0
