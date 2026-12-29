@@ -1,5 +1,5 @@
 # YOH-123 G-044 OQ-008 の答えに沿って、ジョブの中で Flutter SDK が動くと確かめて行を閉じる
-状態: done
+状態: open
 M: M1
 種類: 持ち越しの整理
 担当: ジョブ
@@ -41,8 +41,3 @@ YOH-107（取り下げ）に代わって、`.ai/gaps.md` の G-044（暫定・M1
 - `.ai/environment.md` §2 に、ジョブの中で `sh scripts/check.sh` が通ったことと、使われた flutter の道が `.flutter-sdk/flutter/bin` で Homebrew の道でないことが書かれている
 - `.ai/environment.md` §2 に、`prepare.sh` の前のジョブの PATH に flutter がなかったことが書かれている
 - `.ai/environment.md` §2 に、確かめを `.flutter-sdk/` がないワークツリーから始めたことと、ジョブの道具が `prepare.sh` や点検を断らなかったことが書かれている（断られたなら、このチケットは done にせず、断られた命令が変更の説明に書かれている）
-
-## 取り下げ
-
-取り下げ: 秘書（やり方を変えても 1 回の変更で進まなかった）。済んではいない。同じやり方で作り直さない（AUT-106）。
-開き直すときは、この節を消す。
