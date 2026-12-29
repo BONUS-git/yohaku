@@ -85,14 +85,19 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
   SDK の点検で `flutter --version` が失敗したときは、その標準エラーの 1 行目を理由に入れる。初めて動く Flutter がホームの下に設定や
   統計を書こうとして失敗する場合の、ホームの下に書かせない設定（G-025 の (a)）は、`ensure_flutter_sdk` の前に置く YOH-080 が足す。`.gitignore` に入れ、
   ホームの下に書かない `[assumed]`（名前は `.flutter-sdk/`。用意の仕方は ADR 0010）。点検は TC-105（`scripts/test_prepare_flutter_sdk.sh`）。YOH-106 が作る
-- ジョブの環境（2026-12-17 に確かめた）: PATH にある Homebrew の Flutter SDK 3.50（stable）は、SDK の `bin/cache/` に書けず動かない
-  （G-044。`.flutter-sdk/` の SDK を使えば要らない）。
+- ジョブの環境: ジョブの PATH に Homebrew の Flutter はない（OQ-008・YOH-164。動かなかった理由は ADR 0010 と G-044）。Flutter は `.flutter-sdk/` の SDK を使う。
   Xcode 27.3・CocoaPods 1.17.0・JDK 17.0.21.1・Android SDK のコマンドラインの道具 22.0（platform は android-36、
   build-tools は 36.0.0。`$ANDROID_HOME` は未設定）。ネットワークあり。書けるのはワークツリーの中だけ。引数なしの `prepare.sh` の再実行は
   ジョブの中で確かめられる（今は `app/pubspec.yaml` がないので `flutter` を呼ばず、0 で終わる）。ただし、ジョブの道具が
-  `sh scripts/prepare.sh` を権限で断ることがある（YOH-080 の 2 回目・YOH-107。`retros.md`）。断られてもジョブは止めず、断られた命令に頼らない部分を進めて変更の説明に書き、秘書がワークツリーで `prepare.sh` を動かす（ADR 0010。DLG-22 は秘書の運用の決まり）。ジョブの PATH から Homebrew の Flutter を外すと決めた（OQ-008。決定。PATH の Homebrew の SDK はワークツリーの外の `bin/cache/` に書けず動かないため。G-044）。外すのはマスターの用意で、YOH-164（担当: マスター）が受け持つ。済んだかは YOH-164 の確かめで見て、YOH-123 の最初の確かめでもう一度見る。`.flutter-sdk/` がない新しいワークツリーでは、`prepare.sh` が PATH に flutter を見つけず、公式の配布から取って `.flutter-sdk/` に入れる（ADR 0010 の決定の 3）。ジョブの中で動くかは YOH-123 が確かめる。2026-12-27 のジョブ（YOH-123）の事実: ジョブの道具の Bash が `sh scripts/check.sh` だけに絞られ、`printf '%s\n' "$PATH"`・`command -v flutter`・`sh scripts/prepare.sh` を動かせなかった。このため、`prepare.sh` の前の PATH と `command -v flutter` の結果は取れていない（PATH は記録できず、flutter の有無も未確認）。`sh scripts/check.sh` は通った（`check: ok`）が、`check.sh` は使った flutter の道を出さないので、道の確かめにはならない。`.flutter-sdk/` を入れる段にも進めていない。
-  `prepare.sh` をジョブで動かしてよいことは、マスターが決めた（`open-questions.md` の OQ-006。決定・ADR 0010）。2026-12-27 のジョブ（YOH-123）はジョブの道具に `prepare.sh` と `command -v flutter` を断られたので、確かめは動かせていない。ADR 0010・OQ-006 のとおり、秘書がこのワークツリーで同じ `prepare.sh` を動かして確かめる（置き場も台本も同じで、動かす人だけが変わる）。YOH-123 は、その結果を受けて閉じる。`app/.flutter-version` は YOH-123 が置き、YOH-080 はそれを前提にする。`flutter pub get` の再実行と
-  `flutter test --no-pub` は、`.flutter-sdk/` の SDK が動くと確かめられるまで（G-044）確かめられない。そのあと YOH-080 で確かめる
+  `sh scripts/prepare.sh` を権限で断ることがある（YOH-080 の 2 回目・YOH-107。`retros.md`）。断られてもジョブは止めず、断られた命令に頼らない部分を進めて変更の説明に書き、秘書がワークツリーで `prepare.sh` を動かす（ADR 0010。DLG-22 は秘書の運用の決まり）。ジョブの PATH から Homebrew の Flutter を外すと決めた（OQ-008。決定。PATH の Homebrew の SDK はワークツリーの外の `bin/cache/` に書けず動かないため。G-044）。外すのはマスターの用意で、YOH-164（担当: マスター）が受け持つ。済んだことは YOH-164 と YOH-123 の確かめで見た。`.flutter-sdk/` がない新しいワークツリーでは、`prepare.sh` が PATH に flutter を見つけず、公式の配布から取って `.flutter-sdk/` に入れる（ADR 0010 の決定の 3）。
+  `prepare.sh` をジョブで動かしてよいことは、マスターが決めた（`open-questions.md` の OQ-006。決定・ADR 0010）。
+  2026-12-29 にジョブの中で確かめた（YOH-123。G-044）: (1) `prepare.sh` の前のジョブの PATH に flutter がなかった（`command -v flutter` は何も出さず、終了コード 1。`dart` も同じ）。
+  (2) 確かめは `.flutter-sdk/` と `.pub-cache/` がないワークツリーから始めた。(3) ジョブの道具は `sh scripts/prepare.sh`・`.flutter-sdk/flutter/bin/flutter --version`・`sh scripts/check.sh` を断らなかった。断られた命令はない。
+  (4) `sh scripts/prepare.sh` は `Flutter 3.50.1 を .flutter-sdk/ に入れた`（終了コード 0）。`.flutter-sdk/VERSION` は `3.50.1`。`app/.flutter-version`（YOH-123 が置いた）も `3.50.1`。
+  (5) `.flutter-sdk/flutter/bin/flutter --version` は `Flutter 3.50.1 • channel stable`（Dart 3.14.0。終了コード 0）。
+  (6) `prepare.sh` のあと、PATH を自分では変えずに `command -v flutter` を動かすと、`.flutter-sdk/flutter/bin/flutter`（ワークツリーの中。終了コード 0）が出て、Homebrew の道ではなかった。`prepare.sh` は子のプロセスなので呼んだ側の PATH は変えない。ジョブの PATH には、前もってワークツリーの `.flutter-sdk/flutter/bin` が入っている。そのため `prepare.sh` が SDK を入れたあとは、`command -v flutter` がこの道を返す。(1) で何も出なかったのは、PATH に Homebrew の道がないからではなく、その時点で `.flutter-sdk/` がまだなかったため。PATH に Homebrew の `bin` はない（入っているのは `sbin` だけ）。道の根拠は (5) が `.flutter-sdk/` の道を直接呼んで動いたことと、`scripts/use_flutter_sdk.sh` が `.flutter-sdk/VERSION`（`app/.flutter-version` と同じ `3.50.1`）の合うときだけ PATH の先頭に `.flutter-sdk/flutter/bin` を置くことの 2 つ。
+  (7) `sh scripts/check.sh` は通った（`check: ok`。終了コード 0）。`check.sh` は今は flutter を呼ばない（`app/pubspec.yaml` がない。呼ぶのは YOH-080 から）ので、使われた道は出力に出ない。Homebrew の道を使わないことは、(5) が `.flutter-sdk/` の道を直接呼んで動いたことと、(6) で確かめた。
+  `flutter pub get` の再実行と `flutter test --no-pub` は、`app/pubspec.yaml` ができてから YOH-080 で確かめる
 - 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
   `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の
   `dart pub get` では取れない。dart だけあっても Flutter SDK がない扱い）。`app/pubspec.yaml` がないか、`app/.flutter-version` がなく `flutter` もなければ、
@@ -197,9 +202,9 @@ M2 以降でクラウドの資源が要りうるのは、Google Calendar API と
 
 M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用意が要るもの。種類と置く場所だけを書き、アカウントの ID・
 プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。ジョブの行は、ジョブの環境で確かめた値（2026-12-17）。
-表の欄には決まった形の値だけを書き、補足は前置きと表の下に書く。`[assumed]` は CI の 2 行と Python の 2 行の値（主版・場所）と、Flutter SDK の主版 `3`。
+表の欄には決まった形の値だけを書き、補足は前置きと表の下に書く。`[assumed]` は CI の 2 行と Python の 2 行の値（主版・場所）と、Flutter SDK（CI）の主版 `3`。Flutter SDK（ジョブ）の主版 `3` は 2026-12-29 に `flutter --version` で確かめた（`app/.flutter-version` は 3.50.1）。
 版の正本は、Flutter SDK が `app/.flutter-version`、CocoaPods が `app/ios/Podfile.lock`。Android SDK はコマンドラインの道具と platform と build-tools。
-ジョブの PATH から Homebrew の Flutter を外し（OQ-008。決定。マスターが用意する。YOH-164（担当: マスター）。済んだかは YOH-164 の確かめで見て、YOH-123 の最初の確かめでもう一度見る）、`prepare.sh` が `.flutter-sdk/` に版の SDK を用意する（G-044・YOH-106・ADR 0010）。CI の Flutter SDK の用意は G-046。
+ジョブの PATH から Homebrew の Flutter を外し（OQ-008。決定。マスターが用意する。YOH-164（担当: マスター）。済んだことは YOH-164 と YOH-123 の確かめで見た。YOH-123 で確かめた（2026-12-29）: ジョブの PATH に flutter はなかった）、`prepare.sh` が `.flutter-sdk/` に版の SDK を用意する（G-044・YOH-106・ADR 0010）。CI の Flutter SDK の用意は G-046。
 「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境。表の場所はジョブか CI だけ。
 手元で用意するものは表の下の箇条書き（`gaps.md` の G-031）。
 表の Flutter SDK（ジョブ）の行の確かめ方 `flutter --version` は、`prepare.sh` が用意した `.flutter-sdk/` の SDK で確かめる（PATH の flutter ではない。PATH に flutter がないことは表の下の箇条書きの項で確かめる）。
@@ -224,5 +229,5 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 - Android のリリース版の署名の鍵（自分で作る。置き場所は §5。公開の準備の確かめで、`deploy/readiness.md` の §1 の「署名」の行） `[assumed]`: 確かめ方は鍵が開発機のレポジトリの外にあること。待つもの: 段 5 の通しの確認
 - OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で 62 個のファイルが `app/test_resources/ocr/` に写され、`sh scripts/check.sh` の TC-003 の画像の点検が通る。`place.py` は渡す前の手元の点検に使う）。待つもの: YOH-114・YOH-124
 
-- ジョブの PATH から Homebrew の Flutter を外す（OQ-008。ジョブの環境の側。ジョブが動く環境の設定で、マスターが行う） `[assumed]`: 確かめ方は `.flutter-sdk/` がないワークツリーで `command -v flutter` が何も出さないこと。受け持つチケット: YOH-164（担当: マスター）。待つもの: YOH-123
+- ジョブの PATH から Homebrew の Flutter を外す（OQ-008。ジョブの環境の側。ジョブが動く環境の設定で、マスターが行う） `[assumed]`: 確かめ方は `.flutter-sdk/` がないワークツリーで `command -v flutter` が何も出さないこと。受け持つチケット: YOH-164（担当: マスター）。待つもの: なし（YOH-123 で 2026-12-29 に確かめた）
 - ストアの開発者の登録（App Store と Google Play。費用がかかる）は M1 では要らないので表に入れない。扱いは `gaps.md` の G-018（M2）
