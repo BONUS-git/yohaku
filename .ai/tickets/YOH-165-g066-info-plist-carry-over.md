@@ -1,5 +1,5 @@
 # YOH-165 G-066 Flutter のプロジェクトを作るとき Info.plist の申告を残す
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ

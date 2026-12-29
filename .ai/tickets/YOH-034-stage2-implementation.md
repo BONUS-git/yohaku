@@ -40,4 +40,8 @@ TC-032・TC-033・TC-034・TC-035・TC-036・TC-037・TC-038・TC-039・TC-040�
   金額と字数の上限）が TC-033・TC-041 で確かめられている
 - `security.md` の「写真の保持と消去」の、選ぶ部品のキャッシュの写しを消す守りが TC-096 で確かめられている
 - `report.md` の「動作確認」に、流れの 4 を iOS と Android の両方でネットワークなしで通した記録と、NFR-009 と OCR の精度の計測の結果がある
+- TC-042（G-024 の (a)）の点検が、部品（カメラ・写真の選択・OCR）のマニフェストを含む本物のマージ済みのリリース版のマニフェストを確かめる
+  形に替わっている（`src/main` に `src/release` を重ねる近似のままにしない）。替えられないなら、足した部品ごとの権限
+  （`INTERNET` など）の有無を点検に足す。部品を足したあとも権限が `READ_CALENDAR` と、androidx が足す自分のアプリの署名の権限
+  （`<applicationId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。外への通信をしない）だけであること（NFR-004・NFR-005）を崩した入力で確かめる
 - `sh scripts/check.sh` が通る

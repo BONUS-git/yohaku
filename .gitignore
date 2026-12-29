@@ -6,6 +6,13 @@ __pycache__/
 .venv/
 .pub-cache/
 .flutter-sdk/
+.flutter-home/
+.dart_tool/
+.flutter-plugins-dependencies
+key.properties
+*.jks
+*.keystore
+*.local.xcconfig
 node_modules/
 dist/
 build/

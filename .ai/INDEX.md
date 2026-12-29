@@ -80,6 +80,7 @@
 - `.ai/adr/0013-no-app-lock-or-switcher-cover.md` — アプリのロックと切り替え画面の覆いを入れない
 - `.ai/adr/0014-chunked-aes-gcm-zip-backup.md` — バックアップは区切りごとに AES-GCM で封じた ZIP にする
 - `.ai/adr/0015-android-device-tc-on-emulator-maestro.md` — Android の端末の TC は仮想端末の Maestro で動かす
+- `.ai/adr/0016-flutter-home-in-worktree.md` — Flutter の設定と統計の置き場はワークツリーの中にする（採用）
 - `e2e/` — 仮想端末で動かす Maestro の流れ（TC-053・TC-055・TC-079・TC-085。`scripts/dates.js` が日のマスの目印を作る。点検は `scripts/checks/e2e_flows.py`・TC-125）
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
@@ -175,7 +176,7 @@
 - `.ai/tickets/YOH-072-r030-usecase-user-to-f05.md` — G-038 R-030 ユースケース図に利用者から F-05 への線を足す（→ `.ai/diagrams/usecase.md`）
 - `.ai/tickets/YOH-075-prepare-pub-cache-in-worktree.md` — 段 1 の準備: prepare.sh で Flutter の依存の置き場（`PUB_CACHE`）をワークツリーの中の `.pub-cache/` にする（後に続くのは YOH-080）（TC-093）
 - `.ai/tickets/YOH-076-retros-m1-build-failures.md` — M1 の実装で失敗した変更の振り返りを retros.md に書く（→ `.ai/retros.md`）
-- `.ai/tickets/YOH-080-g025-stage1-skeleton.md` — G-025 段 1 の骨組みと準備・点検（YOH-033 の子。G-024 の (a)・TC-042・TC-043。画面は作らない）
+- `.ai/tickets/YOH-080-g025-stage1-skeleton.md` — G-025 段 1 の骨組みと準備・点検（YOH-033 の子。G-024 の (a)・TC-042・TC-043・TC-128〜TC-132。画面は作らない）
 - `.ai/tickets/YOH-081-stage1-entry-repository.md` — 段 1 エントリの保存（YOH-033 の子。画面は作らない）
 - `.ai/tickets/YOH-082-stage1-month-view.md` — 段 1 月表示と月のサマリー（YOH-033 の子）
 - `.ai/tickets/YOH-083-stage1-entry-screen.md` — 段 1 手入力の画面（YOH-033 の子）
@@ -273,4 +274,18 @@
 - `scripts/checks/tc104_export_compliance.py` — TC-104 暗号の輸出の申告の点検（`scripts/check.sh` が動かす）
 - `app/ios/Runner/PrivacyInfo.xcprivacy` — iOS のプライバシーマニフェスト（追跡なし・集めるデータなし。YOH-104・TC-102）
 - `scripts/checks/tc102_privacy_manifest.py` — TC-102 プライバシーマニフェストの点検（`scripts/check.sh` が動かす）
+- `app/pubspec.yaml`・`app/lib/main.dart`・`app/lib/app_data_directory.dart` — Flutter のプロジェクトの骨組み（画面なし。ルートに `Semantics` の `identifier` `app-root`。データのディレクトリを作り iOS でバックアップから外す。YOH-080・TC-043・TC-132）
+- `app/test/app_data_directory_test.dart`・`app/test/app_root_test.dart` — `flutter test --no-pub` で動くテスト（TC-043・TC-132）
+- `app/android/app/src/main/AndroidManifest.xml`・`app/android/app/src/main/res/xml/data_extraction_rules.xml` — Android の権限（`READ_CALENDAR` だけ）とバックアップ・端末間の移行の除外（ADR 0008・TC-042）
+- `app/ios/Runner/Runner.entitlements`・`app/ios/Runner/AppDelegate.swift` — iOS の空の entitlements と、バックアップから外す印を付ける Swift（ADR 0008・TC-043）
+- `app/assets/ocr/models.sha256` — OCR のモデルの SHA-256 の一覧（今は行なし。YOH-034 が足す。TC-129）
+- `scripts/flutter_junit.py` — `flutter test` の JSON の出力を JUnit XML に直す道具（TC-128）
+- `scripts/junit_write.py` — `scripts/checks/` の点検が結果を JUnit XML（`test-results/`）に書く部品（TC-042・TC-043・TC-128〜TC-131）
+- `scripts/checks/flutter_test.sh` — `flutter test --no-pub` を `check.sh` から動かす（SDK がなければ失敗。結果は `test-results/flutter-test.xml`）
+- `scripts/checks/tc042_android_manifest.py` — TC-042 Android のリリース版のマニフェストの点検
+- `scripts/checks/tc043_ios_plist.py` — TC-043 iOS の Info.plist・entitlements・バックアップの印の点検
+- `scripts/checks/tc128_flutter_runner.py` — TC-128 `flutter test` の走らせ方の点検
+- `scripts/checks/tc129_ocr_models.py` — TC-129 OCR のモデルの SHA-256 の点検
+- `scripts/checks/tc130_no_signing_secrets.py` — TC-130 署名の鍵と `key.properties` がない点検
+- `scripts/checks/tc131_prepare_flutter_home.sh` — TC-131 Flutter の設定と統計の置き場の点検
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`・`.ai/reviews/0015-phase-evaluation-2026-12-25.md`・`.ai/reviews/0016-phase-evaluation-2026-12-26.md`・`.ai/reviews/0017-phase-evaluation-2026-12-29.md`

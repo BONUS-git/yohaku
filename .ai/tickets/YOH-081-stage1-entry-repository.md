@@ -18,13 +18,16 @@ M: M1
 
 ## 受け持つ TC
 
-TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018・TC-021・TC-022・TC-094（`.ai/tests/test-plan.md`）
+TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018・TC-021・TC-022・TC-094・TC-133（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
 - `entries` の表と `EntryRepository`、入力の確かめ（金額・利用先・メモ）、状態の判定（今日以前は実績・明日以後は予定。G-012）
 - 手入力の発生元を作るときの日付で分ける: 明日以後なら `one_off`（FR-018 の手入力の入口）、今日以前なら `manual`。
   作ったあとで日付を編集しても変えない（`api.md` の「手入力で保存する」。TC-016。段 4 の YOH-037 が TC-071 で確かめる）
+- DB ファイルは、`AppDataDirectory.ensure`（`app/lib/app_data_directory.dart`。YOH-080）が作ったディレクトリの下に置く。
+  既定のドキュメントのディレクトリなど、ほかの場所に置かない（OS のバックアップから外す印を付けるため。
+  `security.md` の「OS のバックアップ」・ADR 0008。TC-133）
 - 値はパラメータで渡す（`security.md` の「LLM と OCR の結果に任せない決まり」。TC-018）
 - DB を開くたびに `PRAGMA journal_mode = WAL`・`PRAGMA foreign_keys = ON`・ `PRAGMA secure_delete = ON` にする（`db.md` の「置き場所と共通の決まり」。TC-094）
 
@@ -34,4 +37,5 @@ TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018�
 - 手入力の経路の守り（`security.md` の「経路ごとの断る条件と流量の上限」: 金額 1〜9,999,999,999 円・利用先 100 字・メモ 1,000 字）が
   TC-021・TC-022 で確かめられている
 - `security.md` の「端末内の保存」の `secure_delete` が TC-094 で確かめられている
+- DB の置き場が `AppDataDirectory.ensure` の返すディレクトリの下であることが TC-133 で確かめられている
 - `sh scripts/check.sh` が通る

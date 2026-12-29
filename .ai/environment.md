@@ -3,7 +3,7 @@
 M1 を作って確かめる環境の計画。開発環境のスタック・検証環境・IaC の設計・しないこと・秘密の値と設定と、
 マスターが用意するもの（最後の節。秘書が読み取ってマスターにチケットを出す）を書く。
 前提は ADR 0004（Flutter と端末内の部品。サーバーを持たない）・ADR 0005（OCR の精度は作った画像を実機で計測する）・
-ADR 0007（端末内のデータの暗号化は OS に任せる）・ADR 0008（OS のバックアップから外す）・ADR 0010（Flutter SDK は準備の台本がワークツリーの中に用意する）・ADR 0011（バックアップの書き出しはパスワードを必須にする）と、`architecture.md`・
+ADR 0007（端末内のデータの暗号化は OS に任せる）・ADR 0008（OS のバックアップから外す）・ADR 0010（Flutter SDK は準備の台本がワークツリーの中に用意する）・ADR 0016（Flutter の設定と統計の置き場はワークツリーの中にする）・ADR 0011（バックアップの書き出しはパスワードを必須にする）と、`architecture.md`・
 `security.md`・`tests/test-plan.md`。この文書は計画で、ここに書いた準備の台本と点検は段 1（`app/` を作る段）で形にする
 （`gaps.md` の G-025）。
 
@@ -82,13 +82,16 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
   入れた版は `.flutter-sdk/VERSION` に書く。一覧の URL は `YOHAKU_FLUTTER_RELEASES_URL` で替えられる（試験用。既定は公式の
   `releases_<os>.json`）`[assumed]`。以降の `prepare.sh` は `.flutter-sdk/flutter/bin` を PATH の先頭に置いて使い、`check.sh` は
   `.flutter-sdk/VERSION` が `.flutter-version` と同じときだけ同じ PATH の先頭に置く（決め方は `scripts/use_flutter_sdk.sh`）。
-  SDK の点検で `flutter --version` が失敗したときは、その標準エラーの 1 行目を理由に入れる。初めて動く Flutter がホームの下に設定や
-  統計を書こうとして失敗する場合の、ホームの下に書かせない設定（G-025 の (a)）は、`ensure_flutter_sdk` の前に置く YOH-080 が足す。`.gitignore` に入れ、
+  SDK の点検で `flutter --version` が失敗したときは、その標準エラーの 1 行目を理由に入れる。`.gitignore` に入れ、
   ホームの下に書かない `[assumed]`（名前は `.flutter-sdk/`。用意の仕方は ADR 0010）。点検は TC-105（`scripts/test_prepare_flutter_sdk.sh`）。YOH-106 が作る
+- Flutter・Dart の設定と利用の統計の置き場（G-025 の (a)・ADR 0016）: 引数なしの `prepare.sh` は、`ensure_flutter_sdk` の前に `HOME` と `XDG_CONFIG_HOME` を
+  レポジトリの中の `.flutter-home/` に向け、`FLUTTER_SUPPRESS_ANALYTICS=true` にする（初めて動く Flutter・Dart が書く設定と統計の印を、ホームの下に書かせないため）。
+  `check.sh` から動く `scripts/checks/flutter_test.sh` も同じ置き場を向ける。`.flutter-home/` は `.gitignore` に入れる。`pub get` のあとに
+  `flutter precache --universal` を動かし、`flutter test --no-pub` がネットワークなしで動くようにする。点検は TC-131（`scripts/checks/tc131_prepare_flutter_home.sh`）
 - ジョブの環境: ジョブの PATH に Homebrew の Flutter はない（OQ-008・YOH-164。動かなかった理由は ADR 0010 と G-044）。Flutter は `.flutter-sdk/` の SDK を使う。
   Xcode 27.3・CocoaPods 1.17.0・JDK 17.0.21.1・Android SDK のコマンドラインの道具 22.0（platform は android-36、
   build-tools は 36.0.0。`$ANDROID_HOME` は未設定）。ネットワークあり。書けるのはワークツリーの中だけ。引数なしの `prepare.sh` の再実行は
-  ジョブの中で確かめられる（今は `app/pubspec.yaml` がないので `flutter` を呼ばず、0 で終わる）。ただし、ジョブの道具が
+  ジョブの中で確かめられる（`app/pubspec.yaml` があるので `flutter pub get` と `flutter precache --universal` を動かして 0 で終わる）。ただし、ジョブの道具が
   `sh scripts/prepare.sh` を権限で断ることがある（YOH-080 の 2 回目・YOH-107。`retros.md`）。断られてもジョブは止めず、断られた命令に頼らない部分を進めて変更の説明に書き、秘書がワークツリーで `prepare.sh` を動かす（ADR 0010。DLG-22 は秘書の運用の決まり）。ジョブの PATH から Homebrew の Flutter を外すと決めた（OQ-008。決定。PATH の Homebrew の SDK はワークツリーの外の `bin/cache/` に書けず動かないため。G-044）。外すのはマスターの用意で、YOH-164（担当: マスター）が受け持つ。済んだことは YOH-164 と YOH-123 の確かめで見た。`.flutter-sdk/` がない新しいワークツリーでは、`prepare.sh` が PATH に flutter を見つけず、公式の配布から取って `.flutter-sdk/` に入れる（ADR 0010 の決定の 3）。
   `prepare.sh` をジョブで動かしてよいことは、マスターが決めた（`open-questions.md` の OQ-006。決定・ADR 0010）。
   2026-12-29 にジョブの中で確かめた（YOH-123。G-044）: (1) `prepare.sh` の前のジョブの PATH に flutter がなかった（`command -v flutter` は何も出さず、終了コード 1。`dart` も同じ）。
@@ -96,20 +99,24 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
   (4) `sh scripts/prepare.sh` は `Flutter 3.50.1 を .flutter-sdk/ に入れた`（終了コード 0）。`.flutter-sdk/VERSION` は `3.50.1`。`app/.flutter-version`（YOH-123 が置いた）も `3.50.1`。
   (5) `.flutter-sdk/flutter/bin/flutter --version` は `Flutter 3.50.1 • channel stable`（Dart 3.14.0。終了コード 0）。
   (6) `prepare.sh` のあと、PATH を自分では変えずに `command -v flutter` を動かすと、`.flutter-sdk/flutter/bin/flutter`（ワークツリーの中。終了コード 0）が出て、Homebrew の道ではなかった。`prepare.sh` は子のプロセスなので呼んだ側の PATH は変えない。ジョブの PATH には、前もってワークツリーの `.flutter-sdk/flutter/bin` が入っている。そのため `prepare.sh` が SDK を入れたあとは、`command -v flutter` がこの道を返す。(1) で何も出なかったのは、PATH に Homebrew の道がないからではなく、その時点で `.flutter-sdk/` がまだなかったため。PATH に Homebrew の `bin` はない（入っているのは `sbin` だけ）。道の根拠は (5) が `.flutter-sdk/` の道を直接呼んで動いたことと、`scripts/use_flutter_sdk.sh` が `.flutter-sdk/VERSION`（`app/.flutter-version` と同じ `3.50.1`）の合うときだけ PATH の先頭に `.flutter-sdk/flutter/bin` を置くことの 2 つ。
-  (7) `sh scripts/check.sh` は通った（`check: ok`。終了コード 0）。`check.sh` は今は flutter を呼ばない（`app/pubspec.yaml` がない。呼ぶのは YOH-080 から）ので、使われた道は出力に出ない。Homebrew の道を使わないことは、(5) が `.flutter-sdk/` の道を直接呼んで動いたことと、(6) で確かめた。
-  `flutter pub get` の再実行と `flutter test --no-pub` は、`app/pubspec.yaml` ができてから YOH-080 で確かめる
+  (7) `sh scripts/check.sh` は通った（`check: ok`。終了コード 0）。`check.sh` はその時点では flutter を呼ばなかった（`app/pubspec.yaml` がなかった）ので、使われた道は出力に出なかった。Homebrew の道を使わないことは、(5) が `.flutter-sdk/` の道を直接呼んで動いたことと、(6) で確かめた。
+  2026-12-29 にジョブの中で確かめた（YOH-080。G-044）: `app/pubspec.yaml` ができたあと、(8) `sh scripts/prepare.sh` が `flutter pub get`（依存は SDK の `flutter` と `flutter_test` だけ）と
+  `flutter precache --universal` を動かして終了コード 0 で終わった（`.pub-cache/` と `.flutter-home/` に書き、ホームの下には書かなかった）。
+  (9) `flutter test --no-pub` が `scripts/checks/flutter_test.sh`（`check.sh` から動く）の中で通り、結果を `test-results/flutter-test.xml` に JUnit XML で書いた
+  （テストは TC-043・TC-132 の名前のものだけ。skip と 0 件は失敗にする）。断られた命令はない。
 - 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
   `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の
   `dart pub get` では取れない。dart だけあっても Flutter SDK がない扱い）。`app/pubspec.yaml` がないか、`app/.flutter-version` がなく `flutter` もなければ、
   分かる文を出して 0 で終わる（SDK がないことを確かめて止めるのは `check.sh` の側）。依存を入れるのはこの台本だけで、モデルは取らない。
-  コミットした OCR のモデルの SHA-256 の照らし合わせ（§1）は YOH-080 で足す
+  `app/assets/ocr/models.sha256` に行があるときだけ、OCR のモデルの SHA-256 を `scripts/checks/tc129_ocr_models.py` で照らし、合わなければ 1 で終わる（§1。TC-129）
 - OCR の計測の画像を描き直すとき: `sh scripts/prepare.sh ocr-samples`。ネットワークありで、`python3` の確認、`.venv` への
   Pillow、`app/tool/ocr_samples/.fonts/` への Noto Sans JP（`samples.json` の SHA-256 と照らす）を用意する。`check.sh`（テスト）には要らない
 - `check.sh` は `python3` で `app/tool/ocr_samples/run_tests.py` を動かし、結果を JUnit XML で `test-results/` に出す（`.gitignore` に入れる）。
   `python3` がなければ失敗する
-- 確かめ: `sh scripts/check.sh`。同じ `PUB_CACHE`（`.pub-cache/`）と、版の合う `.flutter-sdk/` の SDK を使う。ネットワークなしで、文書の点検に加えて `app/` で `flutter test --no-pub` を動かし、
-  コミットした OCR のモデルの SHA-256 を照らす（この 2 つは YOH-080 で足す）。モデルはレポジトリにあるので、準備をしていない手元や秘書の CI でも照らせる。
-  ファイルがないか値が合わなければ失敗する
+- 確かめ: `sh scripts/check.sh`。同じ `PUB_CACHE`（`.pub-cache/`）と、版の合う `.flutter-sdk/` の SDK を使う。ネットワークなしで、文書の点検に加えて、`scripts/checks/` の確かめが `app/` で `flutter test --no-pub`（`flutter_test.sh`。結果は `test-results/flutter-test.xml`。
+  依存が入っていないか SDK がなければ失敗する）・Android のリリース版のマニフェスト（TC-042）・iOS の Info.plist と entitlements（TC-043）・
+  コミットした OCR のモデルの SHA-256（TC-129）・署名の鍵と `key.properties` がないこと（TC-130）を確かめる。モデルはレポジトリにあるので、準備をしていない手元や秘書の CI でも照らせる。
+  ファイルがないか値が合わなければ失敗する。`check.sh` の命令は `scripts/checks/` のファイルをすべて動かす行で、確かめを足すときはそこにファイルを足すだけで済む
 - `app/` があるのに Flutter SDK がないときは、`check.sh` を黙って飛ばさず失敗させる（確かめていないのに通ったと読ませないため）
 - 秘書の CI は push のたびに `check.sh` を動かす。CI に Flutter SDK を用意するのは秘書の CI の側（`gaps.md` の G-025）
 - 端末での確かめは開発機に両 OS の実機をつなぎ、マスターが行う（`architecture.md` の「費用とアカウント」）。

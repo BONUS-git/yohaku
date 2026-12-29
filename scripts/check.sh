@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-# prepare.sh と同じ置き場（YOH-075）。flutter test --no-pub は YOH-080 が足す。
+# prepare.sh と同じ置き場（YOH-075）。flutter test --no-pub は scripts/checks/flutter_test.sh が動かす（YOH-080）。
 PUB_CACHE="$(pwd)/.pub-cache"
 export PUB_CACHE
 # prepare.sh が .flutter-sdk/ に用意した Flutter SDK は、版が .flutter-version と同じときだけ使う（YOH-106）
