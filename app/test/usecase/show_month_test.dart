@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yohaku/data/app_database.dart';
 import 'package:yohaku/data/drift_entry_repository.dart';
+import 'package:yohaku/data/drift_settings_repository.dart';
 import 'package:yohaku/domain/entry.dart';
 import 'package:yohaku/domain/local_date.dart';
 import 'package:yohaku/usecase/save_manual_entry.dart';
@@ -21,13 +22,20 @@ void main() {
     repo = DriftEntryRepository(db, now: () => DateTime.utc(2026, 12, 15, 3, 4, 5));
     clock = FakeClock(testToday);
     save = SaveManualEntry(repo, clock);
-    show = ShowMonth(repo, clock);
+    show = ShowMonth(repo, clock, DriftSettingsRepository(db));
   });
 
   tearDown(() => db.close());
 
   Future<List<Map<String, Object?>>> allRows() async =>
       (await db.customSelect('SELECT * FROM entries ORDER BY id').get()).map((r) => r.data).toList();
+
+  test('TC-141 設定の表がない古い DB でも、月は日曜始まりで出る', () async {
+    await db.customStatement('DROP TABLE settings');
+    final view = await show(2026, 12);
+    expect(view.weekStart.value, 'sunday');
+    expect(view.weeks.first.first.weekday, DateTime.sunday);
+  });
 
   test('TC-014 明日以後の日付は予定で出て、今日が進むと確認なしに実績になり、列は書き換わらない', () async {
     final d16 = LocalDate(2026, 12, 16);

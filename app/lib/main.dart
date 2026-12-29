@@ -3,14 +3,17 @@ import 'package:flutter/widgets.dart';
 import 'app_data_directory.dart';
 import 'data/app_database.dart';
 import 'data/drift_entry_repository.dart';
+import 'data/drift_settings_repository.dart';
 import 'platform/system_clock.dart';
-import 'ui/month_screen.dart';
+import 'ui/app_shell.dart';
+import 'ui/app_tabs.dart';
 import 'ui/palette.dart';
 import 'usecase/delete_entry.dart';
 import 'usecase/edit_entry.dart';
 import 'usecase/save_manual_entry.dart';
 import 'usecase/show_day.dart';
 import 'usecase/show_month.dart';
+import 'usecase/week_start_setting.dart';
 
 /// 起動: データの置き場所 → DB を開く → 月表示。開けなかったら短い 1 行だけ出す（ログは出さない）。
 Future<void> main() async {
@@ -20,9 +23,11 @@ Future<void> main() async {
     final dir = await appData.locate();
     final db = await openAppDatabase(appData, dir);
     final repo = DriftEntryRepository(db);
+    final settings = DriftSettingsRepository(db);
     const clock = SystemClock();
     runApp(YohakuApp(
-      showMonth: ShowMonth(repo, clock),
+      weekStartSetting: WeekStartSetting(settings),
+      showMonth: ShowMonth(repo, clock, settings),
       showDay: ShowDay(repo, clock),
       saveManualEntry: SaveManualEntry(repo, clock),
       editEntry: EditEntry(repo),
@@ -34,7 +39,7 @@ Future<void> main() async {
 }
 
 /// ルートの部品。画面の部品には作るときから Semantics の identifier を付ける（仮想端末の流れが押す目印）。
-class YohakuApp extends StatelessWidget {
+class YohakuApp extends StatefulWidget {
   const YohakuApp({
     super.key,
     required this.showMonth,
@@ -42,6 +47,7 @@ class YohakuApp extends StatelessWidget {
     required this.saveManualEntry,
     required this.editEntry,
     required this.deleteEntry,
+    required this.weekStartSetting,
   });
 
   final ShowMonth showMonth;
@@ -49,6 +55,20 @@ class YohakuApp extends StatelessWidget {
   final SaveManualEntry saveManualEntry;
   final EditEntry editEntry;
   final DeleteEntry deleteEntry;
+  final WeekStartSetting weekStartSetting;
+
+  @override
+  State<YohakuApp> createState() => _YohakuAppState();
+}
+
+class _YohakuAppState extends State<YohakuApp> {
+  final AppTabs _tabs = AppTabs();
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,17 +82,22 @@ class YohakuApp extends StatelessWidget {
         reverseTransitionDuration: Duration.zero,
         pageBuilder: (context, animation, secondary) => builder(context),
       ),
-      home: MonthScreen(
-        showMonth: showMonth,
-        showDay: showDay,
-        saveManualEntry: saveManualEntry,
-        editEntry: editEntry,
-        deleteEntry: deleteEntry,
+      home: AppShell(
+        showMonth: widget.showMonth,
+        showDay: widget.showDay,
+        saveManualEntry: widget.saveManualEntry,
+        editEntry: widget.editEntry,
+        deleteEntry: widget.deleteEntry,
+        weekStartSetting: widget.weekStartSetting,
       ),
-      builder: (context, child) => Semantics(
-        identifier: 'app-root',
-        container: true,
-        child: child,
+      // 積んだ画面（日の詳細）からもタブの状態に届くよう、Navigator の上に置く
+      builder: (context, child) => AppTabsScope(
+        tabs: _tabs,
+        child: Semantics(
+          identifier: 'app-root',
+          container: true,
+          child: child,
+        ),
       ),
     );
   }

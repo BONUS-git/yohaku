@@ -1,5 +1,5 @@
 # YOH-085 段 1 設定の週の始まりを作る
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
@@ -21,7 +21,8 @@ M: M1
 
 ## 受け持つ TC
 
-TC-024・TC-107・TC-108（`.ai/tests/test-plan.md`）
+TC-024・TC-107・TC-108・TC-141（`.ai/tests/test-plan.md`。TC-141 は設定の画面と下の操作の帯の部品）。
+TC-024 は REQ-127（`gaps.md` の G-076）も確かめる
 
 ## 範囲
 
@@ -32,5 +33,5 @@ TC-024・TC-107・TC-108（`.ai/tests/test-plan.md`）
 
 ## 受け入れ確認
 
-- TC-024・TC-107・TC-108 が `sh scripts/check.sh` から自動で動いて通る
+- TC-024・TC-107・TC-108・TC-141 が `sh scripts/check.sh` から自動で動いて通る
 - `sh scripts/check.sh` が通る

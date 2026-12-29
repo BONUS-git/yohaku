@@ -7,6 +7,7 @@ import '../usecase/delete_entry.dart';
 import '../usecase/edit_entry.dart';
 import '../usecase/save_manual_entry.dart';
 import '../usecase/show_day.dart';
+import 'app_tabs.dart';
 import 'entry_row.dart';
 import 'entry_screen.dart';
 import 'palette.dart';
@@ -40,7 +41,7 @@ Future<void> openDayDetail(
 }
 
 /// 日の詳細（モック `day.html` の段 1 の部分: お金の一覧と、直す・消す・足す入口）。
-/// カレンダーの予定・定期項目の回・「カレンダーで予定を作る」は段 3・段 4 が足す。
+/// カレンダーの予定・定期項目の回・「カレンダーで予定を作る」は段 3・段 4 が足す。下に操作の帯を置く。
 class DayScreen extends StatefulWidget {
   const DayScreen({
     super.key,
@@ -114,31 +115,37 @@ class _DayScreenState extends State<DayScreen> {
       container: true,
       child: ColoredBox(
         color: Palette.paper,
-        child: DefaultTextStyle(
-          style: const TextStyle(
-            color: Palette.ink,
-            fontSize: 16,
-            height: 1.6,
-            fontFamily: Palette.sans,
-            fontFamilyFallback: ['Noto Sans JP', 'Yu Gothic', 'Meiryo', 'sans-serif'],
-            decoration: TextDecoration.none,
-            fontFeatures: [FontFeature.tabularFigures()],
-          ),
-          child: LayoutBuilder(builder: (context, c) {
-            final wide = c.maxWidth >= _wideBreakpoint;
-            return SingleChildScrollView(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: wide ? 560 : 480),
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(16, top, 16, 48),
-                    child: _body(),
-                  ),
-                ),
+        child: Column(children: [
+          Expanded(
+            child: DefaultTextStyle(
+              style: const TextStyle(
+                color: Palette.ink,
+                fontSize: 16,
+                height: 1.6,
+                fontFamily: Palette.sans,
+                fontFamilyFallback: ['Noto Sans JP', 'Yu Gothic', 'Meiryo', 'sans-serif'],
+                decoration: TextDecoration.none,
+                fontFeatures: [FontFeature.tabularFigures()],
               ),
-            );
-          }),
-        ),
+              child: LayoutBuilder(builder: (context, c) {
+                final wide = c.maxWidth >= _wideBreakpoint;
+                return SingleChildScrollView(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: wide ? 560 : 480),
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(16, top, 16, 24),
+                        child: _body(),
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ),
+          // 下の操作の帯。押すと日の詳細を閉じて、そのタブを出す（モック `day.html`）
+          AppTabBar(current: AppTabsScope.of(context).current, onSelect: (tab) => goToTab(context, tab)),
+        ]),
       ),
     );
   }

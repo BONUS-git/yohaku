@@ -132,6 +132,8 @@ key-value の表（`key` TEXT PRIMARY KEY・`value` TEXT）。M1 の鍵 `[assume
 | `week_start` | `sunday` か `monday`（既定は `sunday`） | FR-032 |
 | `delete_image_after_ocr` | `0` か `1`（既定は `0`） | FR-037 |
 
+表は版 1 の DDL にある（`app/lib/data/schema.dart`）。`settings` の表がない版 1 の古い DB（表を足す前のビルドで作ったもの）は、DB を開くたびに `CREATE TABLE IF NOT EXISTS settings …` を流して表を作る（`beforeOpen`。データは消さない・捨てない）`[assumed]`。`week_start` は、行がない・`monday` 以外の値（壊れた値）なら `sunday` として読む（PRE-133）`[assumed]`。読むこと自体が失敗したとき（`settings` の表がない、版 1 の古い DB など）も、月を出す操作は `sunday` として月を出す。書くのは `sunday`・`monday` だけ。
+
 ## 保存した定期項目の回
 
 ADR 0003 が保存する回と、修正した回・スキップした回は、どれも `entries` の行（`source = 'recurring'`・

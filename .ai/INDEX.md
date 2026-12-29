@@ -294,6 +294,9 @@
 - `app/lib/usecase/show_day.dart`・`app/lib/usecase/edit_entry.dart`・`app/lib/usecase/delete_entry.dart` — 操作「日を出す」の読む部分と、エントリの編集・削除（削除は確定のあとに `wal_checkpoint`。YOH-084）。`EntryRepository` の `update`・`checkpointWal` も同じ変更
 - `app/lib/ui/day_screen.dart`・`app/lib/ui/entry_row.dart` — 日の詳細（`day.html` の段 1 の部分）と一覧の 1 行。直す形は `entry_screen.dart`、今日の一覧は `month_screen.dart`（YOH-084）。実装との違いは `design/notes.md` の「実装との違い（YOH-084）」
 - `app/test/usecase/day_detail_flow_test.dart`・`app/test/data/delete_checkpoint_test.dart`・`app/test/ui/day_screen_test.dart`・`app/test/support/app_harness.dart` — 日の詳細のテスト（TC-027・TC-095・TC-097・TC-140）
+- `app/lib/domain/settings_repository.dart`・`app/lib/domain/week_start.dart`・`app/lib/data/drift_settings_repository.dart`・`app/lib/usecase/week_start_setting.dart` — 設定の保存先の差し替え口（鍵と値の決まり）・週の始まりの型・drift の実装（`settings` の表は `schema.dart`）・操作「週の始まりを選ぶ」（YOH-085・TC-024・TC-141）
+- `app/lib/ui/settings_screen.dart`・`app/lib/ui/app_tabs.dart`・`app/lib/ui/app_shell.dart`・`app/lib/ui/app_screens.dart` — 設定の画面（`settings.html` の週の始まり）・下の操作の帯（`tab-month`・`tab-settings`）・月表示と設定の切り替え・画面と設定の項目の一覧（TC-108）。実装との違いは `design/notes.md` の「実装との違い（YOH-085）」
+- `app/test/usecase/week_start_flow_test.dart`・`app/test/data/settings_repository_test.dart`・`app/test/ui/settings_screen_test.dart`・`app/test/fr_scope_test.dart`・`app/test/support/memory_settings_repository.dart`・`app/test/support/semantics_probe.dart` — 設定の週の始まり・帯・画面と項目の範囲のテスト（TC-024・TC-107・TC-108・TC-141）
 - `app/android/app/src/main/AndroidManifest.xml`・`app/android/app/src/main/res/xml/data_extraction_rules.xml` — Android の権限（`READ_CALENDAR` だけ）とバックアップ・端末間の移行の除外（ADR 0008・TC-042）
 - `app/ios/Runner/Runner.entitlements`・`app/ios/Runner/AppDelegate.swift` — iOS の空の entitlements と、バックアップから外す印を付ける Swift（ADR 0008・TC-043）
 - `app/assets/ocr/models.sha256` — OCR のモデルの SHA-256 の一覧（今は行なし。YOH-034 が足す。TC-129）

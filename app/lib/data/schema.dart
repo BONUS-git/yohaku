@@ -1,6 +1,6 @@
 /// 保存の形式の版 1 の DDL（`db.md` の「表」。ADR 0017）。コード生成は使わず、SQL をそのまま流す。
 ///
-/// 今あるのは `entries` だけ。`recurring_items`・`event_links`・`settings` は、使うチケットが
+/// 今あるのは `entries` と `settings`。`recurring_items`・`event_links` は、使うチケットが
 /// 公開の前は版 1 のまま足す `[assumed]`（`db.md` の「保存の形式の版と移す処理」）。
 /// `entries.recurring_id` の `REFERENCES recurring_items(id) ON DELETE SET NULL` は、表を足す変更が付ける
 /// （今は `recurring_id` が NULL の行しかなく、親の表がないまま外部キーを張らない）。
@@ -45,4 +45,12 @@ CREATE TABLE entries (
   UNIQUE (recurring_id, date)
 )''',
   'CREATE INDEX entries_date ON entries (date)',
+  settingsCreateStatement,
 ];
+
+/// `settings` の表。`IF NOT EXISTS` は、表を足す前の版 1 の古い DB を開くときにも同じ文を流すため。
+const String settingsCreateStatement =
+    'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)';
+
+/// 版 1 の `settings` の列。
+const List<String> settingsColumns = ['key', 'value'];
