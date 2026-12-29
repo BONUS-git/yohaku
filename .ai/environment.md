@@ -209,12 +209,13 @@ M2 以降でクラウドの資源が要りうるのは、Google Calendar API と
 
 M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用意が要るもの。種類と置く場所だけを書き、アカウントの ID・
 プロファイル名・鍵の置き場所などの実際の値は書かない（§5）。ジョブの行は、ジョブの環境で確かめた値（2026-12-17）。
-表の欄には決まった形の値だけを書き、補足は前置きと表の下に書く。`[assumed]` は CI の 2 行と Python の 2 行の値（主版・場所）と、Flutter SDK（CI）の主版 `3`。Flutter SDK（ジョブ）の主版 `3` は 2026-12-29 に `flutter --version` で確かめた（`app/.flutter-version` は 3.50.1）。
+表の欄には決まった形の値だけを書き、補足は前置きと表の下に書く。`[assumed]` は CI の 2 行と Python の 2 行の値（主版・場所）と、libsqlite3-dev（CI）の場所と、Flutter SDK（CI）の主版 `3`。Flutter SDK（ジョブ）の主版 `3` は 2026-12-29 に `flutter --version` で確かめた（`app/.flutter-version` は 3.50.1）。
 版の正本は、Flutter SDK が `app/.flutter-version`、CocoaPods が `app/ios/Podfile.lock`。Android SDK はコマンドラインの道具と platform と build-tools。
 ジョブの PATH から Homebrew の Flutter を外し（OQ-008。決定。マスターが用意する。YOH-164（担当: マスター）。済んだことは YOH-164 と YOH-123 の確かめで見た。YOH-123 で確かめた（2026-12-29）: ジョブの PATH に flutter はなかった）、`prepare.sh` が `.flutter-sdk/` に版の SDK を用意する（G-044・YOH-106・ADR 0010）。CI の Flutter SDK の用意は G-046。
 「CI」は秘書の CI（`gaps.md` の G-025 の (d)）、「ジョブ」は変更のジョブが動く環境。表の場所はジョブか CI だけ。
 手元で用意するものは表の下の箇条書き（`gaps.md` の G-031）。
 表の Flutter SDK（ジョブ）の行の確かめ方 `flutter --version` は、`prepare.sh` が用意した `.flutter-sdk/` の SDK で確かめる（PATH の flutter ではない。PATH に flutter がないことは表の下の箇条書きの項で確かめる）。
+表の libsqlite3-dev（CI）の行は、`libsqlite3.so`（`sqlite3` が `dlopen` する版なしの名前）を置く開発用の部品。コマンドがないので確かめ方は `—` で、手で確かめるときは `python3 -c "import ctypes; ctypes.CDLL('libsqlite3.so')"` が成功すること（ADR 0018）。
 
 | 道具 | 主版 | 場所 | 確かめ方 | 待つチケット |
 |---|---|---|---|---|
@@ -226,7 +227,7 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 | JDK 17 | 17 | ジョブ | `java -version` | YOH-080 |
 | Python 3 | 3.9 以上 | ジョブ | `python3 --version` | YOH-018 |
 | Python 3 | 3.9 以上 | CI | `python3 --version` | YOH-018 |
-| SQLite のライブラリ（libsqlite3-dev。`libsqlite3.so` を置く開発用の部品） | 版を問わない | CI | `python3 -c "import ctypes; ctypes.CDLL('libsqlite3.so')"` が成功する（`sqlite3` が `dlopen` するのはこの版なしの名前） | YOH-081 |
+| libsqlite3-dev | 版を問わない | CI | — | YOH-081 |
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 
