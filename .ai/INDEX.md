@@ -12,7 +12,7 @@
 | M1（MVP）の範囲と完了の目安 | `.ai/diagrams/roadmap.md` | `.ai/mvp.md` の「M1 に入れる FR」「M1 の完了の目安」 |
 | 要件ごとの向かう M・仕様・受け入れ条件・前提 | なし | `.ai/allocation.md` |
 | システムの構成と技術選定（部品・責務・データの流れ） | `.ai/diagrams/components.md` | `.ai/architecture.md`・`.ai/adr/0004-flutter-on-device-stack.md` |
-| 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/er.md`・`.ai/diagrams/occurrence-states.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md` |
+| 保存の形（表）とデータのライフサイクル（作る・保つ・消す）・保存の形式の版と移す処理 | `.ai/diagrams/er.md`・`.ai/diagrams/occurrence-states.md` | `.ai/db.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0017-drift-without-codegen.md`・`.ai/adr/0018-host-tests-use-system-sqlite.md` |
 | 処理ごとの起動の条件・冪等性・やり直しと、行わない処理（定時の処理・夜間のバッチ・モデレーション） | `.ai/diagrams/capture-sequence.md`・`.ai/diagrams/occurrence-states.md` | `.ai/async.md` |
 | アプリの中の層の境目・差し替え口・操作の一覧・M2 の FR の層と操作 | `.ai/diagrams/capture-sequence.md` | `.ai/api.md` |
 | 守るもの・個人情報・認証・権限・モデレーション・OCR の結果に任せない決まり | なし | `.ai/security.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0011-require-password-for-backup.md` |
@@ -27,7 +27,7 @@
 | 開発・検証環境（SDK と版の固定・OCR の呼び方・単体と結合と端末の確かめ方・IaC の有無・秘密の値の置き場所・マスターが用意するもの） | なし | `.ai/environment.md`（§1〜§5・マスターが用意するもの） |
 | 公開の準備の状態（ストアの登録・署名・識別子・掲載情報・審査・ビルドの環境。確かめた M） | なし | `.ai/deploy/readiness.md`（§1 の表と §2）・`.ai/architecture.md`（「ライセンスの表示」）・`.ai/security.md`（「ストアの審査の申告」） |
 | テスト項目（TC）と OCR の精度・NFR-009 の時間の計測のやり方 | なし | `.ai/tests/test-plan.md`（OCR は「OCR の精度の計測」、時間は「NFR-009 の時間の計測」）・`.ai/adr/0005-measure-ocr-with-synthetic-images.md` |
-| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0009-ocr-tools-in-python-stdlib.md`・`.ai/adr/0010-provision-flutter-sdk-in-worktree.md`・`.ai/adr/0011-require-password-for-backup.md` |
+| 設計判断 | なし | `.ai/adr/README.md`・`.ai/adr/0001-no-save-without-amount.md`・`.ai/adr/0002-materialize-past-occurrences.md`・`.ai/adr/0003-materialize-occurrences-through-today.md`・`.ai/adr/0004-flutter-on-device-stack.md`・`.ai/adr/0005-measure-ocr-with-synthetic-images.md`・`.ai/adr/0006-store-saved-occurrences-as-entries.md`・`.ai/adr/0007-rely-on-os-encryption.md`・`.ai/adr/0008-exclude-data-from-os-backup.md`・`.ai/adr/0009-ocr-tools-in-python-stdlib.md`・`.ai/adr/0010-provision-flutter-sdk-in-worktree.md`・`.ai/adr/0011-require-password-for-backup.md`・`.ai/adr/0017-drift-without-codegen.md`・`.ai/adr/0018-host-tests-use-system-sqlite.md` |
 | 秘書の段階の評価と指摘 | なし | `.ai/reviews/`（評価ごとのファイルは「文書と図の一覧」の `.ai/reviews/` の行） |
 | 画面のデザインの案（モック・意図・情報の優先順位・配色と 4 色の役目・コントラスト） | なし | `.ai/design/notes.md`・`.ai/design/mock/index.html`（案 A「灰の地」の入口） |
 | M1 の設計の文書と図を互いに照らしたレビュー（指摘とチケット） | なし | `.ai/reviews/0009-m1-design-docs-review.md` |
@@ -81,6 +81,8 @@
 - `.ai/adr/0014-chunked-aes-gcm-zip-backup.md` — バックアップは区切りごとに AES-GCM で封じた ZIP にする
 - `.ai/adr/0015-android-device-tc-on-emulator-maestro.md` — Android の端末の TC は仮想端末の Maestro で動かす
 - `.ai/adr/0016-flutter-home-in-worktree.md` — Flutter の設定と統計の置き場はワークツリーの中にする（採用）
+- `.ai/adr/0017-drift-without-codegen.md` — drift はコード生成なしの SQL で使う（採用）
+- `.ai/adr/0018-host-tests-use-system-sqlite.md` — ホストのテストは OS の SQLite を使う（採用）
 - `e2e/` — 仮想端末で動かす Maestro の流れ（TC-053・TC-055・TC-079・TC-085。`scripts/dates.js` が日のマスの目印を作る。点検は `scripts/checks/e2e_flows.py`・TC-125）
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
@@ -276,6 +278,10 @@
 - `scripts/checks/tc102_privacy_manifest.py` — TC-102 プライバシーマニフェストの点検（`scripts/check.sh` が動かす）
 - `app/pubspec.yaml`・`app/lib/main.dart`・`app/lib/app_data_directory.dart` — Flutter のプロジェクトの骨組み（画面なし。ルートに `Semantics` の `identifier` `app-root`。データのディレクトリを作り iOS でバックアップから外す。YOH-080・TC-043・TC-132）
 - `app/test/app_data_directory_test.dart`・`app/test/app_root_test.dart` — `flutter test --no-pub` で動くテスト（TC-043・TC-132）
+- `app/lib/domain/`（`local_date.dart`・`entry.dart`・`entry_state.dart`・`entry_validation.dart`・`clock.dart`・`entry_repository.dart`）— エントリの型・状態の判定・入力の確かめ・差し替え口（純粋な Dart。YOH-081）
+- `app/lib/data/`（`schema.dart`・`app_database.dart`・`drift_entry_repository.dart`）— 版 1 の DDL・DB を開く関数（WAL・`secure_delete`）・`EntryRepository` の drift の実装（ADR 0017・YOH-081）
+- `app/lib/usecase/save_manual_entry.dart`・`app/lib/platform/system_clock.dart` — 「手入力で保存する」操作と端末の今日（YOH-081）
+- `app/test/domain/entry_state_test.dart`・`app/test/domain/entry_validation_test.dart`・`app/test/data/entry_repository_test.dart`・`app/test/data/db_open_test.dart`・`app/test/db_location_test.dart`・`app/test/support/fake_clock.dart` — エントリの保存のテスト（TC-007〜TC-010・TC-012・TC-013・TC-016〜TC-018・TC-021・TC-022・TC-094・TC-133〜TC-135）
 - `app/android/app/src/main/AndroidManifest.xml`・`app/android/app/src/main/res/xml/data_extraction_rules.xml` — Android の権限（`READ_CALENDAR` だけ）とバックアップ・端末間の移行の除外（ADR 0008・TC-042）
 - `app/ios/Runner/Runner.entitlements`・`app/ios/Runner/AppDelegate.swift` — iOS の空の entitlements と、バックアップから外す印を付ける Swift（ADR 0008・TC-043）
 - `app/assets/ocr/models.sha256` — OCR のモデルの SHA-256 の一覧（今は行なし。YOH-034 が足す。TC-129）

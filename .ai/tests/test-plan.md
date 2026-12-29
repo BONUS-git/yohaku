@@ -182,6 +182,8 @@ FR の受け入れ確認ではなく、部品を確かめる TC。
 | TC-131 | 自動 | Flutter・Dart の設定と統計の置き場（ADR 0016。部品の確かめ。FR は確かめない）: 偽の flutter で `prepare.sh` を動かすと、`HOME` と `XDG_CONFIG_HOME` がレポジトリの中の `.flutter-home/` で、`FLUTTER_SUPPRESS_ANALYTICS=true`、`pub get` のあとに `precache --universal` が動き、書き込めないホームには何も書かない。置き場を向ける行や precache を消した `prepare.sh` では失敗する。`.gitignore` に `.flutter-home/` がある。点検は `scripts/checks/tc131_prepare_flutter_home.sh`。ネットワークなし | — | YOH-080 |
 | TC-132 | 自動 | 骨組みのルートの部品（`app/lib/main.dart`。部品の確かめ。FR は確かめない）: `Semantics` の `identifier` が `app-root`。画面の部品には作るときから `identifier` を付ける。テストは `app/test/app_root_test.dart`。ネットワークなし | — | YOH-080 |
 | TC-133 | 自動 | DB の置き場（`security.md` の「OS のバックアップ」・ADR 0008。部品の確かめ。FR は確かめない）: DB を開く関数が、`AppDataDirectory.ensure` の返したディレクトリの下に `yohaku.sqlite` を作る（テストでは `AppDataDirectory` に一時領域を渡す）。ほかのディレクトリ（既定のドキュメントのディレクトリなど）に作らない。ネットワークなし。テストは `app/test/db_location_test.dart` | — | YOH-081 |
+| TC-134 | 自動 | 保存の 1 操作 1 トランザクション（`api.md` の `EntryRepository.transaction`。部品の確かめ。FR は確かめない）: トランザクションの途中で失敗すると、その中で足した行がすべて戻り、`entries` に残らない。ネットワークなし。テストは `app/test/data/entry_repository_test.dart` | — | YOH-081 |
+| TC-135 | 自動 | 入力の断りの理由（`api.md` の `InputError`。部品の確かめ。FR は確かめない）: 理由の文にユーザーの入力の値を入れない（ログや画面に値が漏れない）。ネットワークなし。テストは `app/test/domain/entry_validation_test.dart` | — | YOH-081 |
 | TC-126 | 自動 | 仮想端末の準備の台本（`scripts/e2e-build.sh`。部品の確かめ。FR は確かめない）: 偽物の道具（`adb`・`flutter`）で、APK を作って仮想端末にだけ入れ直し（実機に入れない）、偽のカレンダーと今日の予定を置くことを確かめる。ネットワークなし。点検は `scripts/checks/e2e_build_test.sh` `[assumed]` | — | YOH-175 |
 
 ### 仮想端末の流れが押す目印

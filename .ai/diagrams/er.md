@@ -12,7 +12,8 @@
 - `entries` は手入力・取り込み・単発の予定のエントリと、保存した定期項目の回（`source = 'recurring'`・`recurring_id` あり。
   修正・スキップ・変更と削除の前の保存。ADR 0003・ADR 0006）を持つ。1 つの回は UNIQUE (`recurring_id`, `date`) で 1 行
 - エントリから見て定期項目は 0 か 1 つ（`recurring_id` は NULL 可。手入力・取り込み・単発の予定と、「過去の実績を残す」で残った行は NULL）
-- `recurring_items` を消すと、残る回の `recurring_id` は ON DELETE SET NULL で NULL になる（「過去の実績を残す」）
+- `recurring_items` を消すと、残る回の `recurring_id` は ON DELETE SET NULL で NULL になる（「過去の実績を残す」）。
+  外部キーは `recurring_items` を足す YOH-037 が付ける（G-073。今の `entries` は `recurring_id` が NULL の行だけ）
 - `entries` を消すと、`event_links` の行は ON DELETE CASCADE で一緒に消える
 - `settings` はほかの表と結び付かない key-value の表で、M1 の鍵は `visible_calendars`・`week_start`・`delete_image_after_ocr` の 3 つ
 - 状態（実績・予定）の列はどの表にもない。読むたびに日付と今日から求める（FR-005）

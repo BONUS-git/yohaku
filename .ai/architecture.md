@@ -125,6 +125,7 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 - Dart の部品のライセンスは Flutter が `LicenseRegistry` に自動で集める
 - 同梱する PP-OCR のモデル（Apache-2.0）と ONNX Runtime（MIT）は Dart の部品ではないので、ライセンスの文を `app/assets/licenses/` に置き、
   起動のときに `LicenseRegistry.addLicense` で足す。実行時に通信して取らない
+- 同梱する SQLite（`sqlite3` の部品）はパブリックドメインで、ライセンスの文は要らない（ADR 0018）。drift（MIT）は Dart の部品なので `LicenseRegistry` が集める
 - フォントは同梱しない（端末のものを使う）ので対象外。OCR の計測のためのフォント（`app/test_resources/ocr/`）はアプリに入らない
 - 「ライセンス」の行は FR を持たず、モックにもない。モックは変えず、`design/notes.md` の決まりに沿って実装の中で描く
 - 確かめ: TC-101（YOH-103）。部品を足すときは、同梱するものならライセンスの文も足す（`security.md` の「部品を足すときの確かめ方」）

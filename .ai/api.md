@@ -94,10 +94,10 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 |---|---|---|
 | `ImagePicker` | カメラで撮る・写真から複数枚を選ぶ（OS の選択画面を使い、写真の権限を求めない。`security.md` の「権限」）。`pickImages` は上限の枚数（30）を引数で受け、それを超える枚数を選ばせない `[assumed]`。結果は例外にせず型で返す（下の箇条）。`takePhoto` は 撮れた画像／権限なし（カメラの権限を断られた・取り消された）／取りやめ／使えない、`pickImages` は 選んだ画像／取りやめ／使えない `[assumed]` | `takePhoto`・`pickImages` |
 | `ImageStore` | 画像をアプリの保存領域の `images/pending/`・`images/` に置く・移す・消す（`db.md` の「画像」）。パスはアプリが作り（UUID）、`images/` の外を指すパスを断る。DB には触れない。`commit` は `images/` からの相対パスを返す。`sweep` は「エントリが指すパスの集合」を受け取り、`images/pending/` を空にし、`images/` のうちその集合にないファイルと選択の部品のキャッシュの写しを消す（`async.md` の ④） | `putPending`・`commit`・`delete`・`sweep` |
-| `Clock` | 端末のローカルの今日 | `today` |
+| `Clock` | 端末のローカルの今日（`app/lib/domain/clock.dart`。実装は `app/lib/platform/system_clock.dart` の `SystemClock`） | `today` |
 | `ShareTarget` | ファイルを OS の共有の画面に渡す | `shareFile` |
 | `BackupCipher`・`BackupFilePicker`・`StorageInfo`・`BackupRepository` | バックアップの暗号・ファイルの選択・空きの確かめ・4 つの表の読み出しと置き換え（FR-044。下の「バックアップの差し替え口（FR-044）」） | 下の節 |
-| `EntryRepository` | `entries`・`event_links` の読み書き | `inMonth`・`onDay`・`save`・`saveOccurrences`（INSERT OR IGNORE）・`setImagePath`・`imagePaths`・`fixLinkDate`・`delete`・`allForExport` |
+| `EntryRepository` | `entries`・`event_links` の読み書き（`app/lib/domain/entry_repository.dart`。drift の実装は `app/lib/data/drift_entry_repository.dart`）。今あるのは `transaction`・`save`・`onDay`・`delete` だけで、残りは使うチケットが足す。`save` は `''` の利用先・メモを NULL にし、`created_at`・`updated_at` を UTC で入れる | `inMonth`・`onDay`・`save`・`saveOccurrences`（INSERT OR IGNORE）・`setImagePath`・`imagePaths`・`fixLinkDate`・`delete`・`allForExport` |
 | `RecurringRepository` | `recurring_items` の読み書き | `all`・`save`・`update`・`delete` |
 | `SettingsRepository` | `settings` の読み書き | `get`・`set` |
 
@@ -152,7 +152,7 @@ M2 で足す。ファイルの形は `db.md` の「バックアップのファ�
 | レシートの読み取り | 文字の行から、合計金額（「合計」などのキーワードの近くの金額）・日付（和暦・西暦・区切りの書式）・店名（上部の行）だけを取り出す。取れない項目は空 | FR-026・FR-027・FR-028 |
 | 月の集計 | 日ごとの支出・収入、実績と予定の分け、月のサマリーの 3 つの値。`skipped = 1` は数えない | FR-032・FR-034・FR-016 |
 | CSV の組み立て | 行から 7 列の CSV の文字列を作る | FR-036 |
-| 入力の確かめ | 保存の前に、金額（1〜9,999,999,999 円の整数）・利用先（100 字まで）・メモ（1,000 字まで）・定期項目の名前（100 字まで）を確かめ、外れた欄と理由を返す。エントリと定期項目を保存する操作（手入力・確認カード・エントリの編集・回の修正・定期項目の追加と編集・予定に金額を付ける）はどれもこれを通し、外れたら保存しない。値は `security.md` の「経路ごとの断る条件と流量の上限」と同じ。字数は書記素（見た目の 1 文字）で数える `[assumed]`。金額の範囲は `db.md` の CHECK でも守る | FR-002・FR-038（上限は FR-038） |
+| 入力の確かめ | 保存の前に、金額（1〜9,999,999,999 円の整数）・利用先（100 字まで）・メモ（1,000 字まで）・定期項目の名前（100 字まで）を確かめ、外れた欄と理由を返す。エントリと定期項目を保存する操作（手入力・確認カード・エントリの編集・回の修正・定期項目の追加と編集・予定に金額を付ける）はどれもこれを通し、外れたら保存しない。値は `security.md` の「経路ごとの断る条件と流量の上限」と同じ。字数は書記素（見た目の 1 文字）で数える `[assumed]`。金額の範囲は `db.md` の CHECK でも守る。実装は `app/lib/domain/entry_validation.dart` の `validateEntryInput`。金額は半角の数字だけを受ける `[assumed]`（空は「金額がない」、負の数・0 は「小さすぎる」、11 桁以上は桁あふれの前に「大きすぎる」、全角・小数・空白・符号つきの正の数は「整数でない」）。結果は外れた欄（`EntryField`）と理由（`InputProblem`）の一覧で、理由に入力の値を入れない | FR-002・FR-038（上限は FR-038） |
 | バックアップの形（M2） | `backupFileName(日付)`（`yohaku-backup-YYYYMMDD.yohaku`）・見出しの組み立てと読み取り（識別子・形式の版・反復の回数の範囲）・区切りの nonce と AAD の組み立て・「残りが 1 MiB + 16 バイト以下なら最後の区切り」の判定・ZIP の名前と形の確かめ・manifest の組み立てと照合（件数・金額の合計）・断る条件の型（形式が違う・版が新しい・パスワードが違う・壊れている・空きが足りない）とその理由の文。パスワードの確かめ（8〜256 字）も持つ。理由の文のアプリ名は `app_name.dart` の定数から引く | FR-044 |
 | 取り込みの確かめ | 受け取った画像の枚数（1 回に 30 枚まで）と形式（JPEG・PNG・HEIC）を確かめる。`pickImages` に上限 30 を渡して超える枚数を選ばせず、それでも 31 枚以上を受け取ったときは断り、取り込みを始めずに「1 回に 30 枚まで」と示す。ほかの形式は「読めない画像」の空のカードにする。「読めない画像」（ほかの形式・壊れた画像・`recognize` の失敗）のカードは、ほかの空のカードと同じく金額を入れれば保存でき、金額が空のままは保存できない（FR-028・ADR 0001）`[assumed]`。値は `security.md` と同じ | FR-025 |
 
@@ -163,7 +163,7 @@ M2 で足す。ファイルの形は `db.md` の「バックアップのファ�
 | 月を出す | その月のエントリ・定期項目を読み、回を求め、日ごとの合計と予定の有無を出す。予定の読み取りは別に行う（`async.md` の ⑦）。`SettingsRepository` から `week_start`・`visible_calendars` を読み、`visible_calendars` を `eventsIn` に渡す。読んだ予定で ⑥（`fixLinkDate`）を行う | FR-032・FR-019 | `EntryRepository`・`RecurringRepository`・`EventSource`・`SettingsRepository`・`Clock` | `entries`（紐づけの日付の直しだけ。`db.md` の「予定との紐づけ」） |
 | 月のサマリーを出す | 今月の支出（実績）・この先の予定支出（今月の残り）・今月の予定収入。予算・比較・評価・グラフは出さない。今月の支出（実績）は日付が今月の 1 日から今日までの支出、予定支出は明日から月末までの支出、予定収入は明日から月末までの収入（今日以前の収入は数えない）の合計で、どれも定期項目の未保存の回を含み、`skipped = 1` は数えない（G-012） `[assumed]` | FR-034 | 月を出すと同じ | なし |
 | 日を出す | その日の予定とエントリ（実績・予定・定期の回）。回の「この回だけ修正／スキップ」、エントリの編集・削除・追加、予定に金額を付ける。保存した定期項目の回（`recurring_id` がある行）には削除を出さない `[assumed]`（`db.md` の「データのライフサイクル」） | FR-033 | `EntryRepository`・`RecurringRepository`・`EventSource`・`Clock` | `entries`・`event_links` |
-| 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は作るときの日付で決める: 明日以後なら `one_off`（単発の予定。FR-018）、今日以前なら `manual`。作ったあとで日付を編集しても発生元は変えない `[assumed]` | FR-031・FR-018 | `EntryRepository`・`Clock` | `entries` |
+| 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は作るときの日付で決める: 明日以後なら `one_off`（単発の予定。FR-018）、今日以前なら `manual`。作ったあとで日付を編集しても発生元は変えない `[assumed]`。実装は `app/lib/usecase/save_manual_entry.dart` の `SaveManualEntry`: 今日を 1 回だけ取り、入力の確かめが外れたら DB に触れず欄と理由を返し、通れば 1 トランザクションで `save` する | FR-031・FR-018 | `EntryRepository`・`Clock` | `entries` |
 | 取り込む | `imagePaths` を読んで `sweep`（④）→ 撮る・写真から複数枚を選ぶ（上限 30）・スクリーンショットを選ぶ → 取り込みの確かめ → `putPending` → 別の isolate で 1 枚ずつ順に OCR し、読み終えたカードから順に出す（`async.md` の ③・④） | FR-025・FR-030 | `ImagePicker`・`ImageStore`・`TextRecognizer`・`EntryRepository` | なし |
 | 確認カードを保存する | 金額が正の整数のときだけ保存できる（ADR 0001）。入力の確かめ → `save`（`import_key` 付きで 1 トランザクション）→ 確定のあとに設定 `delete_image_after_ocr` を読み、0 なら `commit` → `setImagePath`、1 なら `delete`（`image_path` は入れない）。画像は `db.md` の「画像」と上の「画像の書き込みの順とトランザクション」のとおり。押せるのは読み終えたカードだけで、保存と捨てるは利用者が押した順に行う | FR-029・FR-030 | `EntryRepository`・`ImageStore`・`SettingsRepository` | `entries` |
 | カードを捨てる | 確認カードを保存しないで閉じる・次へ送る。`ImageStore.delete` でその画像をその場で消し、DB は書かない。取り込みの画面ごと閉じたときは、残りのカードをすべて同じように捨てる | FR-038 | `ImageStore` | なし |

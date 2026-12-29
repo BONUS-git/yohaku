@@ -1,7 +1,7 @@
 # DB 設計方針（データのライフサイクル）
 
 M1 の保存の形と、データを作る・保つ・消す決まり。M2 の FR（FR-039〜FR-044）は表と列を足さない（末尾の「M2 の FR」。FR-044 のバックアップのファイルは「バックアップのファイル」）。前提は ADR 0001（金額が読めないエントリは保存しない）・
-ADR 0003（今日以前の回を変更・削除の前に保存する）・ADR 0004（端末内の SQLite と drift）・ADR 0006（保存した回を
+ADR 0003（今日以前の回を変更・削除の前に保存する）・ADR 0004（端末内の SQLite と drift）・ADR 0017（drift はコード生成なし）・ADR 0006（保存した回を
 エントリの表に置く）・ADR 0007（暗号化は OS に任せる）・ADR 0008（OS のバックアップから外す）・ADR 0011（バックアップはパスワード必須）・
 ADR 0014（バックアップのファイルの形）、NFR-003・NFR-008・NFR-011・NFR-013・NFR-017。サーバー側の DB はない（`architecture.md`）。後に続く `async.md`・`api.md` は、この文書の表と
 トランザクションの単位を前提にする。暗号化・OS のバックアップ・ログ・写真の保持と消去の守りは `security.md`。図は `diagrams/er.md`（表）と `diagrams/occurrence-states.md`（エントリと回の状態）。
@@ -28,7 +28,10 @@ ADR 0014（バックアップのファイルの形）、NFR-003・NFR-008・NFR-
 ## 置き場所と共通の決まり
 
 - drift の SQLite 1 ファイル（`yohaku.sqlite`）を、OS がアプリごとに分けた保存領域（iOS は Application Support、
-  Android はアプリの内部の領域）に置く（NFR-003・NFR-008） `[assumed]`
+  Android はアプリの内部の領域）に置く（NFR-003・NFR-008） `[assumed]`。開く関数 `openAppDatabase`
+  （`app/lib/data/app_database.dart`）は、`AppDataDirectory.ensure`（`app/lib/app_data_directory.dart`）が返したディレクトリの
+  下にだけ開き、ほかの置き場を受け取る引数を持たない（OS のバックアップから外す印のため。ADR 0008・TC-133）。
+  drift はコード生成なしで使い、表は `app/lib/data/schema.dart` の SQL で作る（ADR 0017）
 - 開くたびに `PRAGMA journal_mode = WAL`・`PRAGMA foreign_keys = ON`・`PRAGMA secure_delete = ON`（消した行を
   上書きする）にする `[assumed]`
 - 暗号化はアプリでせず、OS のファイルの暗号化に任せる（ADR 0007）
@@ -36,7 +39,7 @@ ADR 0014（バックアップのファイルの形）、NFR-003・NFR-008・NFR-
 - 日付は端末のローカルの暦日を `YYYY-MM-DD` の TEXT で持つ。時刻とタイムゾーンは持たない `[assumed]`
   （実績と予定の分け方は暦日だけで決まる。G-012）
 - 金額は円の INTEGER。小数は持たない（FR-002・NFR-018）
-- 作った時刻 `created_at`・直した時刻 `updated_at` は ISO 8601 の TEXT（並べ順と CSV の安定のため） `[assumed]`
+- 作った時刻 `created_at`・直した時刻 `updated_at` は UTC の ISO 8601 の TEXT（例 `2026-12-15T03:04:05.000Z`。並べ順と CSV の安定のため） `[assumed]`
 - 保存を伴う 1 つの操作は 1 つのトランザクションにする（`api.md` の「層」）。例外は、確定のあとに別の 1 文で行う
   `setImagePath`（画像の参照）と、月を出すの中の `fixLinkDate`（⑥。直す紐づけごとに 1 トランザクション）。
   `api.md` の「画像の書き込みの順とトランザクション」・`async.md` の ③・⑥
@@ -48,7 +51,7 @@ ADR 0014（バックアップのファイルの形）、NFR-003・NFR-008・NFR-
 | 列 | 型 | 制約 | 中身 |
 |---|---|---|---|
 | `id` | INTEGER | PRIMARY KEY | |
-| `amount_yen` | INTEGER | NOT NULL, CHECK (amount_yen > 0 AND amount_yen <= 9999999999) | 金額（FR-002・ADR 0001。上限は FR-038・`security.md` の「経路ごとの断る条件と流量の上限」 `[assumed]`） |
+| `amount_yen` | INTEGER | NOT NULL, CHECK (typeof(amount_yen) = 'integer' AND amount_yen > 0 AND amount_yen <= 9999999999) | 金額（FR-002・ADR 0001。上限は FR-038・`security.md` の「経路ごとの断る条件と流量の上限」 `[assumed]`） |
 | `kind` | TEXT | NOT NULL, CHECK (kind IN ('expense','income')) | 種別（FR-003） |
 | `date` | TEXT | NOT NULL | 日付（FR-004。初期値の今日は画面が入れる） |
 | `payee` | TEXT | NULL 可 | 利用先・内容（自由入力。FR-008） |
@@ -56,12 +59,14 @@ ADR 0014（バックアップのファイルの形）、NFR-003・NFR-008・NFR-
 | `source` | TEXT | NOT NULL, CHECK (source IN ('image','manual','recurring','one_off')) | 発生元（FR-007） |
 | `image_path` | TEXT | NULL 可 | 画像の保存領域からの相対パス（FR-037） |
 | `import_key` | TEXT | NULL 可, UNIQUE | 取り込みのカードごとの鍵（二度押しでも 1 行。`async.md` の ③） `[assumed]` |
-| `recurring_id` | INTEGER | NULL 可, REFERENCES recurring_items(id) ON DELETE SET NULL | 保存した回のもとの定期項目 |
+| `recurring_id` | INTEGER | NULL 可, REFERENCES recurring_items(id) ON DELETE SET NULL（外部キーは YOH-037 が付ける。G-073） | 保存した回のもとの定期項目 |
 | `skipped` | INTEGER | NOT NULL DEFAULT 0, CHECK (skipped IN (0,1)) | スキップした回（FR-013） |
 | `created_at`・`updated_at` | TEXT | NOT NULL | |
 
 - 索引: `date`（月表示の読み取り）。UNIQUE (`recurring_id`, `date`)（1 つの回は 1 行。ADR 0003）
 - CHECK: `skipped = 1` は `source = 'recurring'` の行だけ。`recurring_id` があるのは `source = 'recurring'` の行だけ `[assumed]`
+- `recurring_id` の外部キー（REFERENCES・ON DELETE SET NULL）は、親の表 `recurring_items` を足す変更（YOH-037）が付ける。それまでの `entries` は
+  `recurring_id` が NULL の行だけ（`app/lib/data/schema.dart`）。すでにある版 1 の DB への付け方は G-073
 - **状態の列は持たない。** 状態は読むたびに日付と今日から求める（FR-005・FR-006・G-012。`async.md`）
 - **カテゴリ・費目・予算・評価の列は持たない**（FR-008）
 - 単発の予定は `source = 'one_off'` のエントリ（FR-018）で、手入力で明日以後の日付で作ったもの（`api.md` の
@@ -301,9 +306,10 @@ M1 で端末に置くデータの種類ごとに、作る時（どの操作・�
 - 移す前に DB ファイルの写し（`yohaku.sqlite.v<前の版>.bak`）をアプリの保存領域に作り、移せたら次の版の移行まで残し、
   次の版へ移せたあとに消す `[assumed]`（「データのライフサイクル」）
 - 版を下げる（新しい版の DB を古いアプリで開く）ときは開かずに知らせる。データは消さない `[assumed]`
-- 版ごとの表の形を `app/drift_schemas/` に書き出し、drift の `SchemaVerifier` で、各版から最新の版へ移したときに
-  形が合いデータが残ることを確かめるテストを書く。テストは `flutter test` で端末なしに、`scripts/check.sh` から
-  ネットワークなしで動かす（RK-006・RK-007）
+- 版ごとの表の形（DDL）の写しを `app/drift_schemas/` に置き、各版の DDL で作った DB に行を入れて最新の版へ移し、`sqlite_master` の
+  形が最新の DDL と合いデータが残ることを確かめるテストを書く。drift の `SchemaVerifier` は使わない（コード生成なし。ADR 0017）。
+  テストは `flutter test` で端末なしに、`scripts/check.sh` からネットワークなしで動かす（RK-006・RK-007）。M1 の表がそろうまでは版 1 のまま表を足し
+  `[assumed]`、そろったら版 1 の DDL の写しを置く（`gaps.md` の G-071）
 - 機種変更時の移行は M1 の外（M1 は CSV の書き出しだけ）。M2 の移行は、次の「バックアップのファイル」。古い版のファイルは、版ごとの表の形（`app/drift_schemas/`）で一時の SQLite に入れ、上の `onUpgrade` の手順で今の版に移してから読み込む
 
 ## バックアップのファイル（FR-044・REQ-150）
