@@ -1,5 +1,5 @@
 # YOH-084 段 1 日の詳細の一覧と編集・削除・追加を作る
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
@@ -21,7 +21,7 @@ M: M1
 
 ## 受け持つ TC
 
-TC-027・TC-095・TC-097（`.ai/tests/test-plan.md`）
+TC-027・TC-095・TC-097・TC-140（`.ai/tests/test-plan.md`。TC-140 は日の詳細の画面の部品）
 
 ## 範囲
 
@@ -32,7 +32,7 @@ TC-027・TC-095・TC-097（`.ai/tests/test-plan.md`）
 
 ## 受け入れ確認
 
-- TC-027・TC-095・TC-097 が `sh scripts/check.sh` から自動で動いて通る
+- TC-027・TC-095・TC-097・TC-140 が `sh scripts/check.sh` から自動で動いて通る
 - 編集の経路の守り（`security.md` の「経路ごとの断る条件と流量の上限」: 金額の上限・利用先 100 字・メモ 1,000 字）が TC-097 で確かめられている
 - 編集の保存が、入力の確かめを必ず通ることが、テストで確かめられている
 - `sh scripts/check.sh` が通る

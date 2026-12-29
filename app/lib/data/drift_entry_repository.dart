@@ -57,6 +57,29 @@ class DriftEntryRepository implements EntryRepository {
   }
 
   @override
+  Future<bool> update(int id, EntryChange change) async {
+    final n = await _db.customUpdate(
+      'UPDATE entries SET amount_yen = ?, kind = ?, date = ?, payee = ?, memo = ?, updated_at = ? WHERE id = ?',
+      variables: [
+        Variable<int>(change.amountYen),
+        Variable<String>(change.kind.dbValue),
+        Variable<String>(change.date.toString()),
+        Variable<String>(_nullIfEmpty(change.payee)),
+        Variable<String>(_nullIfEmpty(change.memo)),
+        Variable<String>(_now().toUtc().toIso8601String()),
+        Variable<int>(id),
+      ],
+      updateKind: UpdateKind.update,
+    );
+    return n > 0;
+  }
+
+  @override
+  Future<void> checkpointWal() async {
+    await _db.customSelect('PRAGMA wal_checkpoint(TRUNCATE)').get();
+  }
+
+  @override
   Future<void> delete(int id) async {
     await _db.customUpdate(
       'DELETE FROM entries WHERE id = ?',

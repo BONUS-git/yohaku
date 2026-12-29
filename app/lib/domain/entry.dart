@@ -49,6 +49,24 @@ class NewEntry {
   final String? memo;
 }
 
+/// 直したエントリの値（直せる 5 項目だけ。発生元・画像・定期の列は変えない）。
+/// [payee]・[memo] の空文字は保存で NULL になる。
+class EntryChange {
+  const EntryChange({
+    required this.amountYen,
+    required this.kind,
+    required this.date,
+    this.payee,
+    this.memo,
+  });
+
+  final int amountYen;
+  final EntryKind kind;
+  final LocalDate date;
+  final String? payee;
+  final String? memo;
+}
+
 /// 保存したエントリ（`db.md` の `entries` の 13 列）。状態の列は持たない。
 class Entry {
   const Entry({
