@@ -19,7 +19,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 | iOS | macOS・Xcode・CocoaPods `[assumed]` | iOS のビルドと実機での確かめ |
 | Android | Android SDK（コマンドラインの道具と platform）・JDK 17・Gradle（プロジェクトの Gradle wrapper） `[assumed]` | Android のビルドと実機での確かめ |
 | OS に触れる薄い部分 | Swift（EventKit）・Kotlin（CalendarContract）。platform channel で呼ぶ（ADR 0004） | 予定の取得 `EventSource` |
-| 保存 | SQLite・drift（コードの生成は `build_runner`） | 保存と移す処理（`db.md`） |
+| 保存 | SQLite・drift（コードの生成はなし。ADR 0017）。ホストのテストは OS の SQLite、端末は同梱の SQLite（ADR 0018） | 保存と移す処理（`db.md`） |
 | OCR の計測の道具 | Python 3.9 以上（集計・点検は標準ライブラリだけ。画像を描き直すときだけ Pillow と Noto Sans JP）`[assumed]`（ADR 0009） | OCR の精度の計測の層 A（TC-002・TC-003・TC-090・TC-092）と画像の描き直し |
 
 - 対応する OS の最低の版は iOS 17・Android 8.0（API 26） `[assumed]`。理由: iOS は `security.md` の「権限」のとおり、
@@ -64,8 +64,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 | 確かめ方 | 対象 | 動かし方 | `tests/test-plan.md` の種類 |
 |---|---|---|---|
-| 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ・バックアップの形（見出し・区切り・ZIP・断る条件。偽物の `BackupCipher` を使う。TC-117〜TC-121）・DB を開くときの設定と削除のあとの片付け（TC-094・TC-095。テストの一時領域のファイルの SQLite を使う）） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない | 自動 |
-| 結合 | 部品をつないだ操作（保存と移す処理・テンプレートを変える前の保存・取り込みの操作）。DB は開発機の SQLite のメモリ上の DB、`EventSource` と `TextRecognizer` はテスト用の偽物に替える | `app/test/` の `flutter test` `[assumed]` | 自動 |
+| 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ・バックアップの形（見出し・区切り・ZIP・断る条件。偽物の `BackupCipher` を使う。TC-117〜TC-121）・DB を開くときの設定と削除のあとの片付け（TC-094・TC-095。テストの一時領域のファイルの SQLite を使う）） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない。SQLite は OS のライブラリ（libsqlite3）を使い、ビルドのときに取りに行かない（ADR 0018） | 自動 |
+| 結合 | 部品をつないだ操作（保存と移す処理・テンプレートを変える前の保存・取り込みの操作）。DB は開発機の OS の SQLite のメモリ上の DB（ADR 0018）、`EventSource` と `TextRecognizer` はテスト用の偽物に替える | `app/test/` の `flutter test` `[assumed]` | 自動 |
 | 端末 | OS に触れる部分（カメラ・写真の選択・カレンダー・ONNX Runtime Mobile）と、時間（NFR-009・NFR-010）と、最初の流れ | 両 OS の実機を機内モードにして、`app/integration_test/` を `flutter test integration_test` で実機に向けて動かすか、人が手で操作する | 手 |
 | 仮想端末 | Android の仮想端末（機内モード）で、OS の権限の画面と共有の画面を押す流れ（TC-053・TC-055・TC-079・TC-085。ADR 0015） | `e2e/` の Maestro の流れ。準備は `scripts/e2e-build.sh`（YOH-175）。`check.sh` は動かさず、形だけを点検する（TC-125） | 仮想端末 |
 
@@ -226,6 +226,7 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 | JDK 17 | 17 | ジョブ | `java -version` | YOH-080 |
 | Python 3 | 3.9 以上 | ジョブ | `python3 --version` | YOH-018 |
 | Python 3 | 3.9 以上 | CI | `python3 --version` | YOH-018 |
+| SQLite のライブラリ（libsqlite3-dev。`libsqlite3.so` を置く開発用の部品） | 版を問わない | CI | `python3 -c "import ctypes; ctypes.CDLL('libsqlite3.so')"` が成功する（`sqlite3` が `dlopen` するのはこの版なしの名前） | YOH-081 |
 
 マスターの手元で用意するもの（実機をつなぐ macOS の開発機の側。§1・§2） `[assumed]`:
 

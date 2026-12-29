@@ -1,5 +1,5 @@
 # YOH-081 段 1 エントリの保存を作る
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
@@ -18,7 +18,7 @@ M: M1
 
 ## 受け持つ TC
 
-TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018・TC-021・TC-022・TC-094・TC-133（`.ai/tests/test-plan.md`）
+TC-007・TC-008・TC-009・TC-010・TC-012・TC-013・TC-016・TC-017・TC-018・TC-021・TC-022・TC-094・TC-133・TC-134・TC-135（`.ai/tests/test-plan.md`）
 
 ## 範囲
 
