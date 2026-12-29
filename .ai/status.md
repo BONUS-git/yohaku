@@ -5,11 +5,11 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 1 件
-- チケット 101/128
-- TC 0/75
+- チケット 102/128
+- TC 12/75
 - 仮想端末 0/4
 - FR の TC 38/38
-- gaps のチケットなし 1
+- gaps のチケットなし 4
 - gaps の外待ち 2
 - CI はコンソールで
 - 今決める 0
@@ -99,6 +99,7 @@
 - YOH-076 M1 の実装で失敗した変更の振り返りを retros.md に書く
 - YOH-077 G-039 OCR の層 A の入力と、その点検を作る
 - YOH-080 G-025 段 1 の骨組みと準備・点検を作る
+- YOH-081 段 1 エントリの保存を作る
 - YOH-087 YOH-075 の前提: YOH-075 と YOH-033 の依存の輪を解く
 - YOH-089 G-041 段 1 の子への分けと TC の付け直しの帳簿をそろえる
 - YOH-090 M1 のセキュリティの見直し
@@ -146,7 +147,6 @@
 - YOH-073 G-039 OCR の読み取りの確かめと画像と実機の計測を作る（open）
 - YOH-074 G-040 撮影から確認カードまでの時間の計測用のビルドと手順を作る（open）
 - YOH-079 G-039 OCR の精度の計測の integration_test と手順を作る（open）
-- YOH-081 段 1 エントリの保存を作る（open）
 - YOH-082 段 1 月表示と月のサマリーを作る（open）
 - YOH-083 段 1 手入力の画面を作る（open）
 - YOH-084 段 1 日の詳細の一覧と編集・削除・追加を作る（open）
@@ -180,7 +180,10 @@
 - G-061（M2）TC-109・TC-111・TC-112・TC-115 は `tests/test-plan.md` に行があり、受け持つチケットは YOH-155 の子の YOH-160（TC-109）・YOH-161（TC-111・TC-115）・YOH-162（TC-112）（YOH-155 で済んだ）。手の TC-110 は YOH-154、TC-113・TC-114 は YOH-128 が作った。残り: TC-111・TC-112・TC-115 のテストはアプリのコード（`app/` の Flutter のプロジェクト。段 1〜段 4 の実装のチケット）を待ち、TC-109 の点検は `deploy/readiness.md` の行がそろう M1 の達成を待つ。要件の漏れ: REQ-023。`allocation.md` の REQ-023 の受け入れ条件「`アカウント` でない項目がすべて済み」には、`公開` の行（TC-110 の結果。YOH-154 は TC-109 が通ることを前に要るので輪になる）と、マスターの作業の `署名`・`審査` の行も入り、仕様の「署名・提出・審査の申請だけが残る状態」と合わない。秘書が REQ-023 の受け入れ条件を、点検の対象にする種類（`アカウント`・`公開`・`署名`・`審査` を除く）にそろえる（これは秘書の作業として残る）。YOH-160 はその見直しが済んでから着手する
 - G-063（M2）端末の文字の大きさの扱い: アプリは OS の倍率に従い、月表示のマスの中の字（日付の数字と 10px の金額）だけ倍率の上限を 1.0 にする `[assumed]`（`design/notes.md` の「文字」）。残り: widget テスト（TC-116）は、`app/` の月表示（YOH-082）を待つ（`check.sh` の `flutter test --no-pub` の行は YOH-080 で済み）。受け持つチケットは YOH-156
 - G-064（M1）残りはない（2026-12-27）。YOH-080・YOH-081・YOH-124 を `状態: open` に戻し、取り下げの節を消した。段 1 の子と、土台の前に出ていた残りのチケットには `依存:` の行を足し、YOH-164（done）→ YOH-123 → YOH-080 → YOH-081 → YOH-082 の順を待つ。作り直しは各チケットが受け持つ
-- G-065（M1）[外待ち] 待つ相手: YOH-082。YOH-083（手入力の画面）の受け入れ確認が満たせない。TC-011・TC-019・TC-020 を動かす `app/` の Flutter のプロジェクトと `check.sh` の `flutter test --no-pub` の行は YOH-080 で済んだ。保存の前の入力の確かめと `EntryRepository`（YOH-081）は develop にない。前に要る YOH-082 は open。原因と照らし方は G-064。残り: G-064 の作り直しのうち YOH-081 → YOH-082 が済んでから、YOH-083 で画面と TC-011・TC-019・TC-020 のテスト（`entry.html` を基準にする。金額のない保存を断る: ADR 0001）を作る。作るのは YOH-083（open のまま）
+- G-065（M1）[外待ち] 待つ相手: YOH-082。YOH-083（手入力の画面）の受け入れ確認が満たせない。TC-011・TC-019・TC-020 を動かす `app/` の Flutter のプロジェクトと `check.sh` の `flutter test --no-pub` の行は YOH-080 で済んだ。保存の前の入力の確かめと `EntryRepository`・「手入力で保存する」操作（`SaveManualEntry`）は YOH-081 で済んだ。前に要る YOH-082 は open。原因と照らし方は G-064。残り: G-064 の作り直しのうち YOH-082 が済んでから、YOH-083 で画面と TC-011・TC-019・TC-020 のテスト（`entry.html` を基準にする。金額のない保存を断る: ADR 0001）を作る。作るのは YOH-083（open のまま）
 - G-066（M1）YOH-105 が `app/ios/Runner/Info.plist` を Flutter のプロジェクトより前に手で置いた（`ITSAppUsesNonExemptEncryption` = false）。YOH-104 も `app/ios/Runner/PrivacyInfo.xcprivacy` を先に置いた。`app/` を作る YOH-080 の変更が、`Info.plist` と `PrivacyInfo.xcprivacy` を上書きせず残し、`PrivacyInfo.xcprivacy` を `project.pbxproj` の Runner の資源に入れた（TC-104・TC-102 が `check.sh` で通る。`project.pbxproj` ができる変更に組み込みがないと `check.sh` が落ちるため、YOH-165 の範囲を同じ変更で入れた）。TC-043 の使う理由の文（`NSCameraUsageDescription`・`NSCalendarsFullAccessUsageDescription`）も同じ変更で足した。受け持つチケットは YOH-165
 - G-068（M2）アイコンの方向と絵: 方向は `[assumed]`（`design/notes.md` の白 #ffffff の地に #7f031a の簡素な形で、文字を入れない）。今の骨組み（`app/`）には既定のアイコンの絵がなく（Android は `android:icon` なし、iOS の `AppIcon` は絵なし）、ファイル名に `@2x` を使うと公開の点検が当たる（`retros.md` の YOH-080）。残り: 絵を M2 の公開の準備で作り（名前は `icon-NNN.png` の形）、マスターが確かめる（`deploy/readiness.md` の §1 のアイコンの行）
 - G-070（M1）YOH-172 の目的の要約（21 行目）は、TC-127 が受け持つようになった REQ-155 の Android の実機の確かめ（起動で権限を求めないこと・カレンダーを断ったあとの扱い）を含まない。YOH-172 は前に要る YOH-036 が済むまで触れないので、YOH-036 が done になってから要約を TC-127 の行にそろえる
+- G-071（M1）保存の形式を移す処理のテストの土台がない。`entries` だけの今は移す版がなく（版 1 のまま表を足す `[assumed]`。ADR 0017）、drift の `SchemaVerifier` も使わない。残り: M1 の表（`recurring_items`・`event_links`・`settings`）がそろったら、版 1 の DDL の写しを `app/drift_schemas/` に置き、各版の DDL から最新へ移して `sqlite_master` とデータを比べるテストの土台を作る（`db.md` の「保存の形式の版と移す処理」）
+- G-072（M1）`sqlite3` の部品（`pubspec.yaml` に足した版 3.9.4）の中に、iOS のプライバシーマニフェスト（`PrivacyInfo.xcprivacy`）がない。同梱の SQLite のライブラリがアプリに入るときの申告の要否は、`app/ios/Runner/PrivacyInfo.xcprivacy` の TC-102 の点検と照らして見直す。残り: iOS のビルドを動かす段（YOH-086 の実機の確かめの前）で、アーカイブの審査の警告の有無を見て、要るなら `PrivacyInfo.xcprivacy` の申告と TC-102 を直す
+- G-073（M1）`entries.recurring_id` の外部キー（REFERENCES recurring_items(id) ON DELETE SET NULL）が、実装（`app/lib/data/schema.dart`）にまだない。親の表 `recurring_items` が YOH-037 まで無いため。残り: YOH-037 が `recurring_items` を足すとき、`recurring_id` の外部キーも付ける。公開の前は保存の形式の版が 1 のままなので（ADR 0017）、ALTER は使えない。すでにある版 1 の DB は、`entries` を作り直して（新しい表を作り・行を写し・古い表を捨てて名前を変える）外部キーを付ける。公開の前の DB は捨ててよいので、作り直しの手順は版 1 の `onCreate` の DDL を直すだけでもよい `[assumed]`。外部キーが付いたら TC-015 の流れで `ON DELETE SET NULL` を確かめる
