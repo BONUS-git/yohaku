@@ -39,6 +39,10 @@ class AppDatabase extends GeneratedDatabase {
             await customStatement(sql);
           }
         },
+        // 表を足す前の版 1 の DB（`settings` がない）にも表を作る（`db.md`・TC-141）。データは消さない。
+        beforeOpen: (details) async {
+          await customStatement(settingsCreateStatement);
+        },
         onUpgrade: (m, from, to) async {
           if (from > to) {
             // 新しい版の DB を古いアプリで開かない。データは消さない（`db.md`）。

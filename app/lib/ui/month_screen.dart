@@ -20,8 +20,9 @@ const double _wideBreakpoint = 900;
 const List<String> _weekdayLabels = ['月', '火', '水', '木', '金', '土', '日']; // DateTime.monday = 1 から
 
 /// 月表示と月のサマリー（モック `index.html`・`design/notes.md`）。
-/// 週の始まりは既定の日曜（設定は YOH-085 が渡す）。日のマスを押すと日の詳細を開く。
-/// 凡例の下に、今日の分の一覧と「手で入れる」を置く。下の帯・撮って記録は別チケット。
+/// 週の始まりは設定（`ShowMonth` が読んで `MonthView.weekStart` で返す）。日のマスを押すと日の詳細を開く。
+/// 凡例の下に、今日の分の一覧と「手で入れる」を置く。下の帯は `app_shell.dart`。撮って記録は別チケット。
+/// [active] が false から true になったら出し直す（設定を変えて戻ったとき）。
 class MonthScreen extends StatefulWidget {
   const MonthScreen({
     super.key,
@@ -30,7 +31,7 @@ class MonthScreen extends StatefulWidget {
     required this.saveManualEntry,
     required this.editEntry,
     required this.deleteEntry,
-    this.weekStart = DateTime.sunday,
+    this.active = true,
   });
 
   final ShowMonth showMonth;
@@ -38,7 +39,7 @@ class MonthScreen extends StatefulWidget {
   final SaveManualEntry saveManualEntry;
   final EditEntry editEntry;
   final DeleteEntry deleteEntry;
-  final int weekStart;
+  final bool active;
 
   @override
   State<MonthScreen> createState() => _MonthScreenState();
@@ -68,6 +69,12 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  @override
+  void didUpdateWidget(MonthScreen old) {
+    super.didUpdateWidget(old);
+    if (!old.active && widget.active) _load();
+  }
+
   /// 前面に戻ったら今日を取り直して出し直す（`async.md` の「状態の切り替え」）。
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -77,7 +84,7 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
   Future<void> _load() async {
     final seq = ++_seq;
     try {
-      final v = await widget.showMonth(_year, _month, weekStart: widget.weekStart);
+      final v = await widget.showMonth(_year, _month);
       final t = await widget.showDay(v.today);
       if (!mounted || seq != _seq) return;
       setState(() {
@@ -149,7 +156,7 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: wide ? 1040 : 480),
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(wide ? 32 : 16, 0, wide ? 32 : 16, wide ? 64 : 96),
+                    padding: EdgeInsets.fromLTRB(wide ? 32 : 16, 0, wide ? 32 : 16, wide ? 32 : 24), // 下の帯は app_shell.dart が下に置く
                     child: _body(wide),
                   ),
                 ),
@@ -179,7 +186,7 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
     final main = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _Calendar(
         view: view,
-        weekStart: widget.weekStart,
+        weekStart: view.weekStart.weekday,
         wide: wide,
         onOpenDay: _openDay,
         onSwipe: (v) {

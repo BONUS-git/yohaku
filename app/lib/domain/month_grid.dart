@@ -1,7 +1,7 @@
 import 'local_date.dart';
 
 /// 月表示のマス（5 か 6 週 × 7 日）。[weekStart] は `DateTime.sunday`（既定）か `DateTime.monday`
-/// （設定の週の始まりは YOH-085 が渡す）。月の前後の日も含む。
+/// （設定 `week_start` を `ShowMonth` が読んで渡す）。月の前後の日も含む。
 List<List<LocalDate>> monthGrid(int year, int month, {int weekStart = DateTime.sunday}) {
   final first = LocalDate(year, month, 1);
   final lead = (first.weekday - weekStart + 7) % 7;
