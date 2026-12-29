@@ -59,14 +59,15 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 
 ## §2 検証環境
 
-`tests/test-plan.md` の「自動」と「手」を、次の 3 つの確かめ方に当てる。「自動」は単体と結合で、`sh scripts/check.sh` から
-ネットワークなしで動かす。「手」は端末での確かめで、確かめた日・OS・結果を `report.md` の「動作確認」に書く。
+`tests/test-plan.md` の「自動」と「手」と「仮想端末」を、次の 4 つの確かめ方に当てる。「自動」は単体と結合で、`sh scripts/check.sh` から
+ネットワークなしで動かす。「手」は端末での確かめで、確かめた日・OS・結果を `report.md` の「動作確認」に書く。「仮想端末」は同じ記録を書く。
 
 | 確かめ方 | 対象 | 動かし方 | `tests/test-plan.md` の種類 |
 |---|---|---|---|
 | 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ・バックアップの形（見出し・区切り・ZIP・断る条件。偽物の `BackupCipher` を使う。TC-117〜TC-121）・DB を開くときの設定と削除のあとの片付け（TC-094・TC-095。テストの一時領域のファイルの SQLite を使う）） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない | 自動 |
 | 結合 | 部品をつないだ操作（保存と移す処理・テンプレートを変える前の保存・取り込みの操作）。DB は開発機の SQLite のメモリ上の DB、`EventSource` と `TextRecognizer` はテスト用の偽物に替える | `app/test/` の `flutter test` `[assumed]` | 自動 |
 | 端末 | OS に触れる部分（カメラ・写真の選択・カレンダー・ONNX Runtime Mobile）と、時間（NFR-009・NFR-010）と、最初の流れ | 両 OS の実機を機内モードにして、`app/integration_test/` を `flutter test integration_test` で実機に向けて動かすか、人が手で操作する | 手 |
+| 仮想端末 | Android の仮想端末（機内モード）で、OS の権限の画面と共有の画面を押す流れ（TC-053・TC-055・TC-079・TC-085。ADR 0015） | `e2e/` の Maestro の流れ。準備は `scripts/e2e-build.sh`（YOH-175）。`check.sh` は動かさず、形だけを点検する（TC-125） | 仮想端末 |
 
 ### 準備と動かし方 `[assumed]`
 
@@ -107,7 +108,8 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 - `app/` があるのに Flutter SDK がないときは、`check.sh` を黙って飛ばさず失敗させる（確かめていないのに通ったと読ませないため）
 - 秘書の CI は push のたびに `check.sh` を動かす。CI に Flutter SDK を用意するのは秘書の CI の側（`gaps.md` の G-025）
 - 端末での確かめは開発機に両 OS の実機をつなぎ、マスターが行う（`architecture.md` の「費用とアカウント」）。
-  エミュレータとシミュレータは操作の下見に使ってよいが、時間と OCR の計測の記録には使わない（実機と結果が違いうるため。ADR 0005）
+  Android の仮想端末は、画面の操作だけで確かめられる TC（`種類` が `仮想端末`）に使う（ADR 0015）。カメラの撮影・時間と OCR の計測・暗号化・OS のバックアップ・ストアの審査・表計算ソフトでの見え方の記録には、
+  エミュレータとシミュレータを使わない（実機と結果が違いうるため。ADR 0005）。iOS のシミュレータは操作の下見だけに使う
 
 ### OCR の精度の計測の置き場所と回し方（ADR 0005）
 
@@ -217,6 +219,7 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 - iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152・YOH-159（バックアップを両 OS の間で読み込む。Android の実機も要る）
 - Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152・YOH-159（同上。iOS の実機も要る）
+- Android の仮想端末（Android Studio の AVD。API 34 以上の Google APIs `[assumed]`）と Maestro（CLI）: 確かめ方は `adb devices` に仮想端末が出ることと `maestro --version`。待つもの: YOH-172・YOH-173・YOH-174（ADR 0015）
 - Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
 - Android のリリース版の署名の鍵（自分で作る。置き場所は §5。公開の準備の確かめで、`deploy/readiness.md` の §1 の「署名」の行） `[assumed]`: 確かめ方は鍵が開発機のレポジトリの外にあること。待つもの: 段 5 の通しの確認
 - OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で 62 個のファイルが `app/test_resources/ocr/` に写され、`sh scripts/check.sh` の TC-003 の画像の点検が通る。`place.py` は渡す前の手元の点検に使う）。待つもの: YOH-114・YOH-124

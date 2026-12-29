@@ -1,0 +1,77 @@
+appId: com.example.yohaku
+name: TC-055 カレンダーの権限を断った・取り消したときも使える（Android の仮想端末）
+tags:
+  - emulator
+onFlowStart:
+  - setAirplaneMode: enabled
+onFlowComplete:
+  - setAirplaneMode: disabled
+---
+# [assumed] appId は仮の値。権限の画面は resource-id で押す。
+# 状態: 流れごとにアプリを入れ直した直後（scripts/e2e-build.sh）から始まる。状態を消す命令は使わない。
+- runScript: scripts/dates.js
+# Maestro の既定は全部の権限を許可なので、断った状態で起動する
+- launchApp:
+    permissions:
+      all: deny
+- tapOn:
+    id: "tab-settings"
+- tapOn:
+    id: "settings-calendars"
+- tapOn:
+    id: "calendar-reason-continue"
+# 1. 最初に断る（TC-054 と同じ確かめ）
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_deny_button"
+- assertVisible: "許可されていません"
+- assertVisible:
+    id: "open-os-settings"
+- tapOn:
+    id: "tab-month"
+- tapOn:
+    id: ${output.dayId}
+- assertNotVisible: "テスト用 歓送会"
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "amount-input"
+- inputText: "800"
+- tapOn:
+    id: "save-entry"
+- assertVisible: ".*800.*"
+# 2. もう一度許可してカレンダーを選ぶ
+- tapOn:
+    id: "tab-settings"
+- tapOn:
+    id: "settings-calendars"
+- tapOn:
+    id: "calendar-reason-continue"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+- tapOn: "テスト用 カレンダー"
+# 3. OS 側で取り消して起動し直す（許可→取り消しの遷移。選んだ設定は残っている）
+- launchApp:
+    stopApp: true
+    permissions:
+      android.permission.READ_CALENDAR: deny
+- tapOn:
+    id: "tab-settings"
+- assertVisible: "許可されていません"
+- assertVisible:
+    id: "open-os-settings"
+# 4. 月表示が予定なしで出て、手入力で保存できる
+- tapOn:
+    id: "tab-month"
+- tapOn:
+    id: ${output.dayId}
+- assertNotVisible: "テスト用 歓送会"
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "amount-input"
+- inputText: "1200"
+- tapOn:
+    id: "save-entry"
+- assertVisible: ".*1,200.*"
+# 5. 取り込みの保存は TC-055 の流れに入れない: 取り込みは写真の選択の画面（端末ごとに違う）を通り、
+#    撮影・取り込みの手の確かめ TC-127 で確かめる。ここは手入力の保存まで。

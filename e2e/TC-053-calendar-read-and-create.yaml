@@ -1,0 +1,78 @@
+appId: com.example.yohaku
+name: TC-053 カレンダーを読む・予定を作る（Android の仮想端末）
+tags:
+  - emulator
+onFlowStart:
+  - setAirplaneMode: enabled
+onFlowComplete:
+  - setAirplaneMode: disabled
+---
+# [assumed] appId は仮の値。app/ ができたら applicationId に合わせる（TC-125 が確かめる）。
+# 仮想端末には scripts/e2e-build.sh（YOH-175）が、偽のカレンダー「テスト用 カレンダー」と
+# 今日の予定「テスト用 歓送会」を置いている。
+# 状態: 流れどうしは状態をつなげない。scripts/e2e-build.sh が流れごとにアプリを入れ直し
+# （状態を消す命令は使わない）、この流れは入れ直した直後の状態から始まる。
+- runScript: scripts/dates.js
+# Maestro の既定は全部の権限を許可して起動するので、権限を断った状態で起動する
+- launchApp:
+    permissions:
+      all: deny
+# 起動では権限を求めない
+- assertNotVisible:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+- tapOn:
+    id: "tab-settings"
+- tapOn:
+    id: "settings-calendars"
+# 理由が出てから OS の確認が出る
+- assertVisible:
+    id: "calendar-reason"
+- tapOn:
+    id: "calendar-reason-continue"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+- tapOn: "テスト用 カレンダー"
+- tapOn:
+    id: "tab-month"
+# 同じ日に手入力の支出を保存する（撮影は TC-127 の手の確かめ）
+- tapOn:
+    id: ${output.dayId}
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "amount-input"
+- inputText: "1500"
+- tapOn:
+    id: "save-entry"
+- pressKey: back
+# 支出と予定が同じ日のマスに月表示で出る
+- assertVisible:
+    id: ${output.dayId}
+- assertVisible: ".*1,500.*"
+- assertVisible: "テスト用 歓送会"
+# 日の一覧にも予定が出る
+- tapOn:
+    id: ${output.dayId}
+- assertVisible: "テスト用 歓送会"
+# 「予定を作る」で OS 標準の作成画面が開く（作成画面の id は仮置き [assumed]。最初に動かしたときに合わせる）
+- tapOn:
+    id: "day-create-event"
+- assertVisible:
+    id: "com.google.android.calendar:id/title"
+- assertNotVisible:
+    id: "day-create-event"
+- pressKey: back
+# 作成画面から戻ったあとの次の表示で、偽の予定がまだ出る
+- assertVisible:
+    id: "tab-month"
+- assertVisible: "テスト用 歓送会"
+# 作成画面で偽の題を入れて保存し、戻ったあとの日の一覧にその題が出る（文言・保存の位置は仮置き [assumed]）
+- tapOn:
+    id: ${output.dayId}
+- tapOn:
+    id: "day-create-event"
+- inputText: "テスト用 新しい予定"
+- tapOn: ".*(保存|Save).*"
+- assertVisible:
+    id: "day-list"
+- assertVisible: "テスト用 新しい予定"

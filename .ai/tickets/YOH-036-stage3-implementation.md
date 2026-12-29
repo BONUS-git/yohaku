@@ -11,7 +11,7 @@ M: M1
 
 ## 依存
 
-- 前に要るもの: YOH-034・YOH-030 が done か受け入れ確認を満たしている（YOH-034 は段 2、YOH-030 は段 3 の FR の TC `[assumed]`）
+- 前に要るもの: YOH-034・YOH-030・YOH-175 が done か受け入れ確認を満たしている（YOH-034 は段 2、YOH-030 は段 3 の FR の TC、YOH-175 は仮想端末の流れの準備の台本 `[assumed]`）
 - `roadmap.md` の M1 の「着手の前に済ませるチケット」の表の下の (e)（着手の前に範囲の画面と機能を数え、2 つ以上なら先に子に分ける）
 - 設計文書: `architecture.md`（差し替えられる予定の取得。NFR-012）・`security.md`（カレンダーの権限。NFR-005・NFR-006）・
   `api.md` の `EventSource`・ADR 0004
@@ -24,7 +24,7 @@ M: M1
 
 ## 受け持つ TC
 
-TC-025・TC-028・TC-046・TC-047・TC-048・TC-049・TC-050・TC-051・TC-052・TC-053・TC-054・TC-055（`.ai/tests/test-plan.md`）
+TC-025・TC-028・TC-046・TC-047・TC-048・TC-049・TC-050・TC-051（`.ai/tests/test-plan.md`）。TC-052〜TC-055（手と仮想端末）は YOH-172（担当: マスター）が受け持つ
 
 ## 範囲
 
@@ -32,11 +32,12 @@ TC-025・TC-028・TC-046・TC-047・TC-048・TC-049・TC-050・TC-051・TC-052�
   選択・月表示と日の一覧への予定の表示・OS 標準の予定の作成画面を開く入口
 - カレンダーに書き込まない（FR-024）。`EventSource` のメソッドと両 OS のソースに書き込みの API がないことを確かめる点検を
   `scripts/check.sh` に足す（TC-050）
+- 仮想端末の流れ（`e2e/TC-053-*.yaml`・`e2e/TC-055-*.yaml`）が押す目印（`tests/test-plan.md` の「仮想端末の流れが押す目印」の共通と段 3）を画面に付ける。
+  Android の `applicationId` は流れの `appId`（`com.example.yohaku` `[assumed]`）と同じにする（TC-125 が確かめる）
 
 ## 受け入れ確認
 
 - 受け持つ TC の「自動」のすべてが `sh scripts/check.sh` から動いて通る
 - カレンダーの経路の守り（`security.md` の「権限」: 断られたとき・取り消されたときに手入力と月表示が使える）が TC で確かめられている
-- `report.md` の「動作確認」に、流れの 2 を iOS と Android の両方で通した記録と、段 2 で撮った支出と予定が同じ日に月表示に出た記録と、
-  カレンダーの権限を許可しないときに手入力と月表示が使えた記録がある
+- 流れの 2 の画面の部品に、`tests/test-plan.md` の「仮想端末の流れが押す目印」（共通と段 3）が付いている（`report.md` の動作確認は YOH-172 が受け持つ）
 - `sh scripts/check.sh` が通る
