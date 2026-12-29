@@ -3,8 +3,10 @@ import 'package:flutter/widgets.dart';
 import '../domain/entry.dart' show EntryState;
 import '../domain/local_date.dart';
 import '../domain/month_totals.dart';
+import '../usecase/save_manual_entry.dart';
 import '../usecase/show_month.dart';
 import 'dashed_border.dart';
+import 'entry_screen.dart';
 import 'palette.dart';
 import 'yen_format.dart';
 
@@ -14,9 +16,15 @@ const List<String> _weekdayLabels = ['月', '火', '水', '木', '金', '土', '
 /// 月表示と月のサマリー（モック `index.html`・`design/notes.md`）。
 /// 週の始まりは既定の日曜（設定は YOH-085 が渡す）。下の帯・撮って記録・手で入れる・日のタップは別チケット。
 class MonthScreen extends StatefulWidget {
-  const MonthScreen({super.key, required this.showMonth, this.weekStart = DateTime.sunday});
+  const MonthScreen({
+    super.key,
+    required this.showMonth,
+    required this.saveManualEntry,
+    this.weekStart = DateTime.sunday,
+  });
 
   final ShowMonth showMonth;
+  final SaveManualEntry saveManualEntry;
   final int weekStart;
 
   @override
@@ -65,6 +73,12 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
       if (!mounted || seq != _seq) return;
       setState(() => _failed = true); // ログに出さない（security.md）
     }
+  }
+
+  /// 手入力の画面を今日から開く。保存して戻ったら出し直す。
+  Future<void> _openEntry() async {
+    final saved = await openManualEntry(context, widget.saveManualEntry);
+    if (saved && mounted) _load();
   }
 
   void _move(int delta) {
@@ -138,6 +152,7 @@ class _MonthScreenState extends State<MonthScreen> with WidgetsBindingObserver {
         },
       ),
       const _Legend(),
+      _EntryButton(onTap: _openEntry), // 仮の位置 [assumed]（モックの位置へは YOH-084・G-074）
       if (view.totals.days.isEmpty) const _EmptyHint(),
     ]);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -458,6 +473,45 @@ class _Legend extends StatelessWidget {
             TextSpan(text: ' 収入'),
           ]), style: style),
         ]),
+      ),
+    );
+  }
+}
+
+/// 入口「手で入れる」（`.btn.small` の見た目。押せる領域は 44px 以上）。
+class _EntryButton extends StatelessWidget {
+  const _EntryButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Semantics(
+          identifier: 'month-manual-entry',
+          label: '手で入れる',
+          button: true,
+          container: true,
+          excludeSemantics: true,
+          onTap: onTap,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                border: Border.all(color: Palette.ink),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: const Text('手で入れる', style: TextStyle(fontSize: 14)),
+            ),
+          ),
+        ),
       ),
     );
   }

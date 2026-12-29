@@ -12,6 +12,7 @@ class Palette {
   static const Color muted = Color(0xFF5E5A53); // 補助の文字
   static const Color rule = Color(0xFFD8D3C8); // 罫線（文字には使わない）
   static const Color income = Color(0xFF2F6B4F); // 収入（「+」も付ける）
+  static const Color soft = Color(0xFFF5F5F5); // 入力欄の地
 
   static const String serif = 'Hiragino Mincho ProN';
   static const String sans = 'Hiragino Sans';

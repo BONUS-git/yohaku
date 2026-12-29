@@ -32,6 +32,9 @@ class SaveManualEntry {
   final EntryRepository _repo;
   final Clock _clock;
 
+  /// 今日（画面の日付の既定に使う）。
+  LocalDate today() => _clock.today();
+
   Future<ManualEntryResult> call({
     required String amount,
     required LocalDate date,
