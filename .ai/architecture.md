@@ -94,7 +94,7 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 | サーバー・定時の処理 | 持たない | NFR-016・ADR 0003・ADR 0004 |
 | 端末内の保護 | OS のファイルの暗号化に任せる。データを OS のバックアップと端末間の移行から外す | ADR 0007・ADR 0008（`security.md` の「個人情報の扱い」） |
 | ホスティング | 持たない。配布はアプリのストア（App Store と Google Play）の種類を使う計画 | NFR-016。登録の費用とアカウントは `gaps.md` の G-018 |
-| テスト | 純粋な Dart の部品は `flutter test` を `scripts/check.sh` からネットワークなしで動かす。OS に触れる部品は両 OS の実機で手で確かめる。OCR の精度は作った画像を両 OS の実機でネットワークなしに通して計測する | RK-007・ADR 0005。準備と動かし方は `environment.md` の §2、計測のやり方は `tests/test-plan.md` の「OCR の精度の計測」 |
+| テスト | 純粋な Dart の部品は `flutter test` を `scripts/check.sh` からネットワークなしで動かす。OS に触れる部品の確かめは、Android の画面操作だけの TC は仮想端末の Maestro（`e2e/`）、カメラ・計測・表計算ソフトなどは Android の実機、iOS は実機で手で行う（ADR 0015）。OCR の精度は作った画像を両 OS の実機でネットワークなしに通して計測する | RK-007・ADR 0005。準備と動かし方は `environment.md` の §2、計測のやり方は `tests/test-plan.md` の「OCR の精度の計測」 |
 
 部品の版は `environment.md` の §1 の方針で固定する（Flutter SDK は `.flutter-version`、部品は `pubspec.lock`・`Podfile.lock`・Gradle wrapper の版をコミットする） [assumed]。
 クラウドの資源を持たないので、M1 では IaC の対象がない（`environment.md` の §3）。
@@ -132,9 +132,9 @@ M1 の FR（FR-001〜FR-038）は、すべて上の表のどれかの部品が�
 ## 費用とアカウント（計画）
 
 - M1 は費用がかからない: 使う部品はどれも OSS か OS 標準の部品で、サーバーを持たない（NFR-016）
-- 実機で確かめる分（費用なし）: iOS は Mac の Xcode と Apple ID（費用のかからない個人のアカウント）の開発用の署名で
+- 確かめる分（費用なし。Android の画面操作だけの TC は仮想端末の Maestro、カメラ・計測・表計算ソフトなどは実機、iOS は実機。ADR 0015）: iOS は Mac の Xcode と Apple ID（費用のかからない個人のアカウント）の開発用の署名で
   自分の端末に入れる。Android は開発者モードと USB デバッグで入れ、リリース版の署名の鍵は自分で作る。
-  「最初の流れが両 OS の実機で通る」（`mvp.md` の「M1 の完了の目安」）はこの範囲で確かめる。Apple ID の用意と実機での確かめはマスターが行う
+  「最初の流れが両 OS で通る」（`mvp.md` の「M1 の完了の目安」）はこの範囲で確かめる。Apple ID の用意と実機・仮想端末での確かめはマスターが行う
 - 公開できる形に署名する分（費用がかかる）: iOS の App Store・TestFlight 向けの署名と、Google Play への提出は、
   それぞれのストアの開発者の登録が要る。名義と公開の時期が決まるまで登録しない（OQ-011・PRE-093）。名義と時期はマスターが決める（G-018）。「両 OS で公開できる状態」は、登録のあとに残る手順が
   配布用の署名・提出・審査の申請だけになっている状態と読み [assumed]、その手順を `deploy/readiness.md` に書く

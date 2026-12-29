@@ -1,0 +1,108 @@
+appId: com.example.yohaku
+name: TC-079 定期項目と予定の流れ 3・5（Android の仮想端末。機内モード）
+tags:
+  - emulator
+onFlowStart:
+  - setAirplaneMode: enabled
+onFlowComplete:
+  - setAirplaneMode: disabled
+---
+# [assumed] appId は仮の値。流れの 7（日付が過ぎると実績になる）は TC-123（手）。
+# 状態: 流れごとにアプリを入れ直した直後（scripts/e2e-build.sh）から始まる。状態を消す命令は使わない。
+- runScript: scripts/dates.js
+# 権限を断った状態で起動し、カレンダーを選ぶときに OS の確認を出す
+- launchApp:
+    permissions:
+      all: deny
+- tapOn:
+    id: "tab-recurring"
+# 家賃（毎月・支出）
+- tapOn:
+    id: "recurring-add"
+- tapOn:
+    id: "recurring-name-input"
+- inputText: "テスト用 家賃"
+- tapOn:
+    id: "recurring-amount-input"
+- inputText: "80000"
+- tapOn:
+    id: "recurring-day-input"
+- inputText: ${output.dayOfMonth}
+- tapOn:
+    id: "recurring-save"
+# 給与（毎月・収入）
+- tapOn:
+    id: "recurring-add"
+- tapOn:
+    id: "recurring-name-input"
+- inputText: "テスト用 給与"
+- tapOn:
+    id: "recurring-kind-income"
+- tapOn:
+    id: "recurring-amount-input"
+- inputText: "250000"
+- tapOn:
+    id: "recurring-day-input"
+- inputText: ${output.dayOfMonth}
+- tapOn:
+    id: "recurring-save"
+# 偽の予定に金額を付ける（FR-019。紐づけはアプリ内。OS の予定は書き換えない）。
+# 月表示を翌月へ進める前に、今月の今日のマスで行う（月表示はタブに戻ると今月にある前提 [assumed]）。
+# 偽の予定「テスト用 歓送会」は scripts/e2e-build.sh（YOH-175）が置く
+- tapOn:
+    id: "tab-settings"
+- tapOn:
+    id: "settings-calendars"
+- tapOn:
+    id: "calendar-reason-continue"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+- tapOn: "テスト用 カレンダー"
+- tapOn:
+    id: "tab-month"
+- tapOn:
+    id: ${output.dayId}
+- tapOn: "テスト用 歓送会"
+- tapOn:
+    id: "event-planned-amount-input"
+- inputText: "3000"
+- tapOn:
+    id: "event-planned-save"
+- assertVisible:
+    id: "day-list"
+- assertVisible: ".*3,000.*"
+# 月表示へ戻り、明日の回が出る月でサマリーを確かめる
+# （毎月の日は明日にしている。今日の回は実績になるため）
+# [assumed] 明日が翌月のときは month-next で 1 か月先へ進める（目印は仮）
+- tapOn:
+    id: "tab-month"
+- runFlow:
+    when:
+      true: ${output.tomorrowNextMonth == 'true'}
+    commands:
+      - tapOn:
+          id: "month-next"
+- assertVisible:
+    id: "month-summary-planned-expense"
+- assertVisible:
+    id: "month-summary-planned-income"
+# 明日の日をタップして、その日の回を見る
+- tapOn:
+    id: ${output.tomorrowDayId}
+- assertVisible:
+    id: "day-list"
+# 回は予定として出る（実績の目印とは別）。実績に変わるのは日付が過ぎたあと（TC-123）
+- assertVisible:
+    id: "occurrence-planned-mark"
+- assertNotVisible:
+    id: "entry-actual-mark"
+# 定期項目の回を「この回だけ修正」する
+- tapOn:
+    id: "occurrence-edit-this-only"
+- tapOn:
+    id: "amount-input"
+- eraseText
+- inputText: "81000"
+- tapOn:
+    id: "save-entry"
+- assertVisible: ".*81,000.*"

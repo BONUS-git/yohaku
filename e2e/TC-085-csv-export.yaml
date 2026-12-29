@@ -1,0 +1,62 @@
+appId: com.example.yohaku
+name: TC-085 流れの 3・6・8 と CSV の書き出し（Android の仮想端末。機内モード）
+tags:
+  - emulator
+onFlowStart:
+  - setAirplaneMode: enabled
+onFlowComplete:
+  - setAirplaneMode: disabled
+---
+# [assumed] appId は仮の値。カメラでの撮影と、保存した CSV を表計算ソフトで開いた見え方は TC-124（手）。
+# 状態: 流れごとにアプリを入れ直した直後（scripts/e2e-build.sh）から始まる。状態を消す命令は使わない。
+- runScript: scripts/dates.js
+- launchApp
+# 手入力の支出
+- tapOn:
+    id: ${output.dayId}
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "amount-input"
+- inputText: "1200"
+- tapOn:
+    id: "payee-input"
+- inputText: "テスト用 売店"
+- tapOn:
+    id: "save-entry"
+# 利用先に数式に見える文字を入れたエントリ
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "amount-input"
+- inputText: "300"
+- tapOn:
+    id: "payee-input"
+- inputText: "=テスト用"
+- tapOn:
+    id: "save-entry"
+# 定期項目
+- tapOn:
+    id: "tab-recurring"
+- tapOn:
+    id: "recurring-add"
+- tapOn:
+    id: "recurring-name-input"
+- inputText: "テスト用 家賃"
+- tapOn:
+    id: "recurring-amount-input"
+- inputText: "80000"
+- tapOn:
+    id: "recurring-save"
+# 設定から書き出すと OS の共有の画面が開く（共有の画面の id は仮置き [assumed]。最初に動かしたときに合わせる）
+- tapOn:
+    id: "tab-settings"
+- tapOn:
+    id: "settings-export-csv"
+- assertVisible:
+    id: "android:id/resolver_list"
+- assertNotVisible:
+    id: "settings-export-csv"
+- pressKey: back
+- assertVisible:
+    id: "tab-settings"

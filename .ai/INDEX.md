@@ -79,6 +79,8 @@
 - `.ai/adr/0012-view-os-and-store-stats.md` — OS とストアが集める統計を見る
 - `.ai/adr/0013-no-app-lock-or-switcher-cover.md` — アプリのロックと切り替え画面の覆いを入れない
 - `.ai/adr/0014-chunked-aes-gcm-zip-backup.md` — バックアップは区切りごとに AES-GCM で封じた ZIP にする
+- `.ai/adr/0015-android-device-tc-on-emulator-maestro.md` — Android の端末の TC は仮想端末の Maestro で動かす
+- `e2e/` — 仮想端末で動かす Maestro の流れ（TC-053・TC-055・TC-079・TC-085。`scripts/dates.js` が日のマスの目印を作る。点検は `scripts/checks/e2e_flows.py`・TC-125）
 - `.ai/tests/test-plan.md` — テスト項目書（段 1〜段 5 の FR と G-024 の守りの受け入れ確認・部品の TC・OCR の精度の計測）
 - `.ai/design/notes.md` — 画面のデザイン（案 A「灰の地」）の意図・情報の優先順位・守ること・デザインの決まり（マスターのモックへの指示）・配色と 4 色の役目・コントラスト・文字・余白・レスポンシブ・出典
 - `.ai/design/mock/index.html` — モック: 案 A「灰の地」の入口と 4 色の役目
@@ -239,6 +241,10 @@
 - `.ai/tickets/YOH-169-r075-yoh123-job-bash-scope.md` — R-075 ジョブの Bash の絞りで YOH-123 を満たせない（→ `.ai/reviews/0017-phase-evaluation-2026-12-29.md`）
 - `.ai/tickets/YOH-170-r076-manual-tc-emulator-and-master-device.md` — R-076 手の TC を仮想端末とマスターの実機の確認のチケットに分ける（→ `.ai/reviews/0017-phase-evaluation-2026-12-29.md`）
 - `.ai/tickets/YOH-171-readme-upkeep.md` — README を今に合わせる（M1）
+- `.ai/tickets/YOH-172-stage3-device-check-master.md` — 段 3 カレンダーを実機と仮想端末で確かめて記録する（担当: マスター。TC-052〜TC-055）
+- `.ai/tickets/YOH-173-stage4-device-check-master.md` — 段 4 定期項目と予定の流れを実機と仮想端末で確かめて記録する（担当: マスター。TC-078・TC-079・TC-123）
+- `.ai/tickets/YOH-174-stage5-device-check-master.md` — 段 5 流れの通しと CSV を実機と仮想端末で確かめて記録する（担当: マスター。TC-084・TC-085・TC-124）
+- `.ai/tickets/YOH-175-e2e-build-script.md` — 仮想端末の流れの準備の台本 `scripts/e2e-build.sh` を置く（TC-126）
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
