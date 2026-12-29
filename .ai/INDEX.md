@@ -246,6 +246,7 @@
 - `.ai/tickets/YOH-174-stage5-device-check-master.md` — 段 5 流れの通しと CSV を実機と仮想端末で確かめて記録する（担当: マスター。TC-084・TC-085・TC-124）
 - `.ai/tickets/YOH-175-e2e-build-script.md` — 仮想端末の流れの準備の台本 `scripts/e2e-build.sh` を置く（TC-126）
 - `.ai/tickets/YOH-176-merge-leftovers.md` — マージのときに残った指摘を直す
+- `.ai/tickets/YOH-177-g070-yoh172-tc127-summary.md` — G-070 YOH-172 の範囲を TC-127 の行にそろえる
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
