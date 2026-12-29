@@ -31,6 +31,8 @@ ADR 0014（バックアップのファイルの形）、NFR-003・NFR-008・NFR-
   Android はアプリの内部の領域）に置く（NFR-003・NFR-008） `[assumed]`。開く関数 `openAppDatabase`
   （`app/lib/data/app_database.dart`）は、`AppDataDirectory.ensure`（`app/lib/app_data_directory.dart`）が返したディレクトリの
   下にだけ開き、ほかの置き場を受け取る引数を持たない（OS のバックアップから外す印のため。ADR 0008・TC-133）。
+  置き場所は `AppDataDirectory.locate` が OS に聞いて決める（MethodChannel `yohaku/app_data` のメソッド `dataDirectory`。
+  iOS は Application Support、Android は `filesDir`。返った値が空か絶対パスでなければ失敗。TC-138）`[assumed]`。
   drift はコード生成なしで使い、表は `app/lib/data/schema.dart` の SQL で作る（ADR 0017）
 - 開くたびに `PRAGMA journal_mode = WAL`・`PRAGMA foreign_keys = ON`・`PRAGMA secure_delete = ON`（消した行を
   上書きする）にする `[assumed]`

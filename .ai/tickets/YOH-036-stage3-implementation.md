@@ -32,12 +32,12 @@ TC-025・TC-028・TC-046・TC-047・TC-048・TC-049・TC-050・TC-051（`.ai/tes
   選択・月表示と日の一覧への予定の表示・OS 標準の予定の作成画面を開く入口
 - カレンダーに書き込まない（FR-024）。`EventSource` のメソッドと両 OS のソースに書き込みの API がないことを確かめる点検を
   `scripts/check.sh` に足す（TC-050）
-- 仮想端末の流れ（`e2e/TC-053-*.yaml`・`e2e/TC-055-*.yaml`）が押す目印（`tests/test-plan.md` の「仮想端末の流れが押す目印」の共通と段 3）を画面に付ける。
+- 仮想端末の流れ（`e2e/TC-053-*.yaml`・`e2e/TC-055-*.yaml`）が押す目印（`tests/test-plan.md` の「仮想端末の流れが押す目印」の段 3。共通は YOH-082〜YOH-085・YOH-037 が付ける）を画面に付ける。
   Android の `applicationId` は流れの `appId`（`com.example.yohaku` `[assumed]`）と同じにする（TC-125 が確かめる）
 
 ## 受け入れ確認
 
 - 受け持つ TC の「自動」のすべてが `sh scripts/check.sh` から動いて通る
 - カレンダーの経路の守り（`security.md` の「権限」: 断られたとき・取り消されたときに手入力と月表示が使える）が TC で確かめられている
-- 流れの 2 の画面の部品に、`tests/test-plan.md` の「仮想端末の流れが押す目印」（共通と段 3）が付いている（`report.md` の動作確認は YOH-172 が受け持つ）
+- 流れの 2 の画面の部品に、`tests/test-plan.md` の「仮想端末の流れが押す目印」の段 3 が付いている（`report.md` の動作確認は YOH-172 が受け持つ）
 - `sh scripts/check.sh` が通る

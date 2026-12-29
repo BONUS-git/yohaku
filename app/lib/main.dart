@@ -1,22 +1,61 @@
 import 'package:flutter/widgets.dart';
 
-void main() {
-  runApp(const YohakuApp());
+import 'app_data_directory.dart';
+import 'data/app_database.dart';
+import 'data/drift_entry_repository.dart';
+import 'platform/system_clock.dart';
+import 'ui/month_screen.dart';
+import 'ui/palette.dart';
+import 'usecase/show_month.dart';
+
+/// 起動: データの置き場所 → DB を開く → 月表示。開けなかったら短い 1 行だけ出す（ログは出さない）。
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    final appData = AppDataDirectory();
+    final dir = await appData.locate();
+    final db = await openAppDatabase(appData, dir);
+    runApp(YohakuApp(showMonth: ShowMonth(DriftEntryRepository(db), const SystemClock())));
+  } catch (_) {
+    runApp(const _StartupFailure());
+  }
 }
 
-/// ルートの部品。画面は後のチケットが足す（YOH-080 は骨組みだけ）。
-/// 画面の部品には作るときから Semantics の identifier を付ける（仮想端末の流れが押す目印）。
+/// ルートの部品。画面の部品には作るときから Semantics の identifier を付ける（仮想端末の流れが押す目印）。
 class YohakuApp extends StatelessWidget {
-  const YohakuApp({super.key});
+  const YohakuApp({super.key, required this.showMonth});
+
+  final ShowMonth showMonth;
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Semantics(
+    return WidgetsApp(
+      color: Palette.accent,
+      debugShowCheckedModeBanner: false,
+      builder: (context, _) => Semantics(
         identifier: 'app-root',
         container: true,
-        child: const SizedBox.expand(),
+        child: MonthScreen(showMonth: showMonth),
+      ),
+    );
+  }
+}
+
+class _StartupFailure extends StatelessWidget {
+  const _StartupFailure();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Directionality(
+      textDirection: TextDirection.ltr,
+      child: ColoredBox(
+        color: Palette.paper,
+        child: Center(
+          child: Text(
+            'データを開けませんでした。',
+            style: TextStyle(color: Palette.ink, fontSize: 16, decoration: TextDecoration.none),
+          ),
+        ),
       ),
     );
   }

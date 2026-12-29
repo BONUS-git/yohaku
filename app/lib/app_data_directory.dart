@@ -19,8 +19,20 @@ class AppDataDirectory {
   static const String channelName = 'yohaku/app_data';
   static const String excludeMethod = 'excludeFromBackup';
 
+  static const String locateMethod = 'dataDirectory';
+
   final MethodChannel _channel;
   final TargetPlatform? _platform;
+
+  /// アプリのデータの置き場所（iOS は Application Support、Android は `filesDir`）を OS に聞く。
+  /// 返った値が空か絶対パスでなければ [StateError]。聞けなければ [PlatformException]。作るのは [ensure]。
+  Future<Directory> locate() async {
+    final path = await _channel.invokeMethod<String>(locateMethod);
+    if (path == null || path.isEmpty || !path.startsWith('/')) {
+      throw StateError('データの置き場所を決められない');
+    }
+    return Directory(path);
+  }
 
   /// [dir] を（なければ親ごと）作り、iOS ならバックアップから外す印を付けて返す。何度呼んでも同じ。
   Future<Directory> ensure(Directory dir) async {

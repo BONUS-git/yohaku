@@ -97,7 +97,7 @@ OS や外の部品に触れるものは Dart の抽象クラスにし、操作�
 | `Clock` | 端末のローカルの今日（`app/lib/domain/clock.dart`。実装は `app/lib/platform/system_clock.dart` の `SystemClock`） | `today` |
 | `ShareTarget` | ファイルを OS の共有の画面に渡す | `shareFile` |
 | `BackupCipher`・`BackupFilePicker`・`StorageInfo`・`BackupRepository` | バックアップの暗号・ファイルの選択・空きの確かめ・4 つの表の読み出しと置き換え（FR-044。下の「バックアップの差し替え口（FR-044）」） | 下の節 |
-| `EntryRepository` | `entries`・`event_links` の読み書き（`app/lib/domain/entry_repository.dart`。drift の実装は `app/lib/data/drift_entry_repository.dart`）。今あるのは `transaction`・`save`・`onDay`・`delete` だけで、残りは使うチケットが足す。`save` は `''` の利用先・メモを NULL にし、`created_at`・`updated_at` を UTC で入れる | `inMonth`・`onDay`・`save`・`saveOccurrences`（INSERT OR IGNORE）・`setImagePath`・`imagePaths`・`fixLinkDate`・`delete`・`allForExport` |
+| `EntryRepository` | `entries`・`event_links` の読み書き（`app/lib/domain/entry_repository.dart`。drift の実装は `app/lib/data/drift_entry_repository.dart`）。今あるのは `transaction`・`save`・`onDay`・`inMonth`（その月の行を日付・id の順に。`WHERE date >= ? AND date <= ?` で値は `Variable`）・`delete` だけで、残りは使うチケットが足す。`save` は `''` の利用先・メモを NULL にし、`created_at`・`updated_at` を UTC で入れる | `inMonth`・`onDay`・`save`・`saveOccurrences`（INSERT OR IGNORE）・`setImagePath`・`imagePaths`・`fixLinkDate`・`delete`・`allForExport` |
 | `RecurringRepository` | `recurring_items` の読み書き | `all`・`save`・`update`・`delete` |
 | `SettingsRepository` | `settings` の読み書き | `get`・`set` |
 
@@ -150,7 +150,7 @@ M2 で足す。ファイルの形は `db.md` の「バックアップのファ�
 | 状態の判定 | 日付と今日から実績か予定か（今日は実績。G-012） | FR-005・FR-006（`async.md`） |
 | 回の計算 | 定期項目・期間・保存した回の日付から、求める回を出す（末日の扱い・起点・枠。ADR 0003）。土日祝の調整の引数を持たない（FR-040） | FR-010・FR-011・FR-016（`db.md`） |
 | レシートの読み取り | 文字の行から、合計金額（「合計」などのキーワードの近くの金額）・日付（和暦・西暦・区切りの書式）・店名（上部の行）だけを取り出す。取れない項目は空 | FR-026・FR-027・FR-028 |
-| 月の集計 | 日ごとの支出・収入、実績と予定の分け、月のサマリーの 3 つの値。`skipped = 1` は数えない | FR-032・FR-034・FR-016 |
+| 月の集計 | 日ごとの支出・収入、実績と予定の分け、月のサマリーの 3 つの値。`skipped = 1` は数えない（実装は `app/lib/domain/month_totals.dart` の `totalMonth`。月の 7 列のマスは `month_grid.dart` の `monthGrid`） | FR-032・FR-034・FR-016 |
 | CSV の組み立て | 行から 7 列の CSV の文字列を作る | FR-036 |
 | 入力の確かめ | 保存の前に、金額（1〜9,999,999,999 円の整数）・利用先（100 字まで）・メモ（1,000 字まで）・定期項目の名前（100 字まで）を確かめ、外れた欄と理由を返す。エントリと定期項目を保存する操作（手入力・確認カード・エントリの編集・回の修正・定期項目の追加と編集・予定に金額を付ける）はどれもこれを通し、外れたら保存しない。値は `security.md` の「経路ごとの断る条件と流量の上限」と同じ。字数は書記素（見た目の 1 文字）で数える `[assumed]`。金額の範囲は `db.md` の CHECK でも守る。実装は `app/lib/domain/entry_validation.dart` の `validateEntryInput`。金額は半角の数字だけを受ける `[assumed]`（空は「金額がない」、負の数・0 は「小さすぎる」、11 桁以上は桁あふれの前に「大きすぎる」、全角・小数・空白・符号つきの正の数は「整数でない」）。結果は外れた欄（`EntryField`）と理由（`InputProblem`）の一覧で、理由に入力の値を入れない | FR-002・FR-038（上限は FR-038） |
 | バックアップの形（M2） | `backupFileName(日付)`（`yohaku-backup-YYYYMMDD.yohaku`）・見出しの組み立てと読み取り（識別子・形式の版・反復の回数の範囲）・区切りの nonce と AAD の組み立て・「残りが 1 MiB + 16 バイト以下なら最後の区切り」の判定・ZIP の名前と形の確かめ・manifest の組み立てと照合（件数・金額の合計）・断る条件の型（形式が違う・版が新しい・パスワードが違う・壊れている・空きが足りない）とその理由の文。パスワードの確かめ（8〜256 字）も持つ。理由の文のアプリ名は `app_name.dart` の定数から引く | FR-044 |
@@ -160,8 +160,8 @@ M2 で足す。ファイルの形は `db.md` の「バックアップのファ�
 
 | 操作 | 中身 | FR | 使う差し替え口 | 書く表 |
 |---|---|---|---|---|
-| 月を出す | その月のエントリ・定期項目を読み、回を求め、日ごとの合計と予定の有無を出す。予定の読み取りは別に行う（`async.md` の ⑦）。`SettingsRepository` から `week_start`・`visible_calendars` を読み、`visible_calendars` を `eventsIn` に渡す。読んだ予定で ⑥（`fixLinkDate`）を行う | FR-032・FR-019 | `EntryRepository`・`RecurringRepository`・`EventSource`・`SettingsRepository`・`Clock` | `entries`（紐づけの日付の直しだけ。`db.md` の「予定との紐づけ」） |
-| 月のサマリーを出す | 今月の支出（実績）・この先の予定支出（今月の残り）・今月の予定収入。予算・比較・評価・グラフは出さない。今月の支出（実績）は日付が今月の 1 日から今日までの支出、予定支出は明日から月末までの支出、予定収入は明日から月末までの収入（今日以前の収入は数えない）の合計で、どれも定期項目の未保存の回を含み、`skipped = 1` は数えない（G-012） `[assumed]` | FR-034 | 月を出すと同じ | なし |
+| 月を出す | その月のエントリ・定期項目を読み、回を求め、日ごとの合計と予定の有無を出す。予定の読み取りは別に行う（`async.md` の ⑦）。`SettingsRepository` から `week_start`・`visible_calendars` を読み、`visible_calendars` を `eventsIn` に渡す。読んだ予定で ⑥（`fixLinkDate`）を行う。段 1 の実装は `app/lib/usecase/show_month.dart` の `ShowMonth`: 今日を 1 回だけ取り、`inMonth` を読んで `totalMonth` で集計し、グリッド・日ごとの合計・サマリーを返す（書き込みはしない）。週の始まりは引数で既定は日曜（設定は YOH-085 が足す）。定期項目・予定（⑥・⑦）は段 3・段 4 が足す | FR-032・FR-019 | `EntryRepository`・`RecurringRepository`・`EventSource`・`SettingsRepository`・`Clock` | `entries`（紐づけの日付の直しだけ。`db.md` の「予定との紐づけ」） |
+| 月のサマリーを出す | 今月の支出（実績）・この先の予定支出（今月の残り）・今月の予定収入。予算・比較・評価・グラフは出さない。今月の支出（実績）は日付が今月の 1 日から今日までの支出、予定支出は明日から月末までの支出、予定収入は明日から月末までの収入（今日以前の収入は数えない）の合計で、どれも定期項目の未保存の回を含み、`skipped = 1` は数えない（G-012） `[assumed]`。表示中の月が今月以外のときは、その月の値を同じ分け方（今日との比べ）で出し、見出しを「N月の支出（実績）」「N月の予定支出」「N月の予定収入」にする（過去の月は全額が実績、先の月は全額が予定。今月の値に固定しない）`[assumed]`。段 1 の実装は `ShowMonth` が返す `MonthView.summary`（`month_totals.dart` の `MonthSummary`）で、定期項目の回は段 4 が足す | FR-034 | 月を出すと同じ | なし |
 | 日を出す | その日の予定とエントリ（実績・予定・定期の回）。回の「この回だけ修正／スキップ」、エントリの編集・削除・追加、予定に金額を付ける。保存した定期項目の回（`recurring_id` がある行）には削除を出さない `[assumed]`（`db.md` の「データのライフサイクル」） | FR-033 | `EntryRepository`・`RecurringRepository`・`EventSource`・`Clock` | `entries`・`event_links` |
 | 手入力で保存する | 金額だけ必須。日付は今日か選んだ日、種別は支出が初期値。発生元は作るときの日付で決める: 明日以後なら `one_off`（単発の予定。FR-018）、今日以前なら `manual`。作ったあとで日付を編集しても発生元は変えない `[assumed]`。実装は `app/lib/usecase/save_manual_entry.dart` の `SaveManualEntry`: 今日を 1 回だけ取り、入力の確かめが外れたら DB に触れず欄と理由を返し、通れば 1 トランザクションで `save` する | FR-031・FR-018 | `EntryRepository`・`Clock` | `entries` |
 | 取り込む | `imagePaths` を読んで `sweep`（④）→ 撮る・写真から複数枚を選ぶ（上限 30）・スクリーンショットを選ぶ → 取り込みの確かめ → `putPending` → 別の isolate で 1 枚ずつ順に OCR し、読み終えたカードから順に出す（`async.md` の ③・④） | FR-025・FR-030 | `ImagePicker`・`ImageStore`・`TextRecognizer`・`EntryRepository` | なし |

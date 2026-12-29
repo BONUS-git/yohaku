@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yohaku/app_data_directory.dart';
@@ -13,17 +12,20 @@ void main() {
   late Directory tmp;
   late List<MethodCall> calls;
   Object? failWith;
+  Object? locateResult;
 
   setUp(() async {
     tmp = await Directory.systemTemp.createTemp('yohaku_tc043_');
     calls = [];
     failWith = null;
+    locateResult = null;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(const MethodChannel(AppDataDirectory.channelName), (call) async {
       calls.add(call);
       if (failWith != null) {
         throw PlatformException(code: 'exclude_failed');
       }
+      if (call.method == AppDataDirectory.locateMethod) return locateResult;
       return null;
     });
   });
@@ -59,6 +61,27 @@ void main() {
       AppDataDirectory(platform: TargetPlatform.iOS).ensure(target),
       throwsA(isA<PlatformException>()),
     );
+  });
+
+  // TC-138: データの置き場所を OS に聞く（`locate`）。値は偽のパス。
+  test('TC-138 locate は dataDirectory を呼び、返ったパスを返す', () async {
+    locateResult = '/data/fake/app';
+    final dir = await AppDataDirectory().locate();
+    expect(dir.path, '/data/fake/app');
+    expect(calls.single.method, AppDataDirectory.locateMethod);
+    expect(AppDataDirectory.locateMethod, 'dataDirectory');
+  });
+
+  test('TC-138 locate は null・空・相対パスを断る', () async {
+    for (final bad in <Object?>[null, '', 'relative/dir']) {
+      locateResult = bad;
+      await expectLater(AppDataDirectory().locate(), throwsA(isA<StateError>()), reason: '$bad');
+    }
+  });
+
+  test('TC-138 locate は OS が失敗を返したら失敗にする', () async {
+    failWith = 'fail';
+    await expectLater(AppDataDirectory().locate(), throwsA(isA<PlatformException>()));
   });
 
   test('TC-043 Android: ディレクトリは作るが、iOS の印の呼び出しはしない', () async {
