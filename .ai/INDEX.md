@@ -257,6 +257,7 @@
 - `.ai/tickets/YOH-182-g074-month-view-entry-points.md` — G-074 月表示の入口がそろったことを確かめる
 - `.ai/tickets/YOH-183-g075-capture-button-prominence-tc.md` — G-075 「撮って記録」がいちばん目立つことを確かめる TC を足す
 - `.ai/tickets/YOH-184-g076-week-start-requirement.md` — G-076 週の始まりの設定の要件（REQ-127）を FR と TC が受ける
+- `.ai/tickets/YOH-185-merge-leftovers.md` — マージのときに残った指摘を直す
 - `.ai/tickets/YOH-129-g003-app-name.md` — G-003 アプリ名・ブランドをマスターに聞いて決める
 - `.ai/tickets/YOH-130-g006-device-migration-close.md` — G-006 機種変更時のデータ移行の行を閉じる
 - `.ai/tickets/YOH-131-g013-ticket-header-check.md` — G-013 チケットの 3・4 行目（M・種類）を点検する
