@@ -1,5 +1,5 @@
 # YOH-175 仮想端末の流れの準備の台本（scripts/e2e-build.sh）を置く
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ

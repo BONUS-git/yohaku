@@ -16,7 +16,7 @@ TC-084・TC-085・TC-124 の確かめを動かし、`report.md` の「動作確�
 ## 範囲
 
 - マスターがするもの `[assumed]`:
-  - 仮想端末（Android）: `maestro test e2e/TC-085-csv-export.yaml`
+  - 仮想端末（Android）: `sh scripts/e2e-build.sh android e2e/TC-085-csv-export.yaml`（台本が APK を作り、入れ直して偽のカレンダーと予定を置いてから流れを動かす）
   - Android の実機: TC-124（カメラでの撮影・保存した CSV を表計算ソフトで開く）
   - iOS の実機（TC-084）: 機内モードで流れの 1〜8 を最初から最後まで通す
   - 確かめた日・OS の版・結果を `report.md` の「動作確認」に書く

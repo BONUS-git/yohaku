@@ -16,7 +16,7 @@ TC-052〜TC-055・TC-127 の確かめを動かし、`report.md` の「動作確�
 ## 範囲
 
 - マスターがするもの `[assumed]`:
-  - 仮想端末（Android）: `sh scripts/e2e-build.sh` のあと、`maestro test e2e/TC-053-calendar-read-and-create.yaml` と `e2e/TC-055-calendar-permission-denied.yaml` を動かす。流れの文言・目印が合わなければ、直す点を秘書に頼んでチケットにする
+  - 仮想端末（Android）: `sh scripts/e2e-build.sh android e2e/TC-053-calendar-read-and-create.yaml e2e/TC-055-calendar-permission-denied.yaml` を動かす（台本が APK を作り、流れごとに入れ直して流れを動かす）。流れの文言・目印が合わなければ、直す点を秘書に頼んでチケットにする
   - iOS の実機（TC-052・TC-054）: 機内モードで TC の手順を通す（iOS は仮想端末にしない。理由は test-plan の行）
   - Android の実機（TC-127）: 撮影と写真の選択からの取り込みを通す
   - 確かめた日・OS の版・結果を `report.md` の「動作確認」に書く

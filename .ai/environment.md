@@ -67,7 +67,7 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
 | 単体 | 純粋な Dart の部品（エントリの決まり・状態の判定・回の計算・集計・レシートの読み取り・OCR の前処理と後処理・CSV・入力の確かめ・バックアップの形（見出し・区切り・ZIP・断る条件。偽物の `BackupCipher` を使う。TC-117〜TC-121）・DB を開くときの設定と削除のあとの片付け（TC-094・TC-095。テストの一時領域のファイルの SQLite を使う）） | `app/test/` の `flutter test`。端末も SDK の OS の部品も要らない。SQLite は OS のライブラリ（libsqlite3）を使い、ビルドのときに取りに行かない（ADR 0018） | 自動 |
 | 結合 | 部品をつないだ操作（保存と移す処理・テンプレートを変える前の保存・取り込みの操作）。DB は開発機の OS の SQLite のメモリ上の DB（ADR 0018）、`EventSource` と `TextRecognizer` はテスト用の偽物に替える | `app/test/` の `flutter test` `[assumed]` | 自動 |
 | 端末 | OS に触れる部分（カメラ・写真の選択・カレンダー・ONNX Runtime Mobile）と、時間（NFR-009・NFR-010）と、最初の流れ | 両 OS の実機を機内モードにして、`app/integration_test/` を `flutter test integration_test` で実機に向けて動かすか、人が手で操作する | 手 |
-| 仮想端末 | Android の仮想端末（機内モード）で、OS の権限の画面と共有の画面を押す流れ（TC-053・TC-055・TC-079・TC-085。ADR 0015） | `e2e/` の Maestro の流れ。準備は `scripts/e2e-build.sh`（YOH-175）。`check.sh` は動かさず、形だけを点検する（TC-125） | 仮想端末 |
+| 仮想端末 | Android の仮想端末（機内モード）で、OS の権限の画面と共有の画面を押す流れ（TC-053・TC-055・TC-079・TC-085。ADR 0015） | `e2e/` の Maestro の流れ。`sh scripts/e2e-build.sh android` が APK（`build/e2e/app.apk`）を作り、流れごとに仮想端末へ入れ直して流れを動かす（YOH-175）。`check.sh` は動かさず、形だけを点検する（TC-125・TC-126） | 仮想端末 |
 
 ### 準備と動かし方 `[assumed]`
 
@@ -104,6 +104,16 @@ ADR 0004 のとおり、iOS と Android のアプリを 1 つの Flutter（Dart�
   `flutter precache --universal` を動かして終了コード 0 で終わった（`.pub-cache/` と `.flutter-home/` に書き、ホームの下には書かなかった）。
   (9) `flutter test --no-pub` が `scripts/checks/flutter_test.sh`（`check.sh` から動く）の中で通り、結果を `test-results/flutter-test.xml` に JUnit XML で書いた
   （テストは TC-043・TC-132 の名前のものだけ。skip と 0 件は失敗にする）。断られた命令はない。
+- 仮想端末の流れの準備と実行（YOH-175・ADR 0015・ADR 0016）: `sh scripts/e2e-build.sh android [e2e/TC-NNN-<題>.yaml ...]`（流れを省くと `e2e/TC-*.yaml` のすべて）。
+  手元でネットワークありで動かす台本で、`check.sh` は呼ばず、ジョブの中でも動かさない。`android` 以外の引数は使い方を出して 2 で終わり、前の確かめの失敗は標準エラーに
+  `e2e-build: <理由>` を 1 行出して 1 で終わる。Android の SDK は環境変数 `ANDROID_HOME`（なければ `ANDROID_SDK_ROOT`）、JDK は `JAVA_HOME` で受け、書き込めない場所でもよい
+  （SDK の中に書かない。Gradle には `android.builder.sdkDownload=false` を渡す）`[assumed]`。Flutter は `prepare.sh` が入れた `.flutter-sdk/` のものだけを使い（版は `app/.flutter-version`。
+  PATH の flutter は探さない。なければ「先に `sh scripts/prepare.sh`」で止まる。同じ版の flutter が PATH にあると `prepare.sh` は `.flutter-sdk/` に入れないので（ADR 0010 の手順 2）、
+  その場合は PATH から flutter を外して `sh scripts/prepare.sh` を動かす）、`flutter build apk --debug --target-platform android-arm64` を `HOME`・`XDG_CONFIG_HOME` を `.flutter-home/` に、`PUB_CACHE` を `.pub-cache/`、
+  `GRADLE_USER_HOME`・`ANDROID_USER_HOME` を `build/e2e/` の下に向けたサブシェルの中で動かす。できた APK は `build/e2e/app.apk`（`build/` は `.gitignore` に入っている）で、arm64 だけを含むことを確かめる。
+  入れる先は `emulator-*` で状態が `device` の仮想端末だけ（実機には入れない。`ANDROID_SERIAL` は候補にあるときだけ使い、省くと候補がちょうど 1 台のときだけ使う）。端末は API 36・arm64 で、`adb root` が使えること。
+  流れ 1 つごとに、`adb uninstall` → `adb install`（権限は付けない）→ 偽のアカウント `yohaku-e2e`/`LOCAL` の「テスト用 カレンダー」と、今日 12:00〜13:00 の「テスト用 歓送会」を `content insert` で置き直す → `maestro test`。
+  1 つでも流れが失敗すれば 1 で終わる。ネットワークを使うのはこの台本（と `prepare.sh`）だけ。点検は TC-126（`scripts/checks/e2e_build_test.sh`。偽の adb・flutter・maestro。ネットワークなし）
 - 準備: `sh scripts/prepare.sh`。ネットワークありで、`app/pubspec.yaml` があれば `flutter pub get` を
   `.pub-cache/` で動かして依存を取る（`app/` は Flutter のアプリで pubspec が `sdk: flutter` に頼るので、単体の Dart SDK の
   `dart pub get` では取れない。dart だけあっても Flutter SDK がない扱い）。`app/pubspec.yaml` がないか、`app/.flutter-version` がなく `flutter` もなければ、
@@ -233,7 +243,7 @@ M1 を作って確かめるのに、ジョブ・CI・マスターの手元で用
 
 - iOS の実機: 主版は iOS 17 以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152・YOH-159（バックアップを両 OS の間で読み込む。Android の実機も要る）
 - Android の実機: 主版は Android 8.0（API 26）以上 `[assumed]`。確かめ方は `flutter devices` に出ること。待つもの: 段 1 の動作確認・YOH-151・YOH-152・YOH-159（同上。iOS の実機も要る）
-- Android の仮想端末（Android Studio の AVD。API 34 以上の Google APIs `[assumed]`）と Maestro（CLI）: 確かめ方は `adb devices` に仮想端末が出ることと `maestro --version`。待つもの: YOH-172・YOH-173・YOH-174（ADR 0015）
+- Android の仮想端末（Android Studio の AVD。API 36・arm64 の Google APIs の像。Play の像は使わない `[assumed]`）と Maestro（CLI）。台本に `ANDROID_HOME` と `JAVA_HOME` を渡す: 確かめ方は `adb devices` に仮想端末が出ることと `maestro --version`。待つもの: YOH-172・YOH-173・YOH-174（ADR 0015）
 - Apple ID（費用のかからない開発用の署名。開発機の Xcode に入れる）: 主版は個人のアカウント `[assumed]`。確かめ方は iOS の実機に開発版を入れられること。待つもの: 段 1 の動作確認・YOH-151・YOH-152
 - Android のリリース版の署名の鍵（自分で作る。置き場所は §5。公開の準備の確かめで、`deploy/readiness.md` の §1 の「署名」の行） `[assumed]`: 確かめ方は鍵が開発機のレポジトリの外にあること。待つもの: 段 5 の通しの確認
 - OCR の計測の画像の描き直し（開発機でネットワークを使い、`sh scripts/prepare.sh ocr-samples` と `app/tool/ocr_samples/render.py` を動かす。手順は `app/tool/ocr_samples/README.md`） `[assumed]`: 確かめ方は `render.py` の出力のディレクトリ（60 枚の画像・`lines.json`・フォントのライセンスの表示）と `prepare.sh` が表示した sha256 を秘書に渡せていること（秘書の変更で 62 個のファイルが `app/test_resources/ocr/` に写され、`sh scripts/check.sh` の TC-003 の画像の点検が通る。`place.py` は渡す前の手元の点検に使う）。待つもの: YOH-114・YOH-124
