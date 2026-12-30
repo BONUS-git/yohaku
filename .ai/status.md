@@ -4,12 +4,12 @@
 
 - 段階: 実装
 - 今の M: M1
-- 点検 0
-- チケット 107/135
+- 点検 1 件
+- チケット 108/135
 - TC 24/76
 - 仮想端末 0/4
 - FR の TC 38/38
-- gaps のチケットなし 0
+- gaps のチケットなし 1
 - gaps の外待ち 2
 - CI はコンソールで
 - 今決める 0
@@ -23,7 +23,7 @@
 - [x] M1 の FR にすべてテスト項目（`.ai/tests/test-plan.md` の TC）がある
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
-- [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
+- [ ] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [x] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
@@ -140,6 +140,7 @@
 - YOH-170 R-076 手の TC が実機の確認のマスターのチケットにない
 - YOH-171 README を今に合わせる（M1）
 - YOH-176 マージのときに残った指摘を直す
+- YOH-179 G-072 同梱の SQLite の iOS の申告を見直す
 - YOH-184 G-076 週の始まりの設定の要件（REQ-127）を FR と TC が受ける
 
 ## 未実装（M1 のチケットで done でない）
@@ -166,7 +167,6 @@
 - YOH-175 仮想端末の流れの準備の台本（scripts/e2e-build.sh）を置く（open）
 - YOH-177 G-070 YOH-172 の範囲を TC-127 の行にそろえる（open）
 - YOH-178 G-071 保存の形式を移すテストの土台を作る（open）
-- YOH-179 G-072 同梱の SQLite の iOS の申告を見直す（open）
 - YOH-180 G-073 entries.recurring_id に外部キーを付ける（open）
 - YOH-181 iOS のアーカイブの審査の警告を見て記録する（open）
 - YOH-182 G-074 月表示の入口がそろったことを確かめる（open）
@@ -192,7 +192,7 @@
 - G-068（M2）アイコンの方向と絵: 方向は `[assumed]`（`design/notes.md` の白 #ffffff の地に #7f031a の簡素な形で、文字を入れない）。今の骨組み（`app/`）には既定のアイコンの絵がなく（Android は `android:icon` なし、iOS の `AppIcon` は絵なし）、ファイル名に `@2x` を使うと公開の点検が当たる（`retros.md` の YOH-080）。残り: 絵を M2 の公開の準備で作り（名前は `icon-NNN.png` の形）、マスターが確かめる（`deploy/readiness.md` の §1 のアイコンの行）
 - G-070（M1）YOH-172 の目的の要約（21 行目）は、TC-127 が受け持つようになった REQ-155 の Android の実機の確かめ（起動で権限を求めないこと・カレンダーを断ったあとの扱い）を含まない。YOH-172 は前に要る YOH-036 が済むまで触れないので、YOH-036 が done になってから要約を TC-127 の行にそろえる
 - G-071（M1）保存の形式を移す処理のテストの土台がない。`entries` だけの今は移す版がなく（版 1 のまま表を足す `[assumed]`。ADR 0017）、drift の `SchemaVerifier` も使わない。残り: M1 の表（`recurring_items`・`event_links`・`settings`）がそろったら、版 1 の DDL の写しを `app/drift_schemas/` に置き、各版の DDL から最新へ移して `sqlite_master` とデータを比べるテストの土台を作る（`db.md` の「保存の形式の版と移す処理」）
-- G-072（M1）`sqlite3` の部品（`pubspec.yaml` に足した版 3.9.4）の中に、iOS のプライバシーマニフェスト（`PrivacyInfo.xcprivacy`）がない。同梱の SQLite のライブラリがアプリに入るときの申告の要否は、`app/ios/Runner/PrivacyInfo.xcprivacy` の TC-102 の点検と照らして見直す。残り: iOS のビルドを動かす段（YOH-086 の実機の確かめの前）で、アーカイブの審査の警告の有無を見て、要るなら `PrivacyInfo.xcprivacy` の申告と TC-102 を直す
+- G-072（M1）`sqlite3` の部品（`pubspec.yaml` に足した版 3.9.4）の中に、iOS のプライバシーマニフェスト（`PrivacyInfo.xcprivacy`）がない。同梱の SQLite の unix の VFS が使う `stat` 系は FileTimestamp に当たるので、`app/ios/Runner/PrivacyInfo.xcprivacy` に `C617.1` を足し、TC-102 の点検が見る（YOH-179。TC-102 の点検 `tc102_sqlite3_file_timestamp.py` は YOH-104 が受け持つ TC-102 の中身）。`statfs`・`fstatfs`（DiskSpace。SQLite の既定では Apple 向けの `SQLITE_ENABLE_LOCKING_STYLE` は 1 で入る見込みが高い。部品の hook の定義は未確認）は当たる理由の符号がないので申告しない `[assumed]`。入っていて警告が出るときの手は、申告ではなく、ビルドの定義で `SQLITE_ENABLE_LOCKING_STYLE=0` にして `statfs`・`fstatfs` を外すこと。警告の有無（DiskSpace の申告漏れを含む）は、マスターが YOH-181 で見る。
 - G-073（M1）`entries.recurring_id` の外部キー（REFERENCES recurring_items(id) ON DELETE SET NULL）が、実装（`app/lib/data/schema.dart`）にまだない。親の表 `recurring_items` が YOH-037 まで無いため。残り: YOH-037 が `recurring_items` を足すとき、`recurring_id` の外部キーも付ける。公開の前は保存の形式の版が 1 のままなので（ADR 0017）、ALTER は使えない。すでにある版 1 の DB は、`entries` を作り直して（新しい表を作り・行を写し・古い表を捨てて名前を変える）外部キーを付ける。公開の前の DB は捨ててよいので、作り直しの手順は版 1 の `onCreate` の DDL を直すだけでもよい `[assumed]`。外部キーが付いたら TC-015 の流れで `ON DELETE SET NULL` を確かめる
 - G-074（M1）月表示（YOH-082）の入口が、どの子チケットの範囲にもない: 手で入れる・日のマスのタップ・撮って記録・下の操作の帯・今日の一覧（モック `index.html` にある。月表示の実装は月の切り替えと月のサマリーまで。`design/notes.md` の「実装との違い（YOH-082）」）。受け持ち（各チケットの範囲に書いた）: 手で入れる（`entry.html` への入口）は YOH-083、日のマスのタップと今日の一覧は YOH-084、撮って記録は YOH-034、下の操作の帯（`tab-month`・`tab-settings`）は YOH-085。済んだこと: 「手で入れる」（`month-manual-entry`）は YOH-083 が作り、YOH-084 が今日の一覧の下（モックの位置）へ移した。日のマスのタップと今日の一覧は YOH-084 が作った（`design/notes.md` の「実装との違い（YOH-084）」）。下の操作の帯（`tab-month`・`tab-settings`）は YOH-085 が作った（`design/notes.md` の「実装との違い（YOH-085）」。`tab-recurring` は YOH-037）。残り: 撮って記録は YOH-034 が作る
 - G-075（M1）要件の漏れ: REQ-009。「月表示のいちばん目立つボタンが撮影」の前半を確かめる TC がない（`month-manual-entry` は YOH-083 が仮に置いた小さい入口で、いちばん目立つボタンではない）。残り: YOH-034 が月表示に「撮って記録」を置くときに、そのボタンが目立つことを確かめる TC を足す
