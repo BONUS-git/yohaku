@@ -281,8 +281,9 @@
 - `.ai/tickets/YOH-150-g058-retros-yoh078-second-occurrence.md` — G-058 retros に YOH-078 の 2 回目を足す
 - `app/ios/Runner/Info.plist` — iOS の設定（`ITSAppUsesNonExemptEncryption` = false。YOH-105・TC-104）
 - `scripts/checks/tc104_export_compliance.py` — TC-104 暗号の輸出の申告の点検（`scripts/check.sh` が動かす）
-- `app/ios/Runner/PrivacyInfo.xcprivacy` — iOS のプライバシーマニフェスト（追跡なし・集めるデータなし。YOH-104・TC-102）
+- `app/ios/Runner/PrivacyInfo.xcprivacy` — iOS のプライバシーマニフェスト（追跡なし・集めるデータなし・同梱の SQLite の FileTimestamp `C617.1`。YOH-104・YOH-179・TC-102）
 - `scripts/checks/tc102_privacy_manifest.py` — TC-102 プライバシーマニフェストの点検（`scripts/check.sh` が動かす）
+- `scripts/checks/tc102_sqlite3_file_timestamp.py` — TC-102 同梱の SQLite の FileTimestamp の申告の点検（YOH-179）
 - `app/pubspec.yaml`・`app/lib/main.dart`・`app/lib/app_data_directory.dart` — Flutter のプロジェクトの骨組み（画面なし。ルートに `Semantics` の `identifier` `app-root`。データのディレクトリを作り iOS でバックアップから外す。YOH-080・TC-043・TC-132）
 - `app/test/app_data_directory_test.dart`・`app/test/app_root_test.dart` — `flutter test --no-pub` で動くテスト（TC-043・TC-132）
 - `app/lib/domain/`（`local_date.dart`・`entry.dart`・`entry_state.dart`・`entry_validation.dart`・`clock.dart`・`entry_repository.dart`）— エントリの型・状態の判定・入力の確かめ・差し替え口（純粋な Dart。YOH-081）

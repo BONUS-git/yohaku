@@ -51,7 +51,7 @@ ADR 0004（端末内の Flutter の構成）・ADR 0007（端末内のデータ�
   例外と通信の entitlement を持たないことを、`scripts/check.sh` の自動の点検にする。点検を入れるのは `app/` を作る
   段 1 で、`gaps.md` の G-024 に置く
 - 暗号の部品（SQLCipher・OpenSSL・pointycastle など）を入れない。入れるなら、輸出の申告（「ストアの審査の申告」）と ADR 0007 を先に見直す。バックアップの暗号化は OS の API で行う（ADR 0011）
-- iOS のプライバシーマニフェストを見直す: 足した部品が理由の要る API を使うときは、部品のマニフェストが持つかを確かめる
+- iOS のプライバシーマニフェストを見直す: 足した部品が理由の要る API を使うときは、部品のマニフェストが持つかを確かめ、持たなければアプリの `PrivacyInfo.xcprivacy` で申告する
 - アプリ自身のコードが理由の要る API を使い始める変更は、同じ変更で `PrivacyInfo.xcprivacy` に理由を足し、TC-102 を通す
 - 同梱するもの（モデル・ライブラリ）を足したら、ライセンスの文を足す（`architecture.md` の「ライセンスの表示」）
 
@@ -105,8 +105,10 @@ ADR 0004（端末内の Flutter の構成）・ADR 0007（端末内のデータ�
 NFR-004/007（集めない）から出る設定で、比べる案がない `[assumed]`。ストアの画面の入力と申請はマスターが行う（`deploy/readiness.md` の §2）。
 
 - **iOS のプライバシーマニフェスト**: `app/ios/Runner/PrivacyInfo.xcprivacy` を置く。追跡しない（`NSPrivacyTracking` が false）・
-  追跡の宛先なし・集めるデータなし。「理由が要る API」は、アプリ自身のコードが使う種類だけを理由の符号付きで書く。
-  今はアプリ自身のコードがなく、理由が要る API は 0 件（空の一覧）。理由は、アプリ自身のコードで使い始める変更が足す（部品を足すときの確かめ方）。部品の分は、部品が持つマニフェストに任せる。確かめ: TC-102（自動。`scripts/checks/tc102_privacy_manifest.py`）・TC-103（手。マスターが Xcode のアーカイブの Privacy Report を見る）。
+  追跡の宛先なし・集めるデータなし。「理由が要る API」は、アプリ自身のコードと、マニフェストを持たない部品が使う種類を、理由の符号付きで書く。
+  今の 1 件は、同梱の SQLite（部品にマニフェストがない）の FileTimestamp `C617.1`（データベース・ジャーナル・WAL の大きさや属性を読む。ADR 0018）。
+  `statfs`・`fstatfs`（DiskSpace）は、SQLite の既定では Apple 向けの `SQLITE_ENABLE_LOCKING_STYLE` が 1 で入る見込みが高い（部品の hook の定義は未確認）。当たる理由の符号がないので申告しない `[assumed]`。警告が出るときの手は、申告ではなく、ビルドの定義で `SQLITE_ENABLE_LOCKING_STYLE=0` にして外すこと。確かめる場所は YOH-181 のアーカイブの審査の警告（ITMS-91053 など）。
+  アプリ自身のコードで使い始める変更は、同じ変更で理由を足す。確かめ: TC-102（自動。`scripts/checks/tc102_privacy_manifest.py` と `scripts/checks/tc102_sqlite3_file_timestamp.py`）・TC-103（手。マスターが Xcode のアーカイブの Privacy Report を見る）。
   M2 のバックアップ（FR-044）は、書き出す前と読み込む前に端末の空きを確かめる（`api.md` の `StorageInfo`）。iOS の空きの API は「理由が要る API」の `NSPrivacyAccessedAPICategoryDiskSpace` に当たり、理由は `E174.1`（ファイルを書く前に空きを確かめる）。
   `StorageInfo` を作るチケット（YOH-157）が、同じ変更で `PrivacyInfo.xcprivacy` にこの理由を足し、TC-102 を通す
 - **暗号の輸出の申告**: iOS の `Info.plist` に `ITSAppUsesNonExemptEncryption` を false で置く。この値で申告が済み、
