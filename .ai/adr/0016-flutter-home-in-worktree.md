@@ -17,6 +17,7 @@
 `HOME` と `XDG_CONFIG_HOME` をワークツリーの中の `.flutter-home/`（`.flutter-home/.config`）に向け、`FLUTTER_SUPPRESS_ANALYTICS=true` にする。
 `.flutter-home/` は `.gitignore` に入れる。`pub get` のあとに `flutter precache --universal` を動かし、`flutter test --no-pub` が
 ネットワークなしで動くようにする。点検は TC-131（`scripts/checks/tc131_prepare_flutter_home.sh`）。
+仮想端末の台本 `scripts/e2e-build.sh`（YOH-175）も、APK を作るサブシェルの中だけで同じ置き場（`.flutter-home/`・`.pub-cache/`）を向ける。点検は TC-126。
 
 ## 理由
 

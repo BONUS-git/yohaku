@@ -311,4 +311,6 @@
 - `scripts/checks/tc129_ocr_models.py` — TC-129 OCR のモデルの SHA-256 の点検
 - `scripts/checks/tc130_no_signing_secrets.py` — TC-130 署名の鍵と `key.properties` がない点検
 - `scripts/checks/tc131_prepare_flutter_home.sh` — TC-131 Flutter の設定と統計の置き場の点検
+- `scripts/e2e-build.sh` — 仮想端末の流れの準備と実行の台本（APK を `build/e2e/app.apk` に作り、流れごとに入れ直して Maestro を動かす。YOH-175）
+- `scripts/checks/e2e_build_test.sh` — TC-126 仮想端末の台本の点検（偽の adb・flutter・maestro）
 - `.ai/reviews/` — 秘書の段階の評価の記録（秘書が書く。名前は NNNN-phase-evaluation-日付.md）とジョブの設計のレビュー（`.ai/reviews/0009-m1-design-docs-review.md`・`.ai/reviews/0010-m1-security-review.md`）: `.ai/reviews/0001-phase-evaluation-2026-12-03.md`・`.ai/reviews/0002-phase-evaluation-2026-12-04.md`・`.ai/reviews/0003-phase-evaluation-2026-12-05.md`・`.ai/reviews/0004-phase-evaluation-2026-12-06.md`・`.ai/reviews/0005-phase-evaluation-2026-12-07.md`・`.ai/reviews/0006-phase-evaluation-2026-12-14.md`・`.ai/reviews/0007-phase-evaluation-2026-12-15.md`・`.ai/reviews/0008-phase-evaluation-2026-12-16.md`・`.ai/reviews/0011-phase-evaluation-2026-12-17.md`・`.ai/reviews/0013-phase-evaluation-2026-12-22.md`・`.ai/reviews/0014-phase-evaluation-2026-12-24.md`・`.ai/reviews/0015-phase-evaluation-2026-12-25.md`・`.ai/reviews/0016-phase-evaluation-2026-12-26.md`・`.ai/reviews/0017-phase-evaluation-2026-12-29.md`

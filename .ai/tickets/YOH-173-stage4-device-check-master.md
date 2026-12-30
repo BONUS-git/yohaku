@@ -16,7 +16,7 @@ TC-078・TC-079・TC-123 の確かめを動かし、`report.md` の「動作確�
 ## 範囲
 
 - マスターがするもの `[assumed]`:
-  - 仮想端末（Android）: `maestro test e2e/TC-079-recurring-and-planned.yaml`
+  - 仮想端末（Android）: `sh scripts/e2e-build.sh android e2e/TC-079-recurring-and-planned.yaml`（台本が APK を作り、入れ直して偽のカレンダーと予定を置いてから流れを動かす）
   - Android の実機: TC-123（日付が過ぎると実績になる。翌日まで待つか端末の日付を進める）
   - iOS の実機（TC-078）: 機内モードで流れの 3・5・7 を通す
   - 確かめた日・OS の版・結果を `report.md` の「動作確認」に書く
